@@ -6,7 +6,7 @@ Phases P0–P11 (data pipeline → detection → RCA → agent → API → dashb
 
 | Item | State (2026-11-02 16:45 IST) |
 |---|---|
-| Current phase | P12 hardening: **all tasks H0–H9 verified** |
+| Current phase | **P14 dataset-variant projects** (P13 Projects workspace restored); P12 complete |
 | Current task | none; next steps in section G |
 | Completed | H0 audit, H1 traversal fix, H2 auth backend, H3 authorization, H4 validation/headers/errors, H5 sign-in UI, H6 UI/UX pass, H7 tests, H8 docs, H9 final verification |
 | In progress / blocked / failed | none |
@@ -183,6 +183,40 @@ Likelihood/impact: H = high, M = medium, L = low. "Repro" = reproduced safely be
 | 2026-11-27 | **Fix:** replaced the blocked packages with copies the policy accepts: pandas **2.3.3** (+pytz), scikit-learn **1.6.0**, torch **2.14.0+cpu**, regex **2025.11.3**, faiss-cpu 1.15.1 reinstalled. Each candidate was first tested in a scratch folder, then in place; requirements.txt, CLAUDE.md, README.md and MANUAL_RUN_GUIDE.md updated. | all imports OK; saved detector/RCA/fault models load (scikit-learn shows only `InconsistentVersionWarning` 1.6.1→1.6.0); `pytest tests dataset_pipeline/tests`: **95 passed** (same as 2026-11-02); API `/api/health` status ok; browser replay of `RE2-OB__checkoutservice_cpu__1` → checkoutservice 99.8 %, CPU saturation, `scale_out` proposed |
 
 Remaining risk: Smart App Control verdicts change over time and differ between copies of the same file; if a library is blocked again, see MANUAL_RUN_GUIDE.md §13.
+
+### 2026-11-27: P13 Projects workspace restored, P14 dataset-variant projects
+
+**P13 (restored at the owner's request).** The Projects workspace built earlier the same day (projects, datasets with content validation and preview, files and links, technologies, tasks, Markdown documentation with revisions, members/roles, trash and recovery; 67 tests in `tests/test_projects.py`) was restored from the backup taken before the revert, together with the API change that lets the server start without the analysis stack (lazy imports; 503 with the reason).
+
+**P14 goal.** Every dataset variant as its own project, the original AI Incident Response project preserved, strict per-project data isolation; backed up on GitHub first.
+
+| ID | Task | Status | Result / evidence |
+|---|---|---|---|
+| K0 | Inspect repository, Git state, secrets | VERIFIED | no commits, no remote, no `gh`; secret scan clean (only documented dev MySQL passwords in docker-compose.yml) |
+| K1 | Inventory archives and variants (read-only) | VERIFIED | 9 source archives, 9 distinct variants, no duplicate archives (SHA-256), all CRC-checked OK; `RE2-OB/` folder = partial extraction; one same-experiment duplicate trial inside `RE2-OB.zip` (see docs/ALL_DATASET_PROJECT_INVENTORY.md) |
+| K2 | GitHub backup | VERIFIED | branch `backup/before-dataset-project-separation`, commit `36ad1d6` pushed to github.com/K092005/ai-incident-response-engineer; ref and commit page checked |
+| K3 | Stop tracking non-essential files (owner's choice) | VERIFIED | 24 files untracked (office documents, `LS/`, superseded status docs, `CLAUDE.md`, `.claude/`), kept on disk, added to `.gitignore` |
+| K4 | Data model: project kind/family/variant/application/modalities/processing status/stats; `incidents.project_id` | VERIFIED | additive migration `_add_missing_columns` (tested on a copy of the real DB: 30/30 incidents kept, `project_id` NULL = original) |
+| K5 | Project-aware pipeline, retrieval, API | VERIFIED | `process_case(project_id, knowledge_sources)`, `KnowledgeBase.search(sources=…)`, agent state `knowledge_sources`; incident list/detail/timeline/graph/decision scoped by project membership; `/api/projects/{id}/analysis|topology|knowledge|history`, case replay |
+| K6 | CLI `python -m aiops.projects inventory|setup|analyse` | VERIFIED | original project + 9 variant projects created from the real files; per-variant files cut from the combined dataset (rows of that variant only); archive links with size/entries/integrity/SHA-256; validation report per project; idempotent re-run |
+| K7 | Dashboard: cards (family, variant, modalities, cases, archives, records, processing status), filters (type, family, processing status), Analysis tab | VERIFIED | browser: cards, Analysis tab, case replay with double-click guard, dependency graph (observed vs documented), knowledge search limited to the variant, history; no console errors |
+| K8 | Isolation and failure tests | VERIFIED | `tests/test_variant_projects.py` 25 tests (see C) |
+| K9 | Processing per project | VERIFIED | 3 test cases per variant analysed (27 runs + 1 browser run); 0 incidents in a foreign project; original project still 30 incidents |
+| K10 | Feature branch commit + push | see below | |
+
+**Bugs found and fixed in P14**
+
+| Bug | How found | Root cause | Fix |
+|---|---|---|---|
+| Incidents of a project deleted during processing were not removed | code review while writing the test | the deletion ran in the same transaction as the error that was raised afterwards, so it was rolled back | commit the clean-up first, raise afterwards; test `test_project_deleted_during_processing_discards_its_results` |
+| `open_incident` would receive `project_id` twice (TypeError) | review of the patch before applying it | audit detail and parameter used the same name | `open_incident` adds `project_id` to the audit detail itself |
+| Avatar initials "R·" for variant projects | browser | the middle dot counted as a word | variant projects show their code (e.g. `3TT`), words without letters/digits are skipped |
+| Case table buttons clipped at narrow widths | browser | long telemetry text and button labels | compact `M L T` column with tooltip, shorter labels |
+| Dashboard build failed (`rollup.win32-x64-msvc.node` blocked by Smart App Control) | build | native Rollup binary blocked; fresh copy also blocked | `rollup` aliased to `@rollup/wasm-node` (official WebAssembly build, same version 4.64.3) in `dashboard/package.json` |
+
+**Shared on purpose (documented limitation).** Variant projects use the detection/RCA models trained once on the train split of all variants, the application's documented topology inside the RCA engine, and the general runbooks/application notes. Their data, cases, incidents, files, past-incident retrieval, dependency view and history are per project. Per-variant retraining is not implemented (trainers write one global model set; RE3 variants have ~18 training cases each).
+
+**Tests (2026-11-27):** `pytest tests dataset_pipeline/tests` → **187 passed** (95 earlier + 67 Projects + 25 variant isolation); dashboard `tsc`, ESLint and `vite build` clean; `setup` re-run idempotent (10 projects, 91 files before and after).
 
 ## G. Next steps (priority order)
 

@@ -48,6 +48,7 @@ class State(TypedDict, total=False):
     recommendation: dict
     decision: dict | None
     steps: list[str]
+    knowledge_sources: list[str] | None     # P14: restrict past-incident retrieval to these dataset variants
     errors: list[str]
 
 
@@ -84,7 +85,8 @@ def summarize(state: State) -> dict:
     return {"context": ctx, "steps": _log(state, f"summarize: {len(ctx['evidence'])} evidence items")}
 
 
-def retrieve_docs(rca: RCAResult, application: str, datastores: set[str]) -> tuple[list[RetrievedDoc], list[RetrievedDoc]]:
+def retrieve_docs(rca: RCAResult, application: str, datastores: set[str],
+                  sources: list[str] | None = None) -> tuple[list[RetrievedDoc], list[RetrievedDoc]]:
     """Runbooks (best first) and similar past incidents for an RCA result."""
     top = rca.top
     k = kb()
@@ -101,7 +103,7 @@ def retrieve_docs(rca: RCAResult, application: str, datastores: set[str]) -> tup
             runbooks.append(RetrievedDoc(doc_id=gen["doc_id"], kind="runbook", title=gen["title"], score=0.0,
                                          text=gen["text"], metadata=gen["metadata"]))
     similar = k.search(query, k=3, kinds=["incident"], application=application,
-                       fault_type=rca.predicted_fault_type, mmr_lambda=None)
+                       fault_type=rca.predicted_fault_type, mmr_lambda=None, sources=sources)
     # Historical knowledge: if past incidents with the SAME root-cause service
     # agree on a runbook, prefer it (they are train-split cases only).
     same_root = [s for s in similar if top and s.metadata.get("root_cause_service") == top.service]
@@ -120,7 +122,8 @@ def retrieve_docs(rca: RCAResult, application: str, datastores: set[str]) -> tup
 def retrieve(state: State) -> dict:
     rca = RCAResult(**state["rca"])
     k = kb()
-    runbooks, similar = retrieve_docs(rca, state["application"], set(state.get("datastores", [])))
+    runbooks, similar = retrieve_docs(rca, state["application"], set(state.get("datastores", [])),
+                                      state.get("knowledge_sources"))
     notes = k.search(state["application"], k=1, kinds=["app_note"], application=state["application"])
     ctx = dict(state["context"])
     ctx["retrieved_runbooks"] = [{"id": r.doc_id, "title": r.title, "text": r.text[:2500],
@@ -240,12 +243,13 @@ def _to_investigation(state: dict) -> Investigation:
 
 
 def start_investigation(incident: Incident, rca: RCAResult, application: str, app_services: list[str],
-                        datastores: list[str]) -> tuple[str, Investigation]:
+                        datastores: list[str], knowledge_sources: list[str] | None = None) -> tuple[str, Investigation]:
     """Runs the graph up to the approval interrupt. Returns (thread_id, investigation)."""
     thread_id = f"T-{uuid.uuid4().hex[:12]}"
     cfg = {"configurable": {"thread_id": thread_id}, "recursion_limit": MAX_STEPS}
     graph().invoke({"incident": incident.model_dump(), "rca": rca.model_dump(), "application": application,
-                    "app_services": app_services, "datastores": datastores, "steps": [], "errors": []}, cfg)
+                    "app_services": app_services, "datastores": datastores, "steps": [], "errors": [],
+                    "knowledge_sources": knowledge_sources}, cfg)
     state = graph().get_state(cfg).values
     return thread_id, _to_investigation(state)
 

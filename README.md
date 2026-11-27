@@ -16,8 +16,8 @@ metrics + logs + traces ─▶ anomaly detection ─▶ incident correlation ─
 | [IMPLEMENTATION.md](IMPLEMENTATION.md) | Live task tracker, test log, audit and risk register (P12 onwards) |
 | [COMPARE.md](COMPARE.md) | Comparison with alternatives, with evidence |
 | [EVALUATION_RESULTS.md](EVALUATION_RESULTS.md) | Test-set results |
+| [docs/ALL_DATASET_PROJECT_INVENTORY.md](docs/ALL_DATASET_PROJECT_INVENTORY.md) | All dataset variants, archives, duplicates and their projects |
 | [ALGORITHMS.md](ALGORITHMS.md) | Every algorithm and where it lives |
-| [CLAUDE.md](CLAUDE.md) | Development rules and conventions |
 | [IMPLEMENTATION_PLAN.md](IMPLEMENTATION_PLAN.md) | History of phases P0–P11 (frozen) |
 
 ## What each stage does

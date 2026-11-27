@@ -20,16 +20,14 @@ from aiops.db.session import session_scope
 from aiops.detection.runner import estimated_onset, run_detection, trigger_detectors
 from aiops.rca.engine import run_rca
 from aiops.topology.graph import app_graph
+from aiops.db.audit import audit  # noqa: F401  (re-exported for callers)
 
 INVESTIGATE_MIN_SEVERITY = "warning"
 
 
-def audit(s, incident_id, actor, action, **detail):
-    s.add(AuditRow(ts=time.time(), incident_id=incident_id, actor=actor, action=action, detail=detail))
-
-
-def _persist_incident(s, inc: Incident, source: str, onset: float):
+def _persist_incident(s, inc: Incident, source: str, onset: float, project_id: str | None = None):
     row = IncidentRow(id=inc.incident_id, case_id=inc.case_id, source_dataset=source, application=inc.application,
+                      project_id=project_id,
                       start_time=inc.start_time, end_time=inc.end_time, estimated_onset=onset,
                       severity=inc.max_severity, status=inc.status, affected_services=inc.affected_services,
                       n_raw_alerts=inc.n_raw_alerts, n_events=len(inc.events), created_at=time.time())
@@ -57,7 +55,8 @@ def _persist_rca(row: IncidentRow, rca: RCAResult):
     row.rca = r
 
 
-def investigate_and_persist(s, row: IncidentRow, case, inc: Incident, onset: float, events, method: str = "evidence"):
+def investigate_and_persist(s, row: IncidentRow, case, inc: Incident, onset: float, events, method: str = "evidence",
+                            knowledge_sources: list[str] | None = None):
     """RCA + agent for one incident, persisted onto `row` (shared by batch
     replay and live mode). `case` holds only the telemetry visible at
     investigation time. Returns (rca, investigation)."""
@@ -70,7 +69,7 @@ def investigate_and_persist(s, row: IncidentRow, case, inc: Incident, onset: flo
     row.status = "RCA_READY"
     audit(s, inc.incident_id, "rca-engine", "rca_completed", status=rca.status,
            top=rca.top.service if rca.top else None, confidence=rca.confidence)
-    thread_id, inv = start_investigation(inc, rca, app, list(app_services(app)), datastores)
+    thread_id, inv = start_investigation(inc, rca, app, list(app_services(app)), datastores, knowledge_sources)
     row.thread_id = thread_id
     row.investigation = InvestigationRow(
         explanation=inv.explanation, llm_used=inv.llm_used, llm_model=inv.llm_model,
@@ -87,15 +86,21 @@ def investigate_and_persist(s, row: IncidentRow, case, inc: Incident, onset: flo
     return rca, inv
 
 
-def open_incident(s, inc: Incident, source: str, onset: float, actor: str, **audit_detail) -> IncidentRow:
-    row = _persist_incident(s, inc, source, onset)
+def open_incident(s, inc: Incident, source: str, onset: float, actor: str, project_id: str | None = None,
+                  **audit_detail) -> IncidentRow:
+    row = _persist_incident(s, inc, source, onset, project_id)
+    if project_id:
+        audit_detail["project_id"] = project_id
     audit(s, inc.incident_id, actor, "incident_opened", severity=inc.max_severity,
            raw_alerts=inc.n_raw_alerts, **audit_detail)
     return row
 
 
-def process_case(case_id: str, method: str = "evidence", actor: str = "system") -> list[str]:
-    """Batch replay: detection over the whole recorded case at once."""
+def process_case(case_id: str, method: str = "evidence", actor: str = "system", project_id: str | None = None,
+                 knowledge_sources: list[str] | None = None) -> list[str]:
+    """Batch replay: detection over the whole recorded case at once.
+    project_id/knowledge_sources (P14): incidents belong to that dataset-variant project and
+    retrieval of past incidents is limited to those variants. Defaults = the original project."""
     t0 = time.time()
     case = load_case(case_id)
     app = case.application
@@ -105,11 +110,12 @@ def process_case(case_id: str, method: str = "evidence", actor: str = "system") 
     with session_scope() as s:
         for inc in incidents:
             onset = estimated_onset(inc, app)
-            row = open_incident(s, inc, case.source, onset, actor, case_id=case_id, mode="batch")
+            row = open_incident(s, inc, case.source, onset, actor, project_id=project_id, case_id=case_id,
+                                mode="batch")
             ids.append(inc.incident_id)
             if SEVERITY_ORDER[inc.max_severity] < SEVERITY_ORDER[INVESTIGATE_MIN_SEVERITY]:
                 continue
-            investigate_and_persist(s, row, case, inc, onset, events, method)
+            investigate_and_persist(s, row, case, inc, onset, events, method, knowledge_sources)
     print(f"[pipeline] {case_id}: {len(events)} events -> {len(incidents)} incident(s) ({time.time()-t0:.1f}s)")
     return ids
 

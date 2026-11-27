@@ -16,6 +16,8 @@ dataset_pipeline/logs_run/
 LS/DATA/
 artifacts/case_store/
 artifacts/*.db
+# project workspace uploads (datasets can be hundreds of MB; user content)
+artifacts/projects/
 artifacts/traces_md5_before.txt
 # kept on purpose: artifacts/models (9 MB trained detectors/RCA), artifacts/kb_index,
 # artifacts/eval (the reported results)
@@ -37,3 +39,18 @@ LS/Real_Time_Anomaly_Detection_Using_Distributed_Tracing_in_Microservice_Cloud_A
 .env.*
 !.env.example
 artifacts/local_test_accounts.txt
+
+# ---------------------------------------------------------------- kept on disk, not in the repository
+# office documents (reports, paper, survey, templates) and the literature-survey working folder
+/*.docx
+/*.pptx
+/*.pdf
+/*.xlsx
+LS/
+# superseded status documents (replaced by PROJECT.md / IMPLEMENTATION.md)
+PROJECT_STATUS_AND_IMPLEMENTATION*.md
+# local AI-assistant tooling
+CLAUDE.md
+.claude/
+# generated data export
+dataset_pipeline/deliverable/

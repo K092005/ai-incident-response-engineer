@@ -79,6 +79,8 @@ Site-reliability and on-call engineers, platform/DevOps teams, AIOps researchers
 | Batch replay and live (streamed) replay with SSE | Implemented |
 | Dashboard: incidents, incident investigation, live monitoring, evaluation | Implemented |
 | Sign-in, sessions, roles, CSRF protection, rate limiting, audit of sign-ins | Implemented (P12) |
+| Projects workspace: datasets (validated, profiled, previewable), files and links, technologies, tasks, Markdown documentation, members | Implemented (P13) |
+| One isolated project per dataset variant (RE1-OB … RE3-TT) beside the original project; per-project cases, files, incidents, retrieval, dependency view and history | Implemented (P14) |
 | Connection to a real cluster (Prometheus/Loki/Jaeger) | **Planned** (`PrometheusFeed` stub with the queries documented) |
 | Executing approved actions | **Not planned** for this project (dry run by design) |
 
@@ -304,6 +306,10 @@ Windows 10/11 (development and verification machine); Python 3.11+ (3.12 used), 
 
 All phases P0–P11 (pipeline, detectors, RCA, retrieval, agent, API, dashboard, live mode, housekeeping) are complete and verified (see [IMPLEMENTATION_PLAN.md](IMPLEMENTATION_PLAN.md)). P12 (authentication, security hardening, UI/UX pass, tests, documentation) status is tracked at the top of [IMPLEMENTATION.md](IMPLEMENTATION.md).
 
+## 30b. Projects and dataset-variant isolation (P13, P14)
+
+The **original project** (AI Incident Response Engineer) is the complete system over all 736 cases; its incidents keep `project_id = NULL` and its pages (Incidents, Live monitoring, Evaluation) are unchanged. **Nine dataset-variant projects** (one per RCAEval variant, created by `python -m aiops.projects setup`) each hold only their own variant: per-variant files cut from the combined dataset (`combined_metrics.csv`, `combined_logs.csv`, `combined_traces.csv` where the modality exists, `labels.csv` kept separate as evaluation-only ground truth), a link to the untouched source archive with its SHA-256 and integrity result, and a validation report. In a variant project, *Analysis* lists only that variant's cases; running one creates incidents tagged with the project id; retrieval of past incidents is restricted to the same variant; the dependency view shows the documented topology plus edges observed in that variant's traces. Every incident and project endpoint checks project membership (others get "not found"). Shared on purpose: the trained detection/RCA models and the general runbooks (see Known limitations). Inventory: [docs/ALL_DATASET_PROJECT_INVENTORY.md](docs/ALL_DATASET_PROJECT_INVENTORY.md).
+
 ## 31. Known limitations
 
 - All telemetry is replayed from recordings; no live cluster is connected.
@@ -315,6 +321,8 @@ All phases P0–P11 (pipeline, detectors, RCA, retrieval, agent, API, dashboard,
 - Live sessions and the sign-in limiter live in process memory (lost on restart; not shared across workers).
 - No self-service password reset, no multi-factor authentication, no account management UI.
 - No automated frontend tests (manual browser E2E is recorded instead).
+
+- Dataset-variant projects share the detection/RCA models trained once on the train split of all variants (no per-variant retraining; RE3 variants have ~18 training cases each).
 
 ## 32. Future improvements
 

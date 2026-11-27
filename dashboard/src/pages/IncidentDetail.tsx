@@ -41,7 +41,9 @@ export default function IncidentDetail() {
   return (
     <div className="stack">
       <div>
-        <Link to="/" className="small">← all incidents</Link>
+        {d.project_id
+          ? <Link to={`/projects/${d.project_id}/analysis`} className="small">← {d.source_dataset} project analysis</Link>
+          : <Link to="/" className="small">← all incidents</Link>}
         <div className="row spread" style={{ marginTop: 6 }}>
           <div className="row">
             <h1 className="mono">{d.id}</h1>

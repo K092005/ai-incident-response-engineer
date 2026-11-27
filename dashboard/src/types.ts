@@ -25,6 +25,7 @@ export interface IncidentSummary {
   top_candidate: { service: string; confidence: number } | null
   rca_status: string | null
   recommendation: { id: string; action_id: string; status: string } | null
+  project_id?: string | null
 }
 
 export interface AnomalyEvent {
@@ -125,6 +126,7 @@ export interface GraphData {
 
 export interface Health {
   status: string
+  analysis?: { available: boolean; error: string | null }
   database: string
   llm: { enabled: boolean; model: string }
   models?: { status: string; seconds: number | null; error: string | null }
@@ -196,3 +198,186 @@ export interface SessionInfo {
   user: User
   csrf_token: string
 }
+
+// ------------------------------------------------------------------ projects workspace
+export type ProjectStatus = 'planning' | 'active' | 'on_hold' | 'completed'
+export type ProjectRole = 'owner' | 'editor' | 'viewer'
+
+export interface ProjectCounts { datasets: number; files: number; links: number; tasks: number; tasks_done: number; docs: number }
+
+export interface Project {
+  id: string
+  name: string
+  description: string
+  category: string
+  status: ProjectStatus
+  start_date: string
+  end_date: string | null
+  has_image: boolean
+  created_by: string
+  created_at: number
+  updated_at: number
+  deleted_at: number | null
+  my_role: ProjectRole
+  technologies: string[]
+  counts: ProjectCounts
+  progress: number | null
+  objective?: string
+  scope?: string
+  notes?: string
+  kind: 'general' | 'original' | 'dataset_variant'
+  dataset_family: string | null
+  dataset_variant: string | null
+  application: string | null
+  modalities: string[]
+  processing_status: 'not_prepared' | 'prepared' | 'partially_analysed' | 'analysed' | null
+  dataset_stats: DatasetStats
+}
+
+export interface DatasetStats {
+  cases?: { total?: number; train?: number; val?: number; test?: number }
+  records?: Record<string, number>
+  source_files?: number
+  archives?: string[]
+  integrity?: string[]
+  missing_modalities?: string[]
+}
+
+export interface ProjectCase { case_id: string; split: string | null; has_logs: boolean; has_traces: boolean; incidents: number; running: boolean }
+export interface ProjectAnalysis {
+  variant: string
+  cases: ProjectCase[]
+  summary: { cases: number; analysed_cases: number; incidents: number; running: number }
+}
+export interface ProjectTopology extends GraphData { variant: string; application: string; observed_edges: number; has_traces: boolean }
+export interface KnowledgeHit { doc_id: string; kind: string; title: string; score: number; text: string; source_case: string | null }
+export interface HistoryEntry { ts: number; actor: string; action: string; detail: Record<string, unknown> }
+
+export interface ProjectInput {
+  name?: string
+  description?: string
+  objective?: string
+  scope?: string
+  notes?: string
+  category?: string
+  status?: ProjectStatus
+  start_date?: string
+  end_date?: string | null
+  technologies?: string[]
+}
+
+export interface ProjectOptions {
+  statuses: ProjectStatus[]
+  project_roles: ProjectRole[]
+  task_statuses: TaskStatus[]
+  priorities: Priority[]
+  task_kinds: ('task' | 'milestone')[]
+  resource_types: string[]
+  tech_categories: string[]
+  dataset_extensions: string[]
+  resource_extensions: string[]
+  upload_max_bytes: number
+  image_max_bytes: number
+}
+
+export interface Member { user_id: number; email: string; display_name: string; role: ProjectRole; account_role: Role; added_at: number }
+
+export interface DatasetCategory { id: string; name: string; description: string; file_count: number }
+
+export interface ColumnInfo { name: string; type: string; nulls_in_sample: number; storage_type?: string }
+
+export interface FileProfile {
+  type?: 'table' | 'archive' | 'json' | 'text' | 'image' | 'document' | 'notebook'
+  columns?: ColumnInfo[]
+  column_count?: number
+  row_count?: number | null
+  row_count_exact?: boolean
+  sample_size?: number
+  inconsistent_rows?: number
+  encoding?: string
+  sheets?: { name: string; rows: number; columns: number }[]
+  entries?: number
+  uncompressed_bytes?: number
+  lines?: number
+  width?: number
+  height?: number
+  note?: string
+  [k: string]: unknown
+}
+
+export interface ProjectFile {
+  id: string
+  kind: 'dataset' | 'resource' | 'link'
+  name: string
+  ext: string
+  format: string
+  size_bytes: number
+  category_id: string | null
+  category: string | null
+  resource_type: string | null
+  url: string | null
+  description: string
+  labels: string[]
+  profile: FileProfile
+  version: number
+  uploaded_by: string
+  uploaded_at: number
+  updated_at: number
+  deleted_at: number | null
+  previewable: boolean
+  inline_image: boolean
+}
+
+export type FilePreview =
+  | { type: 'table'; columns: string[]; rows: (string | null)[][]; column_info: ColumnInfo[]; row_count: number | null; row_count_exact: boolean; sheet?: string; sheets?: string[] }
+  | { type: 'text'; text: string; truncated: boolean }
+  | { type: 'archive'; entries: number; uncompressed_bytes: number; listing: { name: string; size: number }[] }
+  | { type: 'image'; mime: string }
+  | { type: 'none'; message: string }
+
+export interface Technology { id: string; name: string; category: string; version: string; purpose: string }
+
+export type TaskStatus = 'pending' | 'in_progress' | 'completed'
+export type Priority = 'low' | 'medium' | 'high' | 'critical'
+
+export interface Task {
+  id: string
+  title: string
+  description: string
+  kind: 'task' | 'milestone'
+  priority: Priority
+  status: TaskStatus
+  due_date: string | null
+  completed_at: number | null
+  created_by: string
+  created_at: number
+  updated_at: number
+}
+
+export interface TaskSummary {
+  total: number
+  pending: number
+  in_progress: number
+  completed: number
+  percent: number
+  overdue: string[]
+  upcoming: string[]
+  milestones: number
+  milestones_done: number
+  today: string
+}
+
+export interface ProjectDoc {
+  id: string
+  title: string
+  version: number
+  created_by: string
+  created_at: number
+  updated_by: string
+  updated_at: number
+  deleted_at: number | null
+  size: number
+  content?: string
+}
+
+export interface DocRevision { id: string; version: number; title: string; saved_by: string; saved_at: number; size: number }

@@ -6,17 +6,23 @@ incidents 1-1 investigations
 incidents 1-* recommendations 1-* approvals
 audit_log: every state transition, decision, dry-run execution and sign-in
 users 1-* auth_sessions
+projects 1-* project_members, project_categories, project_files, project_technologies,
+             project_tasks, project_docs 1-* project_doc_revisions
 """
 from __future__ import annotations
 
 import time
 
-from sqlalchemy import JSON, Boolean, Float, ForeignKey, Integer, String, Text
+from sqlalchemy import JSON, BigInteger, Boolean, Float, ForeignKey, Integer, String, Text, UniqueConstraint
+from sqlalchemy.dialects.mysql import LONGTEXT
 from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column, relationship
 
 
 class Base(DeclarativeBase):
     pass
+
+
+LongText = Text().with_variant(LONGTEXT(), "mysql")   # MySQL TEXT stops at 64 kB
 
 
 class IncidentRow(Base):
@@ -35,6 +41,9 @@ class IncidentRow(Base):
     n_events: Mapped[int] = mapped_column(Integer)
     thread_id: Mapped[str | None] = mapped_column(String(32))
     created_at: Mapped[float] = mapped_column(Float, default=time.time)
+    # P14: NULL = the original AI Incident Response project; otherwise the dataset-variant
+    # project (projects.id) whose analysis produced this incident. Queries are always scoped by it.
+    project_id: Mapped[str | None] = mapped_column(String(32), nullable=True, index=True)
 
     events: Mapped[list["AnomalyEventRow"]] = relationship(back_populates="incident", cascade="all, delete-orphan")
     rca: Mapped["RCAResultRow | None"] = relationship(back_populates="incident", cascade="all, delete-orphan", uselist=False)
@@ -176,3 +185,145 @@ class AuditRow(Base):
     actor: Mapped[str] = mapped_column(String(128))
     action: Mapped[str] = mapped_column(String(64))
     detail: Mapped[dict] = mapped_column(JSON, default=dict)
+
+
+# ------------------------------------------------------------------ projects workspace (P13)
+class ProjectRow(Base):
+    """A project in the Projects workspace. Soft-deleted rows (deleted_at set) are in the trash."""
+    __tablename__ = "projects"
+    id: Mapped[str] = mapped_column(String(32), primary_key=True)              # PRJ-…
+    name: Mapped[str] = mapped_column(String(120))
+    name_key: Mapped[str | None] = mapped_column(String(120), unique=True, nullable=True)  # lower(name); NULL in trash
+    description: Mapped[str] = mapped_column(Text)
+    objective: Mapped[str] = mapped_column(Text, default="")
+    scope: Mapped[str] = mapped_column(Text, default="")
+    category: Mapped[str] = mapped_column(String(60), index=True)
+    status: Mapped[str] = mapped_column(String(16), index=True)
+    start_date: Mapped[str] = mapped_column(String(10))                        # YYYY-MM-DD
+    end_date: Mapped[str | None] = mapped_column(String(10), nullable=True)
+    notes: Mapped[str] = mapped_column(Text, default="")
+    image_mime: Mapped[str | None] = mapped_column(String(32), nullable=True)  # cover image stored on disk
+    # P14: general (user-created) | original (the AI Incident Response system itself) | dataset_variant
+    kind: Mapped[str] = mapped_column(String(24), default="general", index=True)
+    dataset_family: Mapped[str | None] = mapped_column(String(16), nullable=True)       # RE1 | RE2 | RE3
+    dataset_variant: Mapped[str | None] = mapped_column(String(16), nullable=True, unique=True)  # RE1-OB, ...
+    application: Mapped[str | None] = mapped_column(String(64), nullable=True)
+    modalities: Mapped[list] = mapped_column(JSON, default=list)                        # metrics/logs/traces
+    processing_status: Mapped[str | None] = mapped_column(String(24), nullable=True)
+    dataset_stats: Mapped[dict] = mapped_column(JSON, default=dict)                     # counts, archive, time range
+    created_by: Mapped[str] = mapped_column(String(254))
+    created_at: Mapped[float] = mapped_column(Float, default=time.time)
+    updated_at: Mapped[float] = mapped_column(Float, default=time.time, index=True)
+    deleted_at: Mapped[float | None] = mapped_column(Float, nullable=True, index=True)
+    members: Mapped[list["ProjectMemberRow"]] = relationship(cascade="all, delete-orphan")
+    categories: Mapped[list["ProjectCategoryRow"]] = relationship(cascade="all, delete-orphan")
+    files: Mapped[list["ProjectFileRow"]] = relationship(cascade="all, delete-orphan")
+    technologies: Mapped[list["ProjectTechnologyRow"]] = relationship(cascade="all, delete-orphan")
+    tasks: Mapped[list["ProjectTaskRow"]] = relationship(cascade="all, delete-orphan")
+    docs: Mapped[list["ProjectDocRow"]] = relationship(cascade="all, delete-orphan")
+
+
+class ProjectMemberRow(Base):
+    __tablename__ = "project_members"
+    __table_args__ = (UniqueConstraint("project_id", "user_id"),)
+    id: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=True)
+    project_id: Mapped[str] = mapped_column(ForeignKey("projects.id", ondelete="CASCADE"), index=True)
+    user_id: Mapped[int] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"), index=True)
+    role: Mapped[str] = mapped_column(String(16))                              # owner | editor | viewer
+    added_at: Mapped[float] = mapped_column(Float, default=time.time)
+    user: Mapped[UserRow] = relationship()
+
+
+class ProjectCategoryRow(Base):
+    """User-defined dataset category of one project (for example: Combined metrics)."""
+    __tablename__ = "project_categories"
+    __table_args__ = (UniqueConstraint("project_id", "name_key"),)
+    id: Mapped[str] = mapped_column(String(32), primary_key=True)              # CAT-…
+    project_id: Mapped[str] = mapped_column(ForeignKey("projects.id", ondelete="CASCADE"), index=True)
+    name: Mapped[str] = mapped_column(String(80))
+    name_key: Mapped[str] = mapped_column(String(80))
+    description: Mapped[str] = mapped_column(Text, default="")
+    created_at: Mapped[float] = mapped_column(Float, default=time.time)
+
+
+class ProjectFileRow(Base):
+    """A dataset, a resource file or a link/code reference of one project.
+    Uploaded content lives at artifacts/projects/<project_id>/files/<id>; the
+    uploaded file name is only metadata and never part of a path."""
+    __tablename__ = "project_files"
+    id: Mapped[str] = mapped_column(String(32), primary_key=True)              # FIL-…
+    project_id: Mapped[str] = mapped_column(ForeignKey("projects.id", ondelete="CASCADE"), index=True)
+    kind: Mapped[str] = mapped_column(String(16), index=True)                  # dataset | resource | link
+    category_id: Mapped[str | None] = mapped_column(ForeignKey("project_categories.id", ondelete="SET NULL"), nullable=True)
+    resource_type: Mapped[str | None] = mapped_column(String(32), nullable=True)
+    display_name: Mapped[str] = mapped_column(String(160))
+    ext: Mapped[str] = mapped_column(String(16), default="")
+    size_bytes: Mapped[int] = mapped_column(BigInteger, default=0)
+    sha256: Mapped[str | None] = mapped_column(String(64), nullable=True, index=True)
+    url: Mapped[str | None] = mapped_column(String(500), nullable=True)        # links / code references
+    description: Mapped[str] = mapped_column(Text, default="")
+    labels: Mapped[list] = mapped_column(JSON, default=list)
+    profile: Mapped[dict] = mapped_column(JSON, default=dict)                  # columns, row count, … (see storage.py)
+    version: Mapped[int] = mapped_column(Integer, default=1)
+    uploaded_by: Mapped[str] = mapped_column(String(254))
+    uploaded_at: Mapped[float] = mapped_column(Float, default=time.time)
+    updated_at: Mapped[float] = mapped_column(Float, default=time.time)
+    deleted_at: Mapped[float | None] = mapped_column(Float, nullable=True)
+
+
+class ProjectTechnologyRow(Base):
+    __tablename__ = "project_technologies"
+    __table_args__ = (UniqueConstraint("project_id", "name_key"),)
+    id: Mapped[str] = mapped_column(String(32), primary_key=True)              # TEC-…
+    project_id: Mapped[str] = mapped_column(ForeignKey("projects.id", ondelete="CASCADE"), index=True)
+    name: Mapped[str] = mapped_column(String(80))
+    name_key: Mapped[str] = mapped_column(String(80))
+    category: Mapped[str] = mapped_column(String(40), default="Other")
+    version: Mapped[str] = mapped_column(String(40), default="")
+    purpose: Mapped[str] = mapped_column(Text, default="")
+    created_at: Mapped[float] = mapped_column(Float, default=time.time)
+
+
+class ProjectTaskRow(Base):
+    __tablename__ = "project_tasks"
+    id: Mapped[str] = mapped_column(String(32), primary_key=True)              # TSK-…
+    project_id: Mapped[str] = mapped_column(ForeignKey("projects.id", ondelete="CASCADE"), index=True)
+    title: Mapped[str] = mapped_column(String(200))
+    description: Mapped[str] = mapped_column(Text, default="")
+    kind: Mapped[str] = mapped_column(String(16), default="task")              # task | milestone
+    priority: Mapped[str] = mapped_column(String(16), default="medium")        # low | medium | high | critical
+    status: Mapped[str] = mapped_column(String(16), default="pending")         # pending | in_progress | completed
+    due_date: Mapped[str | None] = mapped_column(String(10), nullable=True)
+    completed_at: Mapped[float | None] = mapped_column(Float, nullable=True)
+    created_by: Mapped[str] = mapped_column(String(254))
+    created_at: Mapped[float] = mapped_column(Float, default=time.time)
+    updated_at: Mapped[float] = mapped_column(Float, default=time.time)
+
+
+class ProjectDocRow(Base):
+    """Markdown document of a project. `version` increases on every save (optimistic locking)."""
+    __tablename__ = "project_docs"
+    id: Mapped[str] = mapped_column(String(32), primary_key=True)              # DOC-…
+    project_id: Mapped[str] = mapped_column(ForeignKey("projects.id", ondelete="CASCADE"), index=True)
+    title: Mapped[str] = mapped_column(String(200))
+    content: Mapped[str] = mapped_column(LongText, default="")
+    version: Mapped[int] = mapped_column(Integer, default=1)
+    created_by: Mapped[str] = mapped_column(String(254))
+    created_at: Mapped[float] = mapped_column(Float, default=time.time)
+    updated_by: Mapped[str] = mapped_column(String(254))
+    updated_at: Mapped[float] = mapped_column(Float, default=time.time)
+    deleted_at: Mapped[float | None] = mapped_column(Float, nullable=True)
+    revisions: Mapped[list["ProjectDocRevisionRow"]] = relationship(cascade="all, delete-orphan",
+                                                                    order_by="ProjectDocRevisionRow.version")
+
+
+class ProjectDocRevisionRow(Base):
+    """Earlier versions of a document (the newest REVISIONS_KEPT are kept)."""
+    __tablename__ = "project_doc_revisions"
+    id: Mapped[str] = mapped_column(String(32), primary_key=True)              # REV-…
+    doc_id: Mapped[str] = mapped_column(ForeignKey("project_docs.id", ondelete="CASCADE"), index=True)
+    version: Mapped[int] = mapped_column(Integer)
+    title: Mapped[str] = mapped_column(String(200))
+    content: Mapped[str] = mapped_column(LongText)
+    saved_by: Mapped[str] = mapped_column(String(254))
+    saved_at: Mapped[float] = mapped_column(Float)

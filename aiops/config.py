@@ -53,6 +53,13 @@ LOGIN_MAX_FAILURES = _env_int("AIOPS_LOGIN_MAX_FAILURES", 5)        # per accoun
 LOGIN_WINDOW_MINUTES = _env_int("AIOPS_LOGIN_WINDOW_MINUTES", 15)
 PASSWORD_MIN_LENGTH = 10
 MAX_BODY_BYTES = 64 * 1024                                         # largest JSON body the API accepts
+
+# --- projects workspace (P13) --------------------------------------------
+PROJECTS_DIR = ARTIFACTS / "projects"                               # <PRJ-id>/files/<FIL-id>, never user file names
+UPLOAD_MAX_BYTES = _env_int("AIOPS_UPLOAD_MAX_MB", 512) * 1024 * 1024  # one uploaded file (largest real dataset: 480 MB)
+IMAGE_MAX_BYTES = 2 * 1024 * 1024                                  # project cover image
+DOC_MAX_BYTES = 2 * 1024 * 1024                                    # one documentation save (JSON body)
+PROFILE_EXACT_MAX_BYTES = 100 * 1024 * 1024                        # above this, CSV row counts are estimated
 # The dashboard dev server proxies /api, so cross-origin access is normally not needed.
 CORS_ORIGINS = [o.strip() for o in os.environ.get(
     "AIOPS_CORS_ORIGINS", "http://localhost:5173,http://127.0.0.1:5173").split(",") if o.strip()]
@@ -64,5 +71,5 @@ RCA_STEP_SEC = 60             # resolution used for RCA features and the dashboa
 
 SPLITS = ("train", "val", "test")
 
-for _d in (ARTIFACTS, CASE_STORE, MODELS_DIR, KB_INDEX_DIR, EVAL_DIR):
+for _d in (ARTIFACTS, CASE_STORE, MODELS_DIR, KB_INDEX_DIR, EVAL_DIR, PROJECTS_DIR):
     _d.mkdir(parents=True, exist_ok=True)

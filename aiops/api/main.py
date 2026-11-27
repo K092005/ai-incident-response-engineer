@@ -8,8 +8,11 @@ engineer role and the X-CSRF-Token header (see aiops/api/security.py).
 """
 from __future__ import annotations
 
+import importlib
 import json
+import logging
 import math
+import time
 from contextlib import asynccontextmanager
 from pathlib import Path
 
@@ -21,6 +24,7 @@ from fastapi.responses import FileResponse, JSONResponse, StreamingResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 from sqlalchemy import select
+from sqlalchemy.exc import OperationalError
 
 from aiops import config
 from aiops.agent import llm
@@ -29,22 +33,52 @@ from aiops.api.security import (ID_PATTERN, SecurityMiddleware, csrf_protect, cu
 from aiops.auth import service as auth
 from aiops.auth.ratelimit import FailureLimiter
 from aiops.auth.service import CurrentUser
-from aiops.data import labels as L
-from aiops.data.loader import case_exists, list_cases, load_case
+from aiops.db.audit import audit
 from aiops.db.models import AuditRow, IncidentRow, RecommendationRow
 from aiops.db.session import db_kind, session_scope
-from aiops.rca.methods import learned_weights
-from aiops.service import pipeline
-from aiops.service.pipeline import audit
-from aiops.topology.graph import case_graph, to_json
+from aiops.projects import service as project_svc
+from aiops.projects.service import ProjectError
+from aiops.projects.storage import UploadError
+from aiops.api import projects as projects_api
+
+log = logging.getLogger("aiops.api")
+
+# ------------------------------------------------------------------- analysis stack (lazy)
+# pandas, scikit-learn, PyTorch & co. are imported on first use, not at start-up, so the API
+# (sign-in, projects, stored incidents) still starts when a native library cannot be loaded
+# (e.g. blocked by Windows Smart App Control). Routes that need them answer 503 with the reason.
+_ANALYSIS_ERR: dict = {"error": None, "checked": 0.0}
+
+
+def analysis(module: str):
+    try:
+        mod = importlib.import_module(module)
+    except ImportError as e:
+        _ANALYSIS_ERR.update(error=f"{type(e).__name__}: {e}", checked=time.time())
+        raise HTTPException(503, "Analysis features are unavailable on this server because a required library "
+                                 f"could not be loaded ({e}). Stored incidents and projects still work.")
+    _ANALYSIS_ERR.update(error=None, checked=time.time())
+    return mod
+
+
+def analysis_status() -> dict:
+    """Probe (at most once a minute) whether the analysis stack loads."""
+    if time.time() - _ANALYSIS_ERR["checked"] > 60:
+        try:
+            analysis("aiops.service.pipeline")
+        except HTTPException:
+            pass
+    return {"available": _ANALYSIS_ERR["error"] is None, "error": _ANALYSIS_ERR["error"]}
 
 @asynccontextmanager
 async def lifespan(_app):
     # live sessions need the detectors + knowledge index in memory; load them once, in the background
-    from aiops.live.session import warm_in_background
     with session_scope() as s:
         auth.purge_expired_sessions(s)
-    warm_in_background()
+    try:
+        analysis("aiops.live.session").warm_in_background()
+    except HTTPException as e:
+        log.warning("analysis stack not loaded at start-up: %s", e.detail)
     yield
 
 
@@ -55,6 +89,21 @@ app.add_middleware(CORSMiddleware, allow_origins=config.CORS_ORIGINS, allow_meth
 app.add_middleware(SecurityMiddleware)
 app.add_exception_handler(RequestValidationError, validation_error_handler)
 app.add_exception_handler(Exception, unhandled_error_handler)
+
+
+async def _user_error(_request: Request, exc):
+    """ProjectError / UploadError: expected, user-facing problems (status + message)."""
+    return JSONResponse({"detail": exc.message}, status_code=exc.status)
+
+
+async def _db_unavailable(_request: Request, exc: OperationalError):
+    log.error("database error: %s", exc)
+    return JSONResponse({"detail": "The database is not reachable right now. Please try again shortly."}, status_code=503)
+
+
+app.add_exception_handler(ProjectError, _user_error)
+app.add_exception_handler(UploadError, _user_error)
+app.add_exception_handler(OperationalError, _db_unavailable)
 
 # Everything on this router requires a signed-in user; it is mounted below.
 api = APIRouter(prefix="/api", dependencies=[Depends(current_user)])
@@ -78,13 +127,18 @@ def _clean(x):
 # ------------------------------------------------------------------- system
 @app.get("/api/health")
 def health():
-    from aiops.live.session import WARM_STATE
+    status = analysis_status()
+    try:
+        WARM_STATE = analysis("aiops.live.session").WARM_STATE
+    except HTTPException:
+        WARM_STATE = {"status": "unavailable", "seconds": None, "error": status["error"]}
     try:
         import pyarrow  # noqa: F401  - the case store is parquet; without it nothing can load
         parquet_ok = True
     except ImportError:
         parquet_ok = False
-    return {"status": "ok" if parquet_ok else "degraded", "pyarrow": parquet_ok, "database": db_kind(), "llm": {"enabled": llm.available(), "model": config.LLM_MODEL},
+    return {"status": "ok" if parquet_ok and status["available"] else "degraded", "pyarrow": parquet_ok,
+            "analysis": status, "database": db_kind(), "llm": {"enabled": llm.available(), "model": config.LLM_MODEL},
             "models": WARM_STATE,
             "cases_in_store": len(list(config.CASE_STORE.glob("*/meta.json")))}
 
@@ -162,9 +216,9 @@ def logout(request: Request, response: Response):
 @api.get("/cases")
 def cases(split: str | None = Query(None, max_length=16), source: str | None = Query(None, max_length=32),
           application: str | None = Query(None, max_length=64), limit: int = Query(1000, ge=1, le=1000)):
-    sp = L.split_of()
+    sp = analysis("aiops.data.labels").split_of()
     out = []
-    for m in list_cases():
+    for m in analysis("aiops.data.loader").list_cases():
         cid = m["combined_case_id"]
         m = {k: m[k] for k in ("combined_case_id", "source_dataset", "application", "has_logs", "has_traces") if k in m}
         m["split"] = sp.get(cid)
@@ -178,9 +232,9 @@ def cases(split: str | None = Query(None, max_length=16), source: str | None = Q
 @api.post("/cases/{case_id}/replay")
 def replay(case_id: str = Id(), method: str = Query("evidence", pattern="^(evidence|pagerank|baro|nsigma)$"),
            user: CurrentUser = Depends(require_engineer)):
-    if not case_exists(case_id):
+    if not analysis("aiops.data.loader").case_exists(case_id):
         raise HTTPException(404, f"unknown case {case_id}")
-    ids = pipeline.process_case(case_id, method=method, actor=user.email)
+    ids = analysis("aiops.service.pipeline").process_case(case_id, method=method, actor=user.email)
     return {"case_id": case_id, "incident_ids": ids}
 
 
@@ -189,6 +243,7 @@ def ground_truth(case_id: str = Id()):
     """EVALUATION ONLY - never used by the pipeline; shown in the dashboard so
     a demo viewer can check the result against the injected fault."""
     try:
+        L = analysis("aiops.data.labels")
         lab = L.label(case_id)
     except KeyError:
         raise HTTPException(404, case_id)
@@ -201,6 +256,7 @@ def _incident_summary(r: IncidentRow) -> dict:
     top = r.rca.candidates[0] if r.rca and r.rca.candidates else None
     rec = r.recommendations[-1] if r.recommendations else None
     return {"id": r.id, "case_id": r.case_id, "application": r.application, "source_dataset": r.source_dataset,
+            "project_id": r.project_id,
             "start_time": r.start_time, "estimated_onset": r.estimated_onset, "severity": r.severity,
             "status": r.status, "affected_services": r.affected_services, "n_raw_alerts": r.n_raw_alerts,
             "n_events": r.n_events, "created_at": r.created_at,
@@ -209,21 +265,40 @@ def _incident_summary(r: IncidentRow) -> dict:
             "recommendation": {"id": rec.id, "action_id": rec.action_id, "status": rec.status} if rec else None}
 
 
+def _incident_for(s, user: CurrentUser, incident_id: str, need: str = "read") -> IncidentRow:
+    """P14: an incident of a dataset-variant project is visible only to that project's members
+    (same "not found" as an unknown id); incidents of the original project have project_id NULL."""
+    r = s.get(IncidentRow, incident_id)
+    if r is None:
+        raise HTTPException(404, incident_id)
+    if r.project_id:
+        try:
+            project_svc.access(s, user, r.project_id, need)
+        except ProjectError as e:
+            raise HTTPException(404 if e.status == 404 else e.status, incident_id if e.status == 404 else e.message)
+    return r
+
+
 @api.get("/incidents")
-def incidents(case_id: str | None = Query(None, pattern=ID_PATTERN), limit: int = Query(200, ge=1, le=1000)):
+def incidents(case_id: str | None = Query(None, pattern=ID_PATTERN), limit: int = Query(200, ge=1, le=1000),
+              project_id: str | None = Query(None, pattern=ID_PATTERN), user: CurrentUser = Depends(current_user)):
+    """Without project_id: the original project's incidents. With project_id: that project's (members only)."""
     with session_scope() as s:
         q = select(IncidentRow).order_by(IncidentRow.created_at.desc()).limit(limit)
+        if project_id:
+            project_svc.access(s, user, project_id)
+            q = q.where(IncidentRow.project_id == project_id)
+        else:
+            q = q.where(IncidentRow.project_id.is_(None))
         if case_id:
             q = q.where(IncidentRow.case_id == case_id)
         return _clean([_incident_summary(r) for r in s.scalars(q)])
 
 
 @api.get("/incidents/{incident_id}")
-def incident(incident_id: str = Id()):
+def incident(incident_id: str = Id(), user: CurrentUser = Depends(current_user)):
     with session_scope() as s:
-        r = s.get(IncidentRow, incident_id)
-        if r is None:
-            raise HTTPException(404, incident_id)
+        r = _incident_for(s, user, incident_id)
         out = _incident_summary(r)
         out["events"] = [{"id": e.id, "timestamp": e.timestamp, "service": e.service, "signal_type": e.signal_type,
                           "detector": e.detector, "metric_name": e.metric_name, "observed_value": e.observed_value,
@@ -259,17 +334,15 @@ def incident(incident_id: str = Id()):
 
 @api.get("/incidents/{incident_id}/timeline")
 def timeline(incident_id: str = Id(), metrics: str = Query("cpu,mem,latency_p90,error,throughput", max_length=200),
-             max_services: int = Query(6, ge=1, le=20)):
+             max_services: int = Query(6, ge=1, le=20), user: CurrentUser = Depends(current_user)):
     with session_scope() as s:
-        r = s.get(IncidentRow, incident_id)
-        if r is None:
-            raise HTTPException(404, incident_id)
+        r = _incident_for(s, user, incident_id)
         services = ([c.service for c in r.rca.candidates[:3]] if r.rca else []) + list(r.affected_services)
         services = list(dict.fromkeys(services))[:max_services]
         events = [{"timestamp": e.timestamp, "service": e.service, "detector": e.detector,
                    "metric_name": e.metric_name, "severity": e.severity} for e in r.events]
         case_id, onset, start = r.case_id, r.estimated_onset, r.start_time
-    case = load_case(case_id)
+    case = analysis("aiops.data.loader").load_case(case_id)
     m = case.metrics
     series = []
     for svc in services:
@@ -283,17 +356,16 @@ def timeline(incident_id: str = Id(), metrics: str = Query("cpu,mem,latency_p90,
 
 
 @api.get("/incidents/{incident_id}/graph")
-def graph(incident_id: str = Id()):
+def graph(incident_id: str = Id(), user: CurrentUser = Depends(current_user)):
     with session_scope() as s:
-        r = s.get(IncidentRow, incident_id)
-        if r is None:
-            raise HTTPException(404, incident_id)
+        r = _incident_for(s, user, incident_id)
         ranks = {c.service: (c.rank, c.confidence) for c in r.rca.candidates} if r.rca else {}
         path = r.rca.causal_path if r.rca else []
         affected = set(r.affected_services) | (set(r.rca.affected_services) if r.rca else set())
         case_id = r.case_id
-    case = load_case(case_id)
-    g = to_json(case_graph(case.application, case.edges, case.services))
+    case = analysis("aiops.data.loader").load_case(case_id)
+    tg = analysis("aiops.topology.graph")
+    g = tg.to_json(tg.case_graph(case.application, case.edges, case.services))
     for n in g["nodes"]:
         rk = ranks.get(n["id"])
         n["rank"], n["confidence"] = (rk if rk else (None, None))
@@ -314,8 +386,12 @@ class DecisionIn(BaseModel):
 def decision(body: DecisionIn, recommendation_id: str = Id(), user: CurrentUser = Depends(require_engineer)):
     if body.decision not in ("approve", "reject"):
         raise HTTPException(422, "decision must be 'approve' or 'reject'")
+    with session_scope() as s:                       # P14: project incidents need edit rights in that project
+        rec = s.get(RecommendationRow, recommendation_id)
+        if rec is not None:
+            _incident_for(s, user, rec.incident_id, need="edit")
     try:
-        return pipeline.decide(recommendation_id, body.decision, user.email, body.comment.strip())
+        return analysis("aiops.service.pipeline").decide(recommendation_id, body.decision, user.email, body.comment.strip())
     except KeyError:
         raise HTTPException(404, recommendation_id)
     except ValueError as e:
@@ -331,8 +407,8 @@ class LiveStartIn(BaseModel):
 
 @api.post("/live/sessions")
 def live_start(body: LiveStartIn, user: CurrentUser = Depends(require_engineer)):
-    from aiops.live import manager
-    if not case_exists(body.case_id):
+    manager = analysis("aiops.live.manager")
+    if not analysis("aiops.data.loader").case_exists(body.case_id):
         raise HTTPException(404, f"unknown case {body.case_id}")
     if not (0.5 <= body.speed <= 120):
         raise HTTPException(422, "speed must be between 0.5x and 120x")
@@ -347,13 +423,12 @@ def live_start(body: LiveStartIn, user: CurrentUser = Depends(require_engineer))
 
 @api.get("/live/sessions")
 def live_list():
-    from aiops.live import manager
+    manager = analysis("aiops.live.manager")
     return _clean([s.state() for s in manager.all_sessions()])
 
 
 def _live(session_id: str):
-    from aiops.live import manager
-    s = manager.get(session_id)
+    s = analysis("aiops.live.manager").get(session_id)
     if s is None:
         raise HTTPException(404, f"unknown live session {session_id}")
     return s
@@ -403,7 +478,7 @@ def live_timeline(session_id: str = Id(), metrics: str = Query("cpu,mem,latency_
                   max_services: int = Query(5, ge=1, le=20)):
     """Metric series visible so far. Services: incident candidates/affected
     services first, otherwise the services deviating most from their warm-up."""
-    from aiops.detection.base import zframe
+    zframe = analysis("aiops.detection.base").zframe
     s = _live(session_id)
     snap = s.feed.snapshot()
     m = snap.metrics
@@ -443,12 +518,13 @@ def eval_summary():
     out = {}
     for p in sorted(config.EVAL_DIR.glob("*.json")):
         out[p.stem] = json.loads(p.read_text())
-    out["rca_learned_weights"] = learned_weights()
+    out["rca_learned_weights"] = analysis("aiops.rca.methods").learned_weights()
     tuning = config.MODELS_DIR / "detection_params.json"
     out["detection_params"] = json.loads(tuning.read_text()) if tuning.exists() else None
     return _clean(out)
 
 
+api.include_router(projects_api.router)      # /api/projects/* (same sign-in requirement)
 app.include_router(api)
 
 

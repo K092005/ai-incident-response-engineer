@@ -104,9 +104,14 @@ class KnowledgeBase:
             self.emb.model = SentenceTransformer(self.meta["model"], device="cpu")
         self._vecs = self.index.reconstruct_n(0, self.index.ntotal)
 
-    def _ok(self, d, kinds, application, fault_type):
+    def _ok(self, d, kinds, application, fault_type, sources=None):
         md = d.get("metadata", {})
         if kinds and d["kind"] not in kinds:
+            return False
+        # P14: a dataset-variant project only sees past incidents of its own variant
+        # (runbooks and application notes are general knowledge, not dataset records)
+        if sources is not None and d["kind"] == "incident" and \
+                str(md.get("source_case", "")).split("__")[0] not in sources:
             return False
         if application and d["kind"] in ("incident", "app_note") and md.get("application") != application:
             return False
@@ -115,11 +120,12 @@ class KnowledgeBase:
         return True
 
     def search(self, query: str, k: int = 3, kinds: list[str] | None = None, application: str | None = None,
-               fault_type: str | None = None, mmr_lambda: float | None = 0.7) -> list[RetrievedDoc]:
+               fault_type: str | None = None, mmr_lambda: float | None = 0.7,
+               sources: list[str] | None = None) -> list[RetrievedDoc]:
         q = self.emb.encode([query])
         sims, ids = self.index.search(q, len(self.docs))
         cand = [(int(i), float(s)) for i, s in zip(ids[0], sims[0])
-                if i >= 0 and self._ok(self.docs[i], kinds, application, fault_type)][: max(k * 5, 10)]
+                if i >= 0 and self._ok(self.docs[i], kinds, application, fault_type, sources)][: max(k * 5, 10)]
         if mmr_lambda is not None and len(cand) > k:
             chosen = [cand.pop(0)]
             while cand and len(chosen) < k:

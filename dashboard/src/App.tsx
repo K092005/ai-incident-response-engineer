@@ -10,6 +10,8 @@ import IncidentDetail from './pages/IncidentDetail'
 import Evaluation from './pages/Evaluation'
 import Login from './pages/Login'
 import { LiveHome, LiveSessionView } from './pages/Live'
+import ProjectsList from './pages/projects/ProjectsList'
+import ProjectWorkspace from './pages/projects/ProjectWorkspace'
 
 export default function App() {
   return (
@@ -48,6 +50,7 @@ function Shell() {
           <NavLink to="/live">Live monitoring</NavLink>
           <NavLink to="/" end>Incidents</NavLink>
           <NavLink to="/evaluation">Evaluation</NavLink>
+          <NavLink to="/projects">Projects</NavLink>
         </div>
         <div className="status" aria-label="System status">
           {health ? (
@@ -56,6 +59,7 @@ function Shell() {
               <div>Database: {health.database}</div>
               <div>Explanations: {health.llm.enabled ? health.llm.model : 'template mode'}</div>
               <div>Models: {health.models?.status ?? '–'}</div>
+              {health.analysis && !health.analysis.available && <div className="warn-text" title={health.analysis.error ?? ''}>Analysis libraries unavailable</div>}
               <div>{health.cases_in_store} replayable cases</div>
             </>
           ) : healthErr ? <div>API <span className="badge critical">offline</span></div> : <div className="muted">Checking status…</div>}
@@ -78,6 +82,9 @@ function Shell() {
           <Route path="/evaluation" element={<Evaluation />} />
           <Route path="/live" element={<LiveHome />} />
           <Route path="/live/:id" element={<LiveSessionView />} />
+          <Route path="/projects" element={<ProjectsList />} />
+          <Route path="/projects/:id" element={<ProjectWorkspace />} />
+          <Route path="/projects/:id/:tab" element={<ProjectWorkspace />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
       </main>

@@ -9,6 +9,9 @@ const STATUS_CLASS: Record<string, string> = {
   APPROVED: 'ok', REJECTED: 'critical', RESOLVED: 'ok', FAILED: 'critical',
   awaiting_approval: 'warning', proposed: 'accent', dry_run_executed: 'ok', rejected: 'critical', blocked: 'critical',
   completed: 'ok', ambiguous: 'warning', insufficient_evidence: 'critical',
+  // projects workspace
+  planning: 'info', active: 'accent', on_hold: 'warning', pending: 'neutral', in_progress: 'accent',
+  not_prepared: 'neutral', prepared: 'info', partially_analysed: 'warning', analysed: 'ok',
 }
 
 export function StatusBadge({ s }: { s: string }) {
@@ -18,4 +21,9 @@ export function StatusBadge({ s }: { s: string }) {
 const RISK_CLASS: Record<string, string> = { low: 'ok', medium: 'warning', high: 'critical', critical: 'critical' }
 export function RiskBadge({ r }: { r: string }) {
   return <span className={`badge ${RISK_CLASS[r] ?? 'neutral'}`}>{r} risk</span>
+}
+
+const PRIORITY_CLASS: Record<string, string> = { low: 'neutral', medium: 'info', high: 'warning', critical: 'critical' }
+export function PriorityBadge({ p }: { p: string }) {
+  return <span className={`badge ${PRIORITY_CLASS[p] ?? 'neutral'}`}>{p}</span>
 }

@@ -93,6 +93,7 @@ The application reads **environment variables only** (it does not load `.env` fi
 | `AIOPS_LOGIN_MAX_FAILURES` | `5` | failed sign-ins per e-mail + client before lock-out |
 | `AIOPS_LOGIN_WINDOW_MINUTES` | `15` | lock-out window |
 | `AIOPS_CORS_ORIGINS` | `http://localhost:5173,http://127.0.0.1:5173` | only needed if another origin calls the API directly |
+| `AIOPS_UPLOAD_MAX_MB` | `512` | largest single file accepted by the Projects section |
 
 Example with placeholders (Git Bash):
 
@@ -151,6 +152,28 @@ Other account commands:
 `--generate-password` prints a random password once. `set-password`, `set-role`, `disable` and `enable` take `--email`; changing a password or disabling an account signs that account out everywhere. Roles: `engineer` (replay, live sessions, approve/reject) and `viewer` (read only).
 
 Accounts are stored in the database selected by `DATABASE_URL`, so tests and the dev server never share accounts. **Use test accounts for demos**, never a password you use elsewhere.
+
+## 7b. Projects: original project and one project per dataset variant
+
+The Projects section holds user projects and, after this one-off command, the original AI Incident Response project plus one project per RCAEval dataset variant (RE1-OB … RE3-TT), built from the real files. It is idempotent: running it again never creates a second project for a variant or a duplicate file (about 5 minutes: it hashes and CRC-checks ~5 GB of archives and splits ~1 GB of combined data).
+
+```bash
+.venv/Scripts/python -m aiops.projects setup --owner you@example.com --member colleague@example.com:viewer
+```
+
+Optional, read-only inventory of archives, duplicates and variants:
+
+```bash
+.venv/Scripts/python -m aiops.projects inventory
+```
+
+Run the pipeline on N test cases inside every variant project (incidents stay in that project):
+
+```bash
+.venv/Scripts/python -m aiops.projects analyse --owner you@example.com --per-variant 3
+```
+
+Result: `docs/ALL_DATASET_PROJECT_INVENTORY.md`; per-variant files in `artifacts/projects/<project id>/` (not in git).
 
 ## 8. Run the application
 

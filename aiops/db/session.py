@@ -4,7 +4,7 @@ from __future__ import annotations
 from contextlib import contextmanager
 from functools import lru_cache
 
-from sqlalchemy import create_engine
+from sqlalchemy import create_engine, inspect, text
 from sqlalchemy.orm import Session, sessionmaker
 
 from aiops import config
@@ -18,7 +18,28 @@ def engine():
         kw["connect_args"] = {"check_same_thread": False}
     eng = create_engine(config.DATABASE_URL, **kw)
     Base.metadata.create_all(eng)
+    _add_missing_columns(eng)
     return eng
+
+
+def _add_missing_columns(eng) -> None:
+    """create_all() never alters existing tables. Columns added to a model later
+    (e.g. incidents.project_id in P14) are added here as NULLable columns, so an
+    existing database keeps all its rows. Only additive; nothing is dropped or changed."""
+    insp = inspect(eng)
+    existing_tables = set(insp.get_table_names())
+    with eng.begin() as conn:
+        for table in Base.metadata.sorted_tables:
+            if table.name not in existing_tables:
+                continue
+            have = {c["name"] for c in insp.get_columns(table.name)}
+            for col in table.columns:
+                if col.name in have or not col.nullable:
+                    continue
+                ddl_type = col.type.compile(dialect=eng.dialect)
+                conn.execute(text(f'ALTER TABLE {table.name} ADD COLUMN {col.name} {ddl_type}'))
+                if col.index:
+                    conn.execute(text(f'CREATE INDEX ix_{table.name}_{col.name} ON {table.name} ({col.name})'))
 
 
 @lru_cache(maxsize=1)

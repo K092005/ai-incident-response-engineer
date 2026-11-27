@@ -12,6 +12,11 @@ os.environ["AIOPS_LLM_DISABLED"] = "1"
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 from auth_helpers import ENGINEER, VIEWER, ensure_user, sign_in  # noqa: E402  (after DATABASE_URL is set)
+from aiops import config  # noqa: E402
+
+# Project uploads of the tests go to the temp folder, never to artifacts/projects.
+config.PROJECTS_DIR = Path(_TMP, "projects")
+config.PROJECTS_DIR.mkdir(parents=True, exist_ok=True)
 
 
 @pytest.fixture(autouse=True)

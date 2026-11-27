@@ -5,6 +5,7 @@ from __future__ import annotations
 
 import hmac
 import logging
+import re
 
 from fastapi import Depends, HTTPException, Request
 from fastapi.exceptions import RequestValidationError
@@ -59,10 +60,26 @@ CSP = ("default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline';
 _DOCS = ("/docs", "/redoc", "/openapi.json")   # FastAPI's docs pages load their UI from a CDN
 
 
+_UPLOAD_PATH = re.compile(r"^/api/projects/[^/]+/files(/[^/]+/content)?$")
+_IMAGE_PATH = re.compile(r"^/api/projects/[^/]+/image$")
+_DOC_PATH = re.compile(r"^/api/projects/[^/]+/docs(/[^/]+)?$")
+
+
+def body_limit(path: str, method: str) -> int:
+    """Largest request body accepted for this route (file uploads and documents are bigger)."""
+    if method in ("POST", "PUT"):
+        if _UPLOAD_PATH.match(path):
+            return config.UPLOAD_MAX_BYTES
+        if _IMAGE_PATH.match(path):
+            return config.IMAGE_MAX_BYTES
+    if method in ("POST", "PATCH") and _DOC_PATH.match(path):
+        return config.DOC_MAX_BYTES
+    return config.MAX_BODY_BYTES
+
+
 class SecurityMiddleware:
-    def __init__(self, app, max_body: int = config.MAX_BODY_BYTES):
+    def __init__(self, app):
         self.app = app
-        self.max_body = max_body
 
     async def __call__(self, scope, receive, send):
         if scope["type"] != "http":
@@ -70,13 +87,15 @@ class SecurityMiddleware:
         path = scope.get("path", "")
         headers = dict(scope.get("headers") or [])
         length = headers.get(b"content-length")
+        limit = body_limit(path, scope.get("method", "GET"))
         if length is not None:
             try:
-                too_big = int(length) > self.max_body
+                too_big = int(length) > limit
             except ValueError:
                 too_big = True
             if too_big:
-                resp = JSONResponse({"detail": f"Request body too large (limit {self.max_body // 1024} kB)."}, 413)
+                shown = f"{limit // (1024 * 1024)} MB" if limit >= 1024 * 1024 else f"{limit // 1024} kB"
+                resp = JSONResponse({"detail": f"Request body too large (limit {shown})."}, 413)
                 return await resp(scope, receive, send)
 
         async def send_wrapper(message):
