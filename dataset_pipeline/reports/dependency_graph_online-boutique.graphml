@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<graphml xmlns="http://graphml.graphdrawing.org/xmlns">
+  <key id="d_requests" for="edge" attr.name="total_requests" attr.type="long"/>
+  <key id="d_errors" for="edge" attr.name="total_errors" attr.type="long"/>
+  <key id="d_errrate" for="edge" attr.name="error_rate" attr.type="double"/>
+  <key id="d_latency" for="edge" attr.name="mean_latency_ms" attr.type="double"/>
+  <key id="d_selfloop" for="edge" attr.name="is_self_loop" attr.type="boolean"/>
+  <key id="d_ncases" for="edge" attr.name="num_cases_observed" attr.type="long"/>
+  <graph id="online-boutique" edgedefault="directed">
+    <node id="n0"><data key="label">checkoutservice</data></node>
+    <node id="n1"><data key="label">currencyservice</data></node>
+    <node id="n2"><data key="label">emailservice</data></node>
+    <node id="n3"><data key="label">frontend</data></node>
+    <node id="n4"><data key="label">paymentservice</data></node>
+    <node id="n5"><data key="label">productcatalogservice</data></node>
+    <node id="n6"><data key="label">recommendationservice</data></node>
+    <edge id="e0" source="n0" target="n0"><data key="d_requests">553628</data><data key="d_errors">2198</data><data key="d_errrate">0.004</data><data key="d_latency">15.35</data><data key="d_selfloop">true</data><data key="d_ncases">121</data></edge>
+    <edge id="e1" source="n0" target="n1"><data key="d_requests">225642</data><data key="d_errors">0</data><data key="d_errrate">0.0</data><data key="d_latency">0.643</data><data key="d_selfloop">false</data><data key="d_ncases">121</data></edge>
+    <edge id="e2" source="n0" target="n2"><data key="d_requests">63676</data><data key="d_errors">0</data><data key="d_errrate">0.0</data><data key="d_latency">0.863</data><data key="d_selfloop">false</data><data key="d_ncases">121</data></edge>
+    <edge id="e3" source="n0" target="n4"><data key="d_requests">65440</data><data key="d_errors">41</data><data key="d_errrate">0.0006</data><data key="d_latency">0.3</data><data key="d_selfloop">false</data><data key="d_ncases">121</data></edge>
+    <edge id="e4" source="n0" target="n5"><data key="d_requests">160059</data><data key="d_errors">0</data><data key="d_errrate">0.0</data><data key="d_latency">0.04</data><data key="d_selfloop">false</data><data key="d_ncases">121</data></edge>
+    <edge id="e5" source="n3" target="n0"><data key="d_requests">66011</data><data key="d_errors">609</data><data key="d_errrate">0.0092</data><data key="d_latency">259.829</data><data key="d_selfloop">false</data><data key="d_ncases">121</data></edge>
+    <edge id="e6" source="n3" target="n1"><data key="d_requests">5330143</data><data key="d_errors">0</data><data key="d_errrate">0.0</data><data key="d_latency">0.425</data><data key="d_selfloop">false</data><data key="d_ncases">121</data></edge>
+    <edge id="e7" source="n3" target="n3"><data key="d_requests">18304855</data><data key="d_errors">37456</data><data key="d_errrate">0.002</data><data key="d_latency">26.949</data><data key="d_selfloop">true</data><data key="d_ncases">121</data></edge>
+    <edge id="e8" source="n3" target="n5"><data key="d_requests">8491619</data><data key="d_errors">0</data><data key="d_errrate">0.0</data><data key="d_latency">0.032</data><data key="d_selfloop">false</data><data key="d_ncases">121</data></edge>
+    <edge id="e9" source="n3" target="n6"><data key="d_requests">1304759</data><data key="d_errors">0</data><data key="d_errrate">0.0</data><data key="d_latency">33.895</data><data key="d_selfloop">false</data><data key="d_ncases">121</data></edge>
+    <edge id="e10" source="n6" target="n5"><data key="d_requests">1302335</data><data key="d_errors">0</data><data key="d_errrate">0.0</data><data key="d_latency">0.032</data><data key="d_selfloop">false</data><data key="d_ncases">121</data></edge>
+    <edge id="e11" source="n6" target="n6"><data key="d_requests">1305023</data><data key="d_errors">68</data><data key="d_errrate">0.0001</data><data key="d_latency">32.865</data><data key="d_selfloop">true</data><data key="d_ncases">121</data></edge>
+  </graph>
+</graphml>

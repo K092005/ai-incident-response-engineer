@@ -1,0 +1,339 @@
+{
+  "total_cases": 736,
+  "split_counts": {
+    "train": 440,
+    "test": 150,
+    "val": 146
+  },
+  "strata": [
+    {
+      "stratum": "RE1-OB::CPU_SATURATION",
+      "n_cases": 25,
+      "train": 15,
+      "val": 5,
+      "test": 5
+    },
+    {
+      "stratum": "RE1-OB::DISK_IO_STRESS",
+      "n_cases": 25,
+      "train": 15,
+      "val": 5,
+      "test": 5
+    },
+    {
+      "stratum": "RE1-OB::MEMORY_LEAK",
+      "n_cases": 25,
+      "train": 15,
+      "val": 5,
+      "test": 5
+    },
+    {
+      "stratum": "RE1-OB::NETWORK_DELAY",
+      "n_cases": 25,
+      "train": 15,
+      "val": 5,
+      "test": 5
+    },
+    {
+      "stratum": "RE1-OB::PACKET_LOSS",
+      "n_cases": 25,
+      "train": 15,
+      "val": 5,
+      "test": 5
+    },
+    {
+      "stratum": "RE1-SS::CPU_SATURATION",
+      "n_cases": 25,
+      "train": 15,
+      "val": 5,
+      "test": 5
+    },
+    {
+      "stratum": "RE1-SS::DISK_IO_STRESS",
+      "n_cases": 25,
+      "train": 15,
+      "val": 5,
+      "test": 5
+    },
+    {
+      "stratum": "RE1-SS::MEMORY_LEAK",
+      "n_cases": 25,
+      "train": 15,
+      "val": 5,
+      "test": 5
+    },
+    {
+      "stratum": "RE1-SS::NETWORK_DELAY",
+      "n_cases": 25,
+      "train": 15,
+      "val": 5,
+      "test": 5
+    },
+    {
+      "stratum": "RE1-SS::PACKET_LOSS",
+      "n_cases": 25,
+      "train": 15,
+      "val": 5,
+      "test": 5
+    },
+    {
+      "stratum": "RE1-TT::CPU_SATURATION",
+      "n_cases": 25,
+      "train": 15,
+      "val": 5,
+      "test": 5
+    },
+    {
+      "stratum": "RE1-TT::DISK_IO_STRESS",
+      "n_cases": 25,
+      "train": 15,
+      "val": 5,
+      "test": 5
+    },
+    {
+      "stratum": "RE1-TT::MEMORY_LEAK",
+      "n_cases": 25,
+      "train": 15,
+      "val": 5,
+      "test": 5
+    },
+    {
+      "stratum": "RE1-TT::NETWORK_DELAY",
+      "n_cases": 25,
+      "train": 15,
+      "val": 5,
+      "test": 5
+    },
+    {
+      "stratum": "RE1-TT::PACKET_LOSS",
+      "n_cases": 25,
+      "train": 15,
+      "val": 5,
+      "test": 5
+    },
+    {
+      "stratum": "RE2-OB::CPU_SATURATION",
+      "n_cases": 16,
+      "train": 10,
+      "val": 3,
+      "test": 3
+    },
+    {
+      "stratum": "RE2-OB::DISK_IO_STRESS",
+      "n_cases": 15,
+      "train": 9,
+      "val": 3,
+      "test": 3
+    },
+    {
+      "stratum": "RE2-OB::MEMORY_LEAK",
+      "n_cases": 15,
+      "train": 9,
+      "val": 3,
+      "test": 3
+    },
+    {
+      "stratum": "RE2-OB::NETWORK_DELAY",
+      "n_cases": 15,
+      "train": 9,
+      "val": 3,
+      "test": 3
+    },
+    {
+      "stratum": "RE2-OB::PACKET_LOSS",
+      "n_cases": 15,
+      "train": 9,
+      "val": 3,
+      "test": 3
+    },
+    {
+      "stratum": "RE2-OB::SOCKET_EXHAUSTION",
+      "n_cases": 15,
+      "train": 9,
+      "val": 3,
+      "test": 3
+    },
+    {
+      "stratum": "RE2-SS::CPU_SATURATION",
+      "n_cases": 15,
+      "train": 9,
+      "val": 3,
+      "test": 3
+    },
+    {
+      "stratum": "RE2-SS::DISK_IO_STRESS",
+      "n_cases": 15,
+      "train": 9,
+      "val": 3,
+      "test": 3
+    },
+    {
+      "stratum": "RE2-SS::MEMORY_LEAK",
+      "n_cases": 15,
+      "train": 9,
+      "val": 3,
+      "test": 3
+    },
+    {
+      "stratum": "RE2-SS::NETWORK_DELAY",
+      "n_cases": 15,
+      "train": 9,
+      "val": 3,
+      "test": 3
+    },
+    {
+      "stratum": "RE2-SS::PACKET_LOSS",
+      "n_cases": 15,
+      "train": 9,
+      "val": 3,
+      "test": 3
+    },
+    {
+      "stratum": "RE2-SS::SOCKET_EXHAUSTION",
+      "n_cases": 15,
+      "train": 9,
+      "val": 3,
+      "test": 3
+    },
+    {
+      "stratum": "RE2-TT::CPU_SATURATION",
+      "n_cases": 15,
+      "train": 9,
+      "val": 3,
+      "test": 3
+    },
+    {
+      "stratum": "RE2-TT::DISK_IO_STRESS",
+      "n_cases": 15,
+      "train": 9,
+      "val": 3,
+      "test": 3
+    },
+    {
+      "stratum": "RE2-TT::MEMORY_LEAK",
+      "n_cases": 15,
+      "train": 9,
+      "val": 3,
+      "test": 3
+    },
+    {
+      "stratum": "RE2-TT::NETWORK_DELAY",
+      "n_cases": 15,
+      "train": 9,
+      "val": 3,
+      "test": 3
+    },
+    {
+      "stratum": "RE2-TT::PACKET_LOSS",
+      "n_cases": 15,
+      "train": 9,
+      "val": 3,
+      "test": 3
+    },
+    {
+      "stratum": "RE2-TT::SOCKET_EXHAUSTION",
+      "n_cases": 15,
+      "train": 9,
+      "val": 3,
+      "test": 3
+    },
+    {
+      "stratum": "RE3-OB::UNDOCUMENTED_F1",
+      "n_cases": 9,
+      "train": 5,
+      "val": 2,
+      "test": 2
+    },
+    {
+      "stratum": "RE3-OB::UNDOCUMENTED_F2",
+      "n_cases": 3,
+      "train": 1,
+      "val": 1,
+      "test": 1
+    },
+    {
+      "stratum": "RE3-OB::UNDOCUMENTED_F3",
+      "n_cases": 6,
+      "train": 4,
+      "val": 1,
+      "test": 1
+    },
+    {
+      "stratum": "RE3-OB::UNDOCUMENTED_F4",
+      "n_cases": 6,
+      "train": 4,
+      "val": 1,
+      "test": 1
+    },
+    {
+      "stratum": "RE3-OB::UNDOCUMENTED_F5",
+      "n_cases": 6,
+      "train": 4,
+      "val": 1,
+      "test": 1
+    },
+    {
+      "stratum": "RE3-SS::UNDOCUMENTED_F1",
+      "n_cases": 10,
+      "train": 6,
+      "val": 2,
+      "test": 2
+    },
+    {
+      "stratum": "RE3-SS::UNDOCUMENTED_F2",
+      "n_cases": 3,
+      "train": 1,
+      "val": 1,
+      "test": 1
+    },
+    {
+      "stratum": "RE3-SS::UNDOCUMENTED_F3",
+      "n_cases": 10,
+      "train": 6,
+      "val": 2,
+      "test": 2
+    },
+    {
+      "stratum": "RE3-SS::UNDOCUMENTED_F4",
+      "n_cases": 7,
+      "train": 4,
+      "val": 1,
+      "test": 2
+    },
+    {
+      "stratum": "RE3-TT::UNDOCUMENTED_F1",
+      "n_cases": 7,
+      "train": 4,
+      "val": 1,
+      "test": 2
+    },
+    {
+      "stratum": "RE3-TT::UNDOCUMENTED_F2",
+      "n_cases": 7,
+      "train": 4,
+      "val": 1,
+      "test": 2
+    },
+    {
+      "stratum": "RE3-TT::UNDOCUMENTED_F3",
+      "n_cases": 7,
+      "train": 4,
+      "val": 1,
+      "test": 2
+    },
+    {
+      "stratum": "RE3-TT::UNDOCUMENTED_F3_1",
+      "n_cases": 3,
+      "train": 1,
+      "val": 1,
+      "test": 1
+    },
+    {
+      "stratum": "RE3-TT::UNDOCUMENTED_F4",
+      "n_cases": 6,
+      "train": 4,
+      "val": 1,
+      "test": 1
+    }
+  ]
+}

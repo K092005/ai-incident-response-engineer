@@ -1,0 +1,83 @@
+[
+  {
+    "source": "RE3-OB",
+    "application": "online-boutique",
+    "has_logs": true,
+    "trials_ok": 30,
+    "trials_skipped": 0,
+    "skipped_detail": [],
+    "anomalous_rows_kept": 42523,
+    "elapsed_sec": 31.5
+  },
+  {
+    "source": "RE3-SS",
+    "application": "sock-shop",
+    "has_logs": true,
+    "trials_ok": 30,
+    "trials_skipped": 0,
+    "skipped_detail": [],
+    "anomalous_rows_kept": 160561,
+    "elapsed_sec": 120.4
+  },
+  {
+    "source": "RE3-TT",
+    "application": "train-ticket",
+    "has_logs": true,
+    "trials_ok": 30,
+    "trials_skipped": 0,
+    "skipped_detail": [],
+    "anomalous_rows_kept": 17196,
+    "elapsed_sec": 109.6
+  },
+  {
+    "source": "RE2-OB",
+    "application": "online-boutique",
+    "has_logs": true,
+    "trials_ok": 91,
+    "trials_skipped": 0,
+    "skipped_detail": [],
+    "anomalous_rows_kept": 9018,
+    "elapsed_sec": 216.0
+  },
+  {
+    "source": "RE2-SS",
+    "application": "sock-shop",
+    "has_logs": true,
+    "trials_ok": 90,
+    "trials_skipped": 0,
+    "skipped_detail": [],
+    "anomalous_rows_kept": 512431,
+    "elapsed_sec": 306.7
+  },
+  {
+    "source": "RE2-TT",
+    "application": "train-ticket",
+    "has_logs": true,
+    "trials_ok": 90,
+    "trials_skipped": 0,
+    "skipped_detail": [],
+    "anomalous_rows_kept": 10299,
+    "elapsed_sec": 1574.2
+  },
+  {
+    "source": "RE1-OB",
+    "application": "online-boutique",
+    "has_logs": false,
+    "trials_ok": 0,
+    "anomalous_rows": 0
+  },
+  {
+    "source": "RE1-SS",
+    "application": "sock-shop",
+    "has_logs": false,
+    "trials_ok": 0,
+    "anomalous_rows": 0
+  },
+  {
+    "source": "RE1-TT",
+    "application": "train-ticket",
+    "has_logs": false,
+    "trials_ok": 0,
+    "anomalous_rows": 0
+  }
+]

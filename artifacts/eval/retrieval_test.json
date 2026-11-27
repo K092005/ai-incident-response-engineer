@@ -1,0 +1,8 @@
+{
+ "split": "test",
+ "cases_with_documented_fault": 122,
+ "runbook_hit@1": 0.8115,
+ "runbook_hit@3": 0.9262,
+ "similar_same_root@1": 0.7786,
+ "runbook_hit@1_when_rca_correct": 0.8545
+}

@@ -1,0 +1,20 @@
+{
+  "combined_metrics_rows": 2289524,
+  "combined_logs_rows": 752028,
+  "combined_log_template_counts_rows": 716219,
+  "combined_traces_rows": 522930,
+  "combined_dependency_edges_rows": 240221,
+  "combined_multimodal_features_rows": 513174,
+  "combined_labels_rows": 736,
+  "sources_included": [
+    "RE1-OB",
+    "RE1-SS",
+    "RE1-TT",
+    "RE2-OB",
+    "RE2-SS",
+    "RE2-TT",
+    "RE3-OB",
+    "RE3-SS",
+    "RE3-TT"
+  ]
+}

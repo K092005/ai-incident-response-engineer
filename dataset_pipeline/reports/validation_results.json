@@ -1,0 +1,87 @@
+{
+  "total_checks": 16,
+  "passed": 16,
+  "failed": 0,
+  "results": [
+    {
+      "check": "no_duplicate_case_ids_in_labels",
+      "passed": true,
+      "detail": "0 duplicate combined_case_id rows in combined_labels.csv"
+    },
+    {
+      "check": "metrics_timestamps_in_range",
+      "passed": true,
+      "detail": "0 rows outside [2019,2027]"
+    },
+    {
+      "check": "log_timestamps_in_range",
+      "passed": true,
+      "detail": "0 rows outside [2019,2027]"
+    },
+    {
+      "check": "no_missing_service_in_metrics",
+      "passed": true,
+      "detail": "0 rows"
+    },
+    {
+      "check": "no_missing_service_in_features",
+      "passed": true,
+      "detail": "0 rows"
+    },
+    {
+      "check": "no_nan_metric_values",
+      "passed": true,
+      "detail": "0 NaN values in combined_metrics.value"
+    },
+    {
+      "check": "no_inf_metric_values",
+      "passed": true,
+      "detail": "0 +/-inf values in combined_metrics.value"
+    },
+    {
+      "check": "dependency_edge_services_known",
+      "passed": true,
+      "detail": "0 edges with unrecognized source_service, 0 with unrecognized destination_service"
+    },
+    {
+      "check": "case_id_mapping_consistent",
+      "passed": true,
+      "detail": "0 labels rows whose combined_case_id doesn't match source__case__trial / source_dataset"
+    },
+    {
+      "check": "no_conflicting_labels_per_case",
+      "passed": true,
+      "detail": "0 combined_case_id values with inconsistent fault_type/root_cause_service"
+    },
+    {
+      "check": "no_row_multiplication_in_features",
+      "passed": true,
+      "detail": "0 cases where multimodal_features has MORE rows than its own resampled metrics (would indicate a fan-out join bug)"
+    },
+    {
+      "check": "has_logs_flag_plausible",
+      "passed": true,
+      "detail": "70 cases flagged has_logs=True with zero anomalous log rows (expected for cases with no anomalies logged, not an error)"
+    },
+    {
+      "check": "no_label_leakage_in_features",
+      "passed": true,
+      "detail": "leaked columns in combined_multimodal_features.csv: []"
+    },
+    {
+      "check": "no_label_leakage_in_metrics",
+      "passed": true,
+      "detail": "leaked columns in combined_metrics.csv: []"
+    },
+    {
+      "check": "split_case_isolation",
+      "passed": true,
+      "detail": "0 case ids appear in more than one split"
+    },
+    {
+      "check": "all_9_sources_represented_in_combined_labels",
+      "passed": true,
+      "detail": "missing sources: []"
+    }
+  ]
+}

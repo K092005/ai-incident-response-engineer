@@ -1,0 +1,34 @@
+# MySQL + API for when Docker is available (not installed on the development
+# machine, so this file is provided but untested there).
+#   docker compose up -d
+# The API container mounts the project (case store, models, knowledge index)
+# read-only and stores incidents in MySQL.
+services:
+  mysql:
+    image: mysql:8.4
+    environment:
+      MYSQL_DATABASE: aiops
+      MYSQL_USER: aiops
+      MYSQL_PASSWORD: aiops_dev_password
+      MYSQL_ROOT_PASSWORD: aiops_root_dev_password
+    ports: ["3306:3306"]
+    volumes: [mysql_data:/var/lib/mysql]
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
+      interval: 5s
+      retries: 20
+
+  api:
+    image: python:3.12-slim
+    working_dir: /app
+    command: sh -c "pip install -q -r requirements.txt && uvicorn aiops.api.main:app --host 0.0.0.0 --port 8000"
+    environment:
+      DATABASE_URL: mysql+pymysql://aiops:aiops_dev_password@mysql:3306/aiops
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+    ports: ["8000:8000"]
+    volumes: [".:/app"]
+    depends_on:
+      mysql: {condition: service_healthy}
+
+volumes:
+  mysql_data:

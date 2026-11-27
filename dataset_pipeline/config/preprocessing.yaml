@@ -1,0 +1,98 @@
+# Preprocessing policy decisions. Each one exists because the raw data
+# forced a choice; the "why" is recorded so it can be revisited.
+
+metrics_source_policy:
+  description: >
+    Each trial's raw metrics.csv/data.csv is a cAdvisor dump of hundreds of
+    monotonic cumulative counters (cpu-system-seconds-total,
+    memory-working-set-bytes, fs-writes-total, ...) that need differencing
+    and per-service unit reconciliation before they're usable. The
+    "simple_metrics.csv"/"simple_data.csv" files shipped alongside them are
+    the benchmark's own pre-aggregated, analysis-ready per-service gauges
+    (cpu %, memory bytes, workload, error rate, latency p50/p90, socket
+    count, disk io). We use the simple file wherever it exists and only
+    fall back to the raw file when it does not (RE1-OB has no simple file;
+    its data.csv is already in the tidy per-service-gauge shape).
+  fallback_order: [simple_metrics.csv, simple_data.csv, metrics.csv, data.csv]
+
+timestamp_normalization:
+  description: Every per-row timestamp is converted to canonical Unix epoch seconds (float).
+  metrics: "'time' column is already epoch seconds in every source."
+  logs: "'timestamp' column is epoch NANOseconds -> divide by 1e9."
+  traces: "'startTime' column is epoch MICROseconds -> divide by 1e6 (cross-checked against startTimeMillis/1e3, they agree)."
+
+log_volume_policy:
+  description: >
+    logs.csv files range from ~10MB to ~120MB per trial across ~500 trials
+    that have logs (RCAEval has no logs for RE1, and RE2-SS has no traces).
+    Concatenating every raw INFO line from all trials would produce tens of
+    GB of mostly-repetitive, non-anomalous text with no RCA value (the
+    project brief itself frames logs as "failure context", not a general
+    log warehouse). Policy, applied identically to every source:
+      1. EVERY row flagged anomalous (see error_detection_heuristic) is kept
+         verbatim in combined_logs.csv / processed logs.csv, full message text included.
+      2. Non-anomalous rows are not discarded silently - they are counted
+         into logs_processed per-service-per-minute log_count, which feeds
+         multimodal_features.csv (and, per masked message, into
+         log_masked_counts_1min.csv / log_templates_1min.csv), and the raw
+         per-trial logs.csv is left untouched inside the source .zip archive
+         so no information is destroyed, only not duplicated into the
+         combined view.
+    Row counts (kept vs. summarized-only) are recorded per source in
+    reports/preprocessing_summary.json so nothing is dropped without a number attached.
+  error_detection_heuristic:
+    description: >
+      RE2-SS/RE2-TT/RE2-OB logs.csv carry explicit level/error columns used
+      first when non-empty. RE3-*/RE2-OB fall back to a keyword search over
+      the message text when level/error are empty or absent (RE3 has
+      neither column at all).
+    keywords: [error, exception, fail, failed, timeout, timed out, refused,
+               panic, fatal, "not supported", oom, "out of memory"]
+    # HTTP 5xx codes are only counted in a status context. Bare word-boundary
+    # matches on "500"/"503"/"504" produced false positives on real data:
+    # "GET /catalogue 200 6.503 ms" (a latency) and "credit_card_cvv":504.
+    status_code_patterns:
+      - '(?:status(?:_?code)?|code)["'']?\s*[:=]\s*["'']?5\d\d\b'
+      - '\bhttp/\d(?:\.\d)?"?\s+5\d\d\b'
+      - '\b5\d\d\s+(?:internal server error|bad gateway|service unavailable|gateway timeout)'
+      - '^\s*5\d\d\s*$'
+
+  pii_redaction:
+    description: >
+      Online Boutique's payment service logs full (demo) card numbers and
+      CVVs. They are redacted at load time so they never reach the combined
+      dataset, the vector index or an LLM prompt.
+    patterns:
+      - '((?:credit_)?card_number["'']?\s*[:=]\s*["'']?)\d{12,19}'
+      - '((?:credit_)?card_cvv["'']?\s*[:=]\s*["'']?)\d{3,4}'
+
+trace_processing_policy:
+  description: >
+    traces.csv files can reach ~120MB/trial with millions of spans. We
+    stream each file in chunks (see src/load_traces.py CHUNK_SIZE) and
+    compute, per trial: (a) dependency edges (source_service->destination_service
+    aggregated call/latency/error stats per 1-minute time_window, resolved
+    via parentSpanID -> span's serviceName lookup within the trial) and
+    (b) per-service trace request/error/latency features for
+    multimodal_features.csv. Raw per-span rows are NOT duplicated into the
+    combined dataset (volume reason, as above); the original traces.csv for
+    every trial remains available unmodified inside the source .zip archive.
+  chunk_size_rows: 200000
+
+case_identity:
+  description: >
+    combined_case_id = "<source_dataset>__<case_folder>__<trial>", globally
+    unique by construction (prevents the "same numeric trial id across
+    archives" collision the project brief warns about). The original
+    per-source case_id = "<case_folder>/<trial>" (e.g. "payment_mem/1") is
+    always preserved alongside it.
+
+split_policy:
+  description: >
+    Case-level (not row-level) train/val/test split, stratified by
+    (source_dataset, fault_type) so every split sees every source and fault
+    type where enough cases exist. No window/row from one case ever appears
+    in more than one split.
+  ratios: {train: 0.6, val: 0.2, test: 0.2}
+  min_cases_per_stratum_for_split: 3
+  random_seed: 20261009

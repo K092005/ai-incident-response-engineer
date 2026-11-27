@@ -1,0 +1,27 @@
+# Configured (documented) topology of Weaveworks' Sock Shop demo
+# (github.com/microservices-demo/microservices-demo, architecture docs).
+# source: configured -> RE2-SS ships no traces and RE3-SS's trace files are
+# empty, so Sock Shop has NO observed dependency graph in this dataset; this
+# documented topology is the only one available for it.
+application: sock-shop
+source: configured
+reference: https://microservices-demo.github.io/
+edges:  # caller -> callee
+  - [front-end, catalogue]
+  - [front-end, carts]
+  - [front-end, orders]
+  - [front-end, user]
+  - [front-end, session-db]
+  - [orders, carts]
+  - [orders, user]
+  - [orders, payment]
+  - [orders, shipping]
+  - [orders, orders-db]
+  - [carts, carts-db]
+  - [catalogue, catalogue-db]
+  - [user, user-db]
+  - [shipping, rabbitmq]
+  - [queue-master, rabbitmq]
+  - [rabbitmq-exporter, rabbitmq]
+user_facing: [front-end]
+datastores: [carts-db, catalogue-db, orders-db, user-db, session-db, rabbitmq]

@@ -1,0 +1,146 @@
+{
+  "application": "online-boutique",
+  "nodes": [
+    "checkoutservice",
+    "currencyservice",
+    "emailservice",
+    "frontend",
+    "paymentservice",
+    "productcatalogservice",
+    "recommendationservice"
+  ],
+  "edges": [
+    {
+      "source_service": "checkoutservice",
+      "destination_service": "checkoutservice",
+      "total_requests": 553628,
+      "total_errors": 2198,
+      "mean_latency_ms": 15.350465297879651,
+      "max_latency_ms": 26779.201,
+      "num_cases_observed": 121,
+      "is_self_loop": true,
+      "error_rate": 0.004
+    },
+    {
+      "source_service": "checkoutservice",
+      "destination_service": "currencyservice",
+      "total_requests": 225642,
+      "total_errors": 0,
+      "mean_latency_ms": 0.6428157016656387,
+      "max_latency_ms": 591.623,
+      "num_cases_observed": 121,
+      "is_self_loop": false,
+      "error_rate": 0.0
+    },
+    {
+      "source_service": "checkoutservice",
+      "destination_service": "emailservice",
+      "total_requests": 63676,
+      "total_errors": 0,
+      "mean_latency_ms": 0.8631908437659751,
+      "max_latency_ms": 1689.32,
+      "num_cases_observed": 121,
+      "is_self_loop": false,
+      "error_rate": 0.0
+    },
+    {
+      "source_service": "checkoutservice",
+      "destination_service": "paymentservice",
+      "total_requests": 65440,
+      "total_errors": 41,
+      "mean_latency_ms": 0.299825045557878,
+      "max_latency_ms": 98.759,
+      "num_cases_observed": 121,
+      "is_self_loop": false,
+      "error_rate": 0.0006
+    },
+    {
+      "source_service": "checkoutservice",
+      "destination_service": "productcatalogservice",
+      "total_requests": 160059,
+      "total_errors": 0,
+      "mean_latency_ms": 0.0395125322311059,
+      "max_latency_ms": 1702.1,
+      "num_cases_observed": 121,
+      "is_self_loop": false,
+      "error_rate": 0.0
+    },
+    {
+      "source_service": "frontend",
+      "destination_service": "checkoutservice",
+      "total_requests": 66011,
+      "total_errors": 609,
+      "mean_latency_ms": 259.82865101194216,
+      "max_latency_ms": 41265.98,
+      "num_cases_observed": 121,
+      "is_self_loop": false,
+      "error_rate": 0.0092
+    },
+    {
+      "source_service": "frontend",
+      "destination_service": "currencyservice",
+      "total_requests": 5330143,
+      "total_errors": 0,
+      "mean_latency_ms": 0.4253326074113165,
+      "max_latency_ms": 1095.685,
+      "num_cases_observed": 121,
+      "is_self_loop": false,
+      "error_rate": 0.0
+    },
+    {
+      "source_service": "frontend",
+      "destination_service": "frontend",
+      "total_requests": 18304855,
+      "total_errors": 37456,
+      "mean_latency_ms": 26.949265010108096,
+      "max_latency_ms": 106912.757,
+      "num_cases_observed": 121,
+      "is_self_loop": true,
+      "error_rate": 0.002
+    },
+    {
+      "source_service": "frontend",
+      "destination_service": "productcatalogservice",
+      "total_requests": 8491619,
+      "total_errors": 0,
+      "mean_latency_ms": 0.03187875695497372,
+      "max_latency_ms": 2402.281,
+      "num_cases_observed": 121,
+      "is_self_loop": false,
+      "error_rate": 0.0
+    },
+    {
+      "source_service": "frontend",
+      "destination_service": "recommendationservice",
+      "total_requests": 1304759,
+      "total_errors": 0,
+      "mean_latency_ms": 33.8949698714432,
+      "max_latency_ms": 14882.112,
+      "num_cases_observed": 121,
+      "is_self_loop": false,
+      "error_rate": 0.0
+    },
+    {
+      "source_service": "recommendationservice",
+      "destination_service": "productcatalogservice",
+      "total_requests": 1302335,
+      "total_errors": 0,
+      "mean_latency_ms": 0.03185388066354454,
+      "max_latency_ms": 2001.304,
+      "num_cases_observed": 121,
+      "is_self_loop": false,
+      "error_rate": 0.0
+    },
+    {
+      "source_service": "recommendationservice",
+      "destination_service": "recommendationservice",
+      "total_requests": 1305023,
+      "total_errors": 68,
+      "mean_latency_ms": 32.864900732970646,
+      "max_latency_ms": 14880.459,
+      "num_cases_observed": 121,
+      "is_self_loop": true,
+      "error_rate": 0.0001
+    }
+  ]
+}

@@ -1,0 +1,2219 @@
+{
+ "zscore": [
+  {
+   "k": 6,
+   "m": 3,
+   "n": 6,
+   "result": {
+    "cases": 146,
+    "recall": 0.9932,
+    "false_alarm_case_rate": 0.6164,
+    "balanced_accuracy": 0.6884,
+    "median_delay_sec": 29.0,
+    "false_alarms_per_hour": 37.71,
+    "root_service_flagged": 0.9589
+   }
+  },
+  {
+   "k": 6,
+   "m": 6,
+   "n": 9,
+   "result": {
+    "cases": 146,
+    "recall": 0.9863,
+    "false_alarm_case_rate": 0.3904,
+    "balanced_accuracy": 0.7979,
+    "median_delay_sec": 60.0,
+    "false_alarms_per_hour": 12.18,
+    "root_service_flagged": 0.9521
+   }
+  },
+  {
+   "k": 6,
+   "m": 9,
+   "n": 12,
+   "result": {
+    "cases": 146,
+    "recall": 0.9795,
+    "false_alarm_case_rate": 0.2534,
+    "balanced_accuracy": 0.863,
+    "median_delay_sec": 90.0,
+    "false_alarms_per_hour": 5.82,
+    "root_service_flagged": 0.9384
+   }
+  },
+  {
+   "k": 8,
+   "m": 3,
+   "n": 6,
+   "result": {
+    "cases": 146,
+    "recall": 0.9932,
+    "false_alarm_case_rate": 0.5822,
+    "balanced_accuracy": 0.7055,
+    "median_delay_sec": 30.0,
+    "false_alarms_per_hour": 24.88,
+    "root_service_flagged": 0.9521
+   }
+  },
+  {
+   "k": 8,
+   "m": 6,
+   "n": 9,
+   "result": {
+    "cases": 146,
+    "recall": 0.9589,
+    "false_alarm_case_rate": 0.3151,
+    "balanced_accuracy": 0.8219,
+    "median_delay_sec": 61.0,
+    "false_alarms_per_hour": 8.31,
+    "root_service_flagged": 0.911
+   }
+  },
+  {
+   "k": 8,
+   "m": 9,
+   "n": 12,
+   "result": {
+    "cases": 146,
+    "recall": 0.9521,
+    "false_alarm_case_rate": 0.1849,
+    "balanced_accuracy": 0.8836,
+    "median_delay_sec": 91.0,
+    "false_alarms_per_hour": 3.77,
+    "root_service_flagged": 0.9041
+   }
+  },
+  {
+   "k": 10,
+   "m": 3,
+   "n": 6,
+   "result": {
+    "cases": 146,
+    "recall": 0.9795,
+    "false_alarm_case_rate": 0.4932,
+    "balanced_accuracy": 0.7432,
+    "median_delay_sec": 32.0,
+    "false_alarms_per_hour": 17.69,
+    "root_service_flagged": 0.9315
+   }
+  },
+  {
+   "k": 10,
+   "m": 6,
+   "n": 9,
+   "result": {
+    "cases": 146,
+    "recall": 0.9521,
+    "false_alarm_case_rate": 0.2534,
+    "balanced_accuracy": 0.8493,
+    "median_delay_sec": 61.0,
+    "false_alarms_per_hour": 6.33,
+    "root_service_flagged": 0.8973
+   }
+  },
+  {
+   "k": 10,
+   "m": 9,
+   "n": 12,
+   "result": {
+    "cases": 146,
+    "recall": 0.9452,
+    "false_alarm_case_rate": 0.1301,
+    "balanced_accuracy": 0.9075,
+    "median_delay_sec": 92.0,
+    "false_alarms_per_hour": 2.91,
+    "root_service_flagged": 0.8904
+   }
+  },
+  {
+   "k": 15,
+   "m": 3,
+   "n": 6,
+   "result": {
+    "cases": 146,
+    "recall": 0.9658,
+    "false_alarm_case_rate": 0.4384,
+    "balanced_accuracy": 0.7637,
+    "median_delay_sec": 35.0,
+    "false_alarms_per_hour": 12.52,
+    "root_service_flagged": 0.8973
+   }
+  },
+  {
+   "k": 15,
+   "m": 6,
+   "n": 9,
+   "result": {
+    "cases": 146,
+    "recall": 0.9384,
+    "false_alarm_case_rate": 0.1575,
+    "balanced_accuracy": 0.8904,
+    "median_delay_sec": 64.0,
+    "false_alarms_per_hour": 4.01,
+    "root_service_flagged": 0.8836
+   }
+  },
+  {
+   "k": 15,
+   "m": 9,
+   "n": 12,
+   "result": {
+    "cases": 146,
+    "recall": 0.9178,
+    "false_alarm_case_rate": 0.0479,
+    "balanced_accuracy": 0.9349,
+    "median_delay_sec": 94.5,
+    "false_alarms_per_hour": 1.48,
+    "root_service_flagged": 0.8562
+   }
+  },
+  {
+   "k": 20,
+   "m": 3,
+   "n": 6,
+   "result": {
+    "cases": 146,
+    "recall": 0.9521,
+    "false_alarm_case_rate": 0.3699,
+    "balanced_accuracy": 0.7911,
+    "median_delay_sec": 36.0,
+    "false_alarms_per_hour": 8.45,
+    "root_service_flagged": 0.8767
+   }
+  },
+  {
+   "k": 20,
+   "m": 6,
+   "n": 9,
+   "result": {
+    "cases": 146,
+    "recall": 0.9315,
+    "false_alarm_case_rate": 0.1301,
+    "balanced_accuracy": 0.9007,
+    "median_delay_sec": 66.0,
+    "false_alarms_per_hour": 2.4,
+    "root_service_flagged": 0.8562
+   }
+  },
+  {
+   "k": 20,
+   "m": 9,
+   "n": 12,
+   "result": {
+    "cases": 146,
+    "recall": 0.9041,
+    "false_alarm_case_rate": 0.0205,
+    "balanced_accuracy": 0.9418,
+    "median_delay_sec": 96.0,
+    "false_alarms_per_hour": 0.43,
+    "root_service_flagged": 0.8288
+   }
+  },
+  {
+   "k": 25,
+   "m": 3,
+   "n": 6,
+   "result": {
+    "cases": 146,
+    "recall": 0.9315,
+    "false_alarm_case_rate": 0.3151,
+    "balanced_accuracy": 0.8082,
+    "median_delay_sec": 37.0,
+    "false_alarms_per_hour": 6.93,
+    "root_service_flagged": 0.8356
+   }
+  },
+  {
+   "k": 25,
+   "m": 6,
+   "n": 9,
+   "result": {
+    "cases": 146,
+    "recall": 0.9041,
+    "false_alarm_case_rate": 0.1233,
+    "balanced_accuracy": 0.8904,
+    "median_delay_sec": 67.0,
+    "false_alarms_per_hour": 2.08,
+    "root_service_flagged": 0.8219
+   }
+  },
+  {
+   "k": 25,
+   "m": 9,
+   "n": 12,
+   "result": {
+    "cases": 146,
+    "recall": 0.863,
+    "false_alarm_case_rate": 0.0068,
+    "balanced_accuracy": 0.9281,
+    "median_delay_sec": 97.0,
+    "false_alarms_per_hour": 0.22,
+    "root_service_flagged": 0.8014
+   }
+  }
+ ],
+ "iforest": {
+  "online-boutique": [
+   {
+    "quantile": 0.99,
+    "threshold": 0.6297214076581323,
+    "m": 3,
+    "n": 6,
+    "result": {
+     "cases": 49,
+     "recall": 0.8163,
+     "false_alarm_case_rate": 0.1224,
+     "balanced_accuracy": 0.8469,
+     "median_delay_sec": 46.5,
+     "false_alarms_per_hour": 1.84,
+     "root_service_flagged": 0.7551
+    }
+   },
+   {
+    "quantile": 0.99,
+    "threshold": 0.6297214076581323,
+    "m": 6,
+    "n": 9,
+    "result": {
+     "cases": 49,
+     "recall": 0.7959,
+     "false_alarm_case_rate": 0.0816,
+     "balanced_accuracy": 0.8571,
+     "median_delay_sec": 76.0,
+     "false_alarms_per_hour": 1.25,
+     "root_service_flagged": 0.7347
+    }
+   },
+   {
+    "quantile": 0.99,
+    "threshold": 0.6297214076581323,
+    "m": 9,
+    "n": 12,
+    "result": {
+     "cases": 49,
+     "recall": 0.7347,
+     "false_alarm_case_rate": 0.0204,
+     "balanced_accuracy": 0.8571,
+     "median_delay_sec": 105.5,
+     "false_alarms_per_hour": 0.43,
+     "root_service_flagged": 0.6939
+    }
+   },
+   {
+    "quantile": 0.995,
+    "threshold": 0.6703045891273938,
+    "m": 3,
+    "n": 6,
+    "result": {
+     "cases": 49,
+     "recall": 0.6735,
+     "false_alarm_case_rate": 0.0204,
+     "balanced_accuracy": 0.8265,
+     "median_delay_sec": 49.0,
+     "false_alarms_per_hour": 0.87,
+     "root_service_flagged": 0.6122
+    }
+   },
+   {
+    "quantile": 0.995,
+    "threshold": 0.6703045891273938,
+    "m": 6,
+    "n": 9,
+    "result": {
+     "cases": 49,
+     "recall": 0.5918,
+     "false_alarm_case_rate": 0.0204,
+     "balanced_accuracy": 0.7857,
+     "median_delay_sec": 76.0,
+     "false_alarms_per_hour": 0.55,
+     "root_service_flagged": 0.551
+    }
+   },
+   {
+    "quantile": 0.995,
+    "threshold": 0.6703045891273938,
+    "m": 9,
+    "n": 12,
+    "result": {
+     "cases": 49,
+     "recall": 0.551,
+     "false_alarm_case_rate": 0.0204,
+     "balanced_accuracy": 0.7653,
+     "median_delay_sec": 105.0,
+     "false_alarms_per_hour": 0.28,
+     "root_service_flagged": 0.5102
+    }
+   },
+   {
+    "quantile": 0.999,
+    "threshold": 0.7125883394495324,
+    "m": 3,
+    "n": 6,
+    "result": {
+     "cases": 49,
+     "recall": 0.4082,
+     "false_alarm_case_rate": 0.0204,
+     "balanced_accuracy": 0.6939,
+     "median_delay_sec": 57.5,
+     "false_alarms_per_hour": 0.28,
+     "root_service_flagged": 0.3673
+    }
+   },
+   {
+    "quantile": 0.999,
+    "threshold": 0.7125883394495324,
+    "m": 6,
+    "n": 9,
+    "result": {
+     "cases": 49,
+     "recall": 0.3469,
+     "false_alarm_case_rate": 0.0204,
+     "balanced_accuracy": 0.6633,
+     "median_delay_sec": 87.0,
+     "false_alarms_per_hour": 0.08,
+     "root_service_flagged": 0.3265
+    }
+   },
+   {
+    "quantile": 0.999,
+    "threshold": 0.7125883394495324,
+    "m": 9,
+    "n": 12,
+    "result": {
+     "cases": 49,
+     "recall": 0.2857,
+     "false_alarm_case_rate": 0.0,
+     "balanced_accuracy": 0.6429,
+     "median_delay_sec": 106.5,
+     "false_alarms_per_hour": 0.0,
+     "root_service_flagged": 0.2653
+    }
+   },
+   {
+    "quantile": 0.9995,
+    "threshold": 0.717162641544824,
+    "m": 3,
+    "n": 6,
+    "result": {
+     "cases": 49,
+     "recall": 0.3878,
+     "false_alarm_case_rate": 0.0204,
+     "balanced_accuracy": 0.6837,
+     "median_delay_sec": 59.0,
+     "false_alarms_per_hour": 0.16,
+     "root_service_flagged": 0.3469
+    }
+   },
+   {
+    "quantile": 0.9995,
+    "threshold": 0.717162641544824,
+    "m": 6,
+    "n": 9,
+    "result": {
+     "cases": 49,
+     "recall": 0.3469,
+     "false_alarm_case_rate": 0.0,
+     "balanced_accuracy": 0.6735,
+     "median_delay_sec": 89.0,
+     "false_alarms_per_hour": 0.0,
+     "root_service_flagged": 0.3265
+    }
+   },
+   {
+    "quantile": 0.9995,
+    "threshold": 0.717162641544824,
+    "m": 9,
+    "n": 12,
+    "result": {
+     "cases": 49,
+     "recall": 0.2653,
+     "false_alarm_case_rate": 0.0,
+     "balanced_accuracy": 0.6327,
+     "median_delay_sec": 119.0,
+     "false_alarms_per_hour": 0.0,
+     "root_service_flagged": 0.2449
+    }
+   },
+   {
+    "quantile": 0.9999,
+    "threshold": 0.7214090244889572,
+    "m": 3,
+    "n": 6,
+    "result": {
+     "cases": 49,
+     "recall": 0.3265,
+     "false_alarm_case_rate": 0.0,
+     "balanced_accuracy": 0.6633,
+     "median_delay_sec": 58.0,
+     "false_alarms_per_hour": 0.0,
+     "root_service_flagged": 0.3061
+    }
+   },
+   {
+    "quantile": 0.9999,
+    "threshold": 0.7214090244889572,
+    "m": 6,
+    "n": 9,
+    "result": {
+     "cases": 49,
+     "recall": 0.3061,
+     "false_alarm_case_rate": 0.0,
+     "balanced_accuracy": 0.6531,
+     "median_delay_sec": 89.0,
+     "false_alarms_per_hour": 0.0,
+     "root_service_flagged": 0.2857
+    }
+   },
+   {
+    "quantile": 0.9999,
+    "threshold": 0.7214090244889572,
+    "m": 9,
+    "n": 12,
+    "result": {
+     "cases": 49,
+     "recall": 0.2653,
+     "false_alarm_case_rate": 0.0,
+     "balanced_accuracy": 0.6327,
+     "median_delay_sec": 119.0,
+     "false_alarms_per_hour": 0.0,
+     "root_service_flagged": 0.2449
+    }
+   }
+  ],
+  "sock-shop": [
+   {
+    "quantile": 0.99,
+    "threshold": 0.5515948003909044,
+    "m": 3,
+    "n": 6,
+    "result": {
+     "cases": 49,
+     "recall": 0.9592,
+     "false_alarm_case_rate": 0.2041,
+     "balanced_accuracy": 0.8776,
+     "median_delay_sec": 36.0,
+     "false_alarms_per_hour": 2.58,
+     "root_service_flagged": 0.8776
+    }
+   },
+   {
+    "quantile": 0.99,
+    "threshold": 0.5515948003909044,
+    "m": 6,
+    "n": 9,
+    "result": {
+     "cases": 49,
+     "recall": 0.9592,
+     "false_alarm_case_rate": 0.102,
+     "balanced_accuracy": 0.9286,
+     "median_delay_sec": 66.0,
+     "false_alarms_per_hour": 0.91,
+     "root_service_flagged": 0.898
+    }
+   },
+   {
+    "quantile": 0.99,
+    "threshold": 0.5515948003909044,
+    "m": 9,
+    "n": 12,
+    "result": {
+     "cases": 49,
+     "recall": 0.9388,
+     "false_alarm_case_rate": 0.0408,
+     "balanced_accuracy": 0.949,
+     "median_delay_sec": 96.0,
+     "false_alarms_per_hour": 0.3,
+     "root_service_flagged": 0.8776
+    }
+   },
+   {
+    "quantile": 0.995,
+    "threshold": 0.5851159137521595,
+    "m": 3,
+    "n": 6,
+    "result": {
+     "cases": 49,
+     "recall": 0.9184,
+     "false_alarm_case_rate": 0.0816,
+     "balanced_accuracy": 0.9184,
+     "median_delay_sec": 38.0,
+     "false_alarms_per_hour": 0.61,
+     "root_service_flagged": 0.8776
+    }
+   },
+   {
+    "quantile": 0.995,
+    "threshold": 0.5851159137521595,
+    "m": 6,
+    "n": 9,
+    "result": {
+     "cases": 49,
+     "recall": 0.8367,
+     "false_alarm_case_rate": 0.0408,
+     "balanced_accuracy": 0.898,
+     "median_delay_sec": 68.0,
+     "false_alarms_per_hour": 0.3,
+     "root_service_flagged": 0.7959
+    }
+   },
+   {
+    "quantile": 0.995,
+    "threshold": 0.5851159137521595,
+    "m": 9,
+    "n": 12,
+    "result": {
+     "cases": 49,
+     "recall": 0.8367,
+     "false_alarm_case_rate": 0.0408,
+     "balanced_accuracy": 0.898,
+     "median_delay_sec": 98.0,
+     "false_alarms_per_hour": 0.3,
+     "root_service_flagged": 0.7959
+    }
+   },
+   {
+    "quantile": 0.999,
+    "threshold": 0.6566194148736703,
+    "m": 3,
+    "n": 6,
+    "result": {
+     "cases": 49,
+     "recall": 0.6327,
+     "false_alarm_case_rate": 0.0204,
+     "balanced_accuracy": 0.8061,
+     "median_delay_sec": 48.0,
+     "false_alarms_per_hour": 0.3,
+     "root_service_flagged": 0.5714
+    }
+   },
+   {
+    "quantile": 0.999,
+    "threshold": 0.6566194148736703,
+    "m": 6,
+    "n": 9,
+    "result": {
+     "cases": 49,
+     "recall": 0.5714,
+     "false_alarm_case_rate": 0.0204,
+     "balanced_accuracy": 0.7755,
+     "median_delay_sec": 73.5,
+     "false_alarms_per_hour": 0.15,
+     "root_service_flagged": 0.5306
+    }
+   },
+   {
+    "quantile": 0.999,
+    "threshold": 0.6566194148736703,
+    "m": 9,
+    "n": 12,
+    "result": {
+     "cases": 49,
+     "recall": 0.5306,
+     "false_alarm_case_rate": 0.0,
+     "balanced_accuracy": 0.7653,
+     "median_delay_sec": 101.5,
+     "false_alarms_per_hour": 0.0,
+     "root_service_flagged": 0.5102
+    }
+   },
+   {
+    "quantile": 0.9995,
+    "threshold": 0.6674784503767125,
+    "m": 3,
+    "n": 6,
+    "result": {
+     "cases": 49,
+     "recall": 0.551,
+     "false_alarm_case_rate": 0.0204,
+     "balanced_accuracy": 0.7653,
+     "median_delay_sec": 44.0,
+     "false_alarms_per_hour": 0.3,
+     "root_service_flagged": 0.5102
+    }
+   },
+   {
+    "quantile": 0.9995,
+    "threshold": 0.6674784503767125,
+    "m": 6,
+    "n": 9,
+    "result": {
+     "cases": 49,
+     "recall": 0.4694,
+     "false_alarm_case_rate": 0.0,
+     "balanced_accuracy": 0.7347,
+     "median_delay_sec": 70.0,
+     "false_alarms_per_hour": 0.0,
+     "root_service_flagged": 0.4286
+    }
+   },
+   {
+    "quantile": 0.9995,
+    "threshold": 0.6674784503767125,
+    "m": 9,
+    "n": 12,
+    "result": {
+     "cases": 49,
+     "recall": 0.4286,
+     "false_alarm_case_rate": 0.0,
+     "balanced_accuracy": 0.7143,
+     "median_delay_sec": 99.0,
+     "false_alarms_per_hour": 0.0,
+     "root_service_flagged": 0.4082
+    }
+   },
+   {
+    "quantile": 0.9999,
+    "threshold": 0.6869903179951761,
+    "m": 3,
+    "n": 6,
+    "result": {
+     "cases": 49,
+     "recall": 0.4082,
+     "false_alarm_case_rate": 0.0,
+     "balanced_accuracy": 0.7041,
+     "median_delay_sec": 46.0,
+     "false_alarms_per_hour": 0.0,
+     "root_service_flagged": 0.3673
+    }
+   },
+   {
+    "quantile": 0.9999,
+    "threshold": 0.6869903179951761,
+    "m": 6,
+    "n": 9,
+    "result": {
+     "cases": 49,
+     "recall": 0.3265,
+     "false_alarm_case_rate": 0.0,
+     "balanced_accuracy": 0.6633,
+     "median_delay_sec": 68.5,
+     "false_alarms_per_hour": 0.0,
+     "root_service_flagged": 0.3061
+    }
+   },
+   {
+    "quantile": 0.9999,
+    "threshold": 0.6869903179951761,
+    "m": 9,
+    "n": 12,
+    "result": {
+     "cases": 49,
+     "recall": 0.2857,
+     "false_alarm_case_rate": 0.0,
+     "balanced_accuracy": 0.6429,
+     "median_delay_sec": 98.0,
+     "false_alarms_per_hour": 0.0,
+     "root_service_flagged": 0.2857
+    }
+   }
+  ],
+  "train-ticket": [
+   {
+    "quantile": 0.99,
+    "threshold": 0.5729635944004661,
+    "m": 3,
+    "n": 6,
+    "result": {
+     "cases": 48,
+     "recall": 1.0,
+     "false_alarm_case_rate": 0.5833,
+     "balanced_accuracy": 0.7083,
+     "median_delay_sec": 35.5,
+     "false_alarms_per_hour": 20.07,
+     "root_service_flagged": 0.9792
+    }
+   },
+   {
+    "quantile": 0.99,
+    "threshold": 0.5729635944004661,
+    "m": 6,
+    "n": 9,
+    "result": {
+     "cases": 48,
+     "recall": 1.0,
+     "false_alarm_case_rate": 0.2708,
+     "balanced_accuracy": 0.8646,
+     "median_delay_sec": 66.5,
+     "false_alarms_per_hour": 6.12,
+     "root_service_flagged": 1.0
+    }
+   },
+   {
+    "quantile": 0.99,
+    "threshold": 0.5729635944004661,
+    "m": 9,
+    "n": 12,
+    "result": {
+     "cases": 48,
+     "recall": 0.9792,
+     "false_alarm_case_rate": 0.125,
+     "balanced_accuracy": 0.9271,
+     "median_delay_sec": 97.0,
+     "false_alarms_per_hour": 2.39,
+     "root_service_flagged": 0.9792
+    }
+   },
+   {
+    "quantile": 0.995,
+    "threshold": 0.5980026796103083,
+    "m": 3,
+    "n": 6,
+    "result": {
+     "cases": 48,
+     "recall": 1.0,
+     "false_alarm_case_rate": 0.4375,
+     "balanced_accuracy": 0.7812,
+     "median_delay_sec": 41.5,
+     "false_alarms_per_hour": 8.79,
+     "root_service_flagged": 0.9792
+    }
+   },
+   {
+    "quantile": 0.995,
+    "threshold": 0.5980026796103083,
+    "m": 6,
+    "n": 9,
+    "result": {
+     "cases": 48,
+     "recall": 0.9375,
+     "false_alarm_case_rate": 0.125,
+     "balanced_accuracy": 0.9062,
+     "median_delay_sec": 70.0,
+     "false_alarms_per_hour": 2.77,
+     "root_service_flagged": 0.9375
+    }
+   },
+   {
+    "quantile": 0.995,
+    "threshold": 0.5980026796103083,
+    "m": 9,
+    "n": 12,
+    "result": {
+     "cases": 48,
+     "recall": 0.9375,
+     "false_alarm_case_rate": 0.0417,
+     "balanced_accuracy": 0.9479,
+     "median_delay_sec": 102.0,
+     "false_alarms_per_hour": 1.25,
+     "root_service_flagged": 0.875
+    }
+   },
+   {
+    "quantile": 0.999,
+    "threshold": 0.6701037967267321,
+    "m": 3,
+    "n": 6,
+    "result": {
+     "cases": 48,
+     "recall": 0.6875,
+     "false_alarm_case_rate": 0.0833,
+     "balanced_accuracy": 0.8021,
+     "median_delay_sec": 60.0,
+     "false_alarms_per_hour": 1.33,
+     "root_service_flagged": 0.6042
+    }
+   },
+   {
+    "quantile": 0.999,
+    "threshold": 0.6701037967267321,
+    "m": 6,
+    "n": 9,
+    "result": {
+     "cases": 48,
+     "recall": 0.625,
+     "false_alarm_case_rate": 0.0208,
+     "balanced_accuracy": 0.8021,
+     "median_delay_sec": 84.5,
+     "false_alarms_per_hour": 0.57,
+     "root_service_flagged": 0.5625
+    }
+   },
+   {
+    "quantile": 0.999,
+    "threshold": 0.6701037967267321,
+    "m": 9,
+    "n": 12,
+    "result": {
+     "cases": 48,
+     "recall": 0.5625,
+     "false_alarm_case_rate": 0.0208,
+     "balanced_accuracy": 0.7708,
+     "median_delay_sec": 105.0,
+     "false_alarms_per_hour": 0.34,
+     "root_service_flagged": 0.5417
+    }
+   },
+   {
+    "quantile": 0.9995,
+    "threshold": 0.689052354241045,
+    "m": 3,
+    "n": 6,
+    "result": {
+     "cases": 48,
+     "recall": 0.5208,
+     "false_alarm_case_rate": 0.0417,
+     "balanced_accuracy": 0.7396,
+     "median_delay_sec": 45.0,
+     "false_alarms_per_hour": 0.49,
+     "root_service_flagged": 0.5
+    }
+   },
+   {
+    "quantile": 0.9995,
+    "threshold": 0.689052354241045,
+    "m": 6,
+    "n": 9,
+    "result": {
+     "cases": 48,
+     "recall": 0.4792,
+     "false_alarm_case_rate": 0.0208,
+     "balanced_accuracy": 0.7292,
+     "median_delay_sec": 75.0,
+     "false_alarms_per_hour": 0.34,
+     "root_service_flagged": 0.4375
+    }
+   },
+   {
+    "quantile": 0.9995,
+    "threshold": 0.689052354241045,
+    "m": 9,
+    "n": 12,
+    "result": {
+     "cases": 48,
+     "recall": 0.3958,
+     "false_alarm_case_rate": 0.0208,
+     "balanced_accuracy": 0.6875,
+     "median_delay_sec": 104.0,
+     "false_alarms_per_hour": 0.23,
+     "root_service_flagged": 0.375
+    }
+   },
+   {
+    "quantile": 0.9999,
+    "threshold": 0.7225792051774022,
+    "m": 3,
+    "n": 6,
+    "result": {
+     "cases": 48,
+     "recall": 0.4167,
+     "false_alarm_case_rate": 0.0208,
+     "balanced_accuracy": 0.6979,
+     "median_delay_sec": 65.0,
+     "false_alarms_per_hour": 0.23,
+     "root_service_flagged": 0.375
+    }
+   },
+   {
+    "quantile": 0.9999,
+    "threshold": 0.7225792051774022,
+    "m": 6,
+    "n": 9,
+    "result": {
+     "cases": 48,
+     "recall": 0.375,
+     "false_alarm_case_rate": 0.0,
+     "balanced_accuracy": 0.6875,
+     "median_delay_sec": 85.0,
+     "false_alarms_per_hour": 0.0,
+     "root_service_flagged": 0.3542
+    }
+   },
+   {
+    "quantile": 0.9999,
+    "threshold": 0.7225792051774022,
+    "m": 9,
+    "n": 12,
+    "result": {
+     "cases": 48,
+     "recall": 0.25,
+     "false_alarm_case_rate": 0.0,
+     "balanced_accuracy": 0.625,
+     "median_delay_sec": 111.5,
+     "false_alarms_per_hour": 0.0,
+     "root_service_flagged": 0.25
+    }
+   }
+  ]
+ },
+ "lstm_ae": {
+  "online-boutique": [
+   {
+    "quantile": 0.99,
+    "threshold": 0.34206414222717285,
+    "m": 3,
+    "n": 6,
+    "result": {
+     "cases": 49,
+     "recall": 0.8776,
+     "false_alarm_case_rate": 0.1837,
+     "balanced_accuracy": 0.8469,
+     "median_delay_sec": 55.0,
+     "false_alarms_per_hour": 2.68,
+     "root_service_flagged": 0.8367
+    }
+   },
+   {
+    "quantile": 0.99,
+    "threshold": 0.34206414222717285,
+    "m": 6,
+    "n": 9,
+    "result": {
+     "cases": 49,
+     "recall": 0.8571,
+     "false_alarm_case_rate": 0.1633,
+     "balanced_accuracy": 0.8469,
+     "median_delay_sec": 83.5,
+     "false_alarms_per_hour": 2.26,
+     "root_service_flagged": 0.8163
+    }
+   },
+   {
+    "quantile": 0.99,
+    "threshold": 0.34206414222717285,
+    "m": 9,
+    "n": 12,
+    "result": {
+     "cases": 49,
+     "recall": 0.8571,
+     "false_alarm_case_rate": 0.1633,
+     "balanced_accuracy": 0.8469,
+     "median_delay_sec": 113.5,
+     "false_alarms_per_hour": 2.14,
+     "root_service_flagged": 0.8163
+    }
+   },
+   {
+    "quantile": 0.995,
+    "threshold": 0.5009429454803467,
+    "m": 3,
+    "n": 6,
+    "result": {
+     "cases": 49,
+     "recall": 0.8367,
+     "false_alarm_case_rate": 0.1633,
+     "balanced_accuracy": 0.8367,
+     "median_delay_sec": 69.0,
+     "false_alarms_per_hour": 2.29,
+     "root_service_flagged": 0.7959
+    }
+   },
+   {
+    "quantile": 0.995,
+    "threshold": 0.5009429454803467,
+    "m": 6,
+    "n": 9,
+    "result": {
+     "cases": 49,
+     "recall": 0.8367,
+     "false_alarm_case_rate": 0.1429,
+     "balanced_accuracy": 0.8469,
+     "median_delay_sec": 98.0,
+     "false_alarms_per_hour": 1.72,
+     "root_service_flagged": 0.7959
+    }
+   },
+   {
+    "quantile": 0.995,
+    "threshold": 0.5009429454803467,
+    "m": 9,
+    "n": 12,
+    "result": {
+     "cases": 49,
+     "recall": 0.8163,
+     "false_alarm_case_rate": 0.1429,
+     "balanced_accuracy": 0.8367,
+     "median_delay_sec": 123.5,
+     "false_alarms_per_hour": 1.03,
+     "root_service_flagged": 0.7551
+    }
+   },
+   {
+    "quantile": 0.999,
+    "threshold": 0.790995180606842,
+    "m": 3,
+    "n": 6,
+    "result": {
+     "cases": 49,
+     "recall": 0.6735,
+     "false_alarm_case_rate": 0.102,
+     "balanced_accuracy": 0.7857,
+     "median_delay_sec": 68.0,
+     "false_alarms_per_hour": 0.65,
+     "root_service_flagged": 0.5918
+    }
+   },
+   {
+    "quantile": 0.999,
+    "threshold": 0.790995180606842,
+    "m": 6,
+    "n": 9,
+    "result": {
+     "cases": 49,
+     "recall": 0.6531,
+     "false_alarm_case_rate": 0.0204,
+     "balanced_accuracy": 0.8163,
+     "median_delay_sec": 96.0,
+     "false_alarms_per_hour": 0.15,
+     "root_service_flagged": 0.551
+    }
+   },
+   {
+    "quantile": 0.999,
+    "threshold": 0.790995180606842,
+    "m": 9,
+    "n": 12,
+    "result": {
+     "cases": 49,
+     "recall": 0.6531,
+     "false_alarm_case_rate": 0.0,
+     "balanced_accuracy": 0.8265,
+     "median_delay_sec": 126.0,
+     "false_alarms_per_hour": 0.0,
+     "root_service_flagged": 0.5306
+    }
+   },
+   {
+    "quantile": 0.9995,
+    "threshold": 0.8970340490341187,
+    "m": 3,
+    "n": 6,
+    "result": {
+     "cases": 49,
+     "recall": 0.6531,
+     "false_alarm_case_rate": 0.0612,
+     "balanced_accuracy": 0.7959,
+     "median_delay_sec": 66.5,
+     "false_alarms_per_hour": 0.46,
+     "root_service_flagged": 0.5306
+    }
+   },
+   {
+    "quantile": 0.9995,
+    "threshold": 0.8970340490341187,
+    "m": 6,
+    "n": 9,
+    "result": {
+     "cases": 49,
+     "recall": 0.6327,
+     "false_alarm_case_rate": 0.0,
+     "balanced_accuracy": 0.8163,
+     "median_delay_sec": 95.0,
+     "false_alarms_per_hour": 0.0,
+     "root_service_flagged": 0.4898
+    }
+   },
+   {
+    "quantile": 0.9995,
+    "threshold": 0.8970340490341187,
+    "m": 9,
+    "n": 12,
+    "result": {
+     "cases": 49,
+     "recall": 0.5918,
+     "false_alarm_case_rate": 0.0,
+     "balanced_accuracy": 0.7959,
+     "median_delay_sec": 120.0,
+     "false_alarms_per_hour": 0.0,
+     "root_service_flagged": 0.4694
+    }
+   },
+   {
+    "quantile": 0.9999,
+    "threshold": 1.2561461925506592,
+    "m": 3,
+    "n": 6,
+    "result": {
+     "cases": 49,
+     "recall": 0.551,
+     "false_alarm_case_rate": 0.0204,
+     "balanced_accuracy": 0.7653,
+     "median_delay_sec": 88.0,
+     "false_alarms_per_hour": 0.15,
+     "root_service_flagged": 0.449
+    }
+   },
+   {
+    "quantile": 0.9999,
+    "threshold": 1.2561461925506592,
+    "m": 6,
+    "n": 9,
+    "result": {
+     "cases": 49,
+     "recall": 0.551,
+     "false_alarm_case_rate": 0.0,
+     "balanced_accuracy": 0.7755,
+     "median_delay_sec": 118.0,
+     "false_alarms_per_hour": 0.0,
+     "root_service_flagged": 0.449
+    }
+   },
+   {
+    "quantile": 0.9999,
+    "threshold": 1.2561461925506592,
+    "m": 9,
+    "n": 12,
+    "result": {
+     "cases": 49,
+     "recall": 0.5102,
+     "false_alarm_case_rate": 0.0,
+     "balanced_accuracy": 0.7551,
+     "median_delay_sec": 148.0,
+     "false_alarms_per_hour": 0.0,
+     "root_service_flagged": 0.4286
+    }
+   }
+  ],
+  "sock-shop": [
+   {
+    "quantile": 0.99,
+    "threshold": 0.24187588691711426,
+    "m": 3,
+    "n": 6,
+    "result": {
+     "cases": 49,
+     "recall": 1.0,
+     "false_alarm_case_rate": 0.2041,
+     "balanced_accuracy": 0.898,
+     "median_delay_sec": 40.0,
+     "false_alarms_per_hour": 2.88,
+     "root_service_flagged": 0.9592
+    }
+   },
+   {
+    "quantile": 0.99,
+    "threshold": 0.24187588691711426,
+    "m": 6,
+    "n": 9,
+    "result": {
+     "cases": 49,
+     "recall": 1.0,
+     "false_alarm_case_rate": 0.1837,
+     "balanced_accuracy": 0.9082,
+     "median_delay_sec": 69.0,
+     "false_alarms_per_hour": 2.58,
+     "root_service_flagged": 0.9592
+    }
+   },
+   {
+    "quantile": 0.99,
+    "threshold": 0.24187588691711426,
+    "m": 9,
+    "n": 12,
+    "result": {
+     "cases": 49,
+     "recall": 1.0,
+     "false_alarm_case_rate": 0.1837,
+     "balanced_accuracy": 0.9082,
+     "median_delay_sec": 98.0,
+     "false_alarms_per_hour": 2.27,
+     "root_service_flagged": 0.9592
+    }
+   },
+   {
+    "quantile": 0.995,
+    "threshold": 0.3182850480079651,
+    "m": 3,
+    "n": 6,
+    "result": {
+     "cases": 49,
+     "recall": 1.0,
+     "false_alarm_case_rate": 0.1429,
+     "balanced_accuracy": 0.9286,
+     "median_delay_sec": 43.0,
+     "false_alarms_per_hour": 1.82,
+     "root_service_flagged": 0.9592
+    }
+   },
+   {
+    "quantile": 0.995,
+    "threshold": 0.3182850480079651,
+    "m": 6,
+    "n": 9,
+    "result": {
+     "cases": 49,
+     "recall": 0.9796,
+     "false_alarm_case_rate": 0.1429,
+     "balanced_accuracy": 0.9184,
+     "median_delay_sec": 73.0,
+     "false_alarms_per_hour": 1.52,
+     "root_service_flagged": 0.9592
+    }
+   },
+   {
+    "quantile": 0.995,
+    "threshold": 0.3182850480079651,
+    "m": 9,
+    "n": 12,
+    "result": {
+     "cases": 49,
+     "recall": 0.9796,
+     "false_alarm_case_rate": 0.102,
+     "balanced_accuracy": 0.9388,
+     "median_delay_sec": 103.0,
+     "false_alarms_per_hour": 1.21,
+     "root_service_flagged": 0.9592
+    }
+   },
+   {
+    "quantile": 0.999,
+    "threshold": 0.4383678436279297,
+    "m": 3,
+    "n": 6,
+    "result": {
+     "cases": 49,
+     "recall": 0.9184,
+     "false_alarm_case_rate": 0.0816,
+     "balanced_accuracy": 0.9184,
+     "median_delay_sec": 48.0,
+     "false_alarms_per_hour": 0.76,
+     "root_service_flagged": 0.9184
+    }
+   },
+   {
+    "quantile": 0.999,
+    "threshold": 0.4383678436279297,
+    "m": 6,
+    "n": 9,
+    "result": {
+     "cases": 49,
+     "recall": 0.9184,
+     "false_alarm_case_rate": 0.0,
+     "balanced_accuracy": 0.9592,
+     "median_delay_sec": 78.0,
+     "false_alarms_per_hour": 0.0,
+     "root_service_flagged": 0.9184
+    }
+   },
+   {
+    "quantile": 0.999,
+    "threshold": 0.4383678436279297,
+    "m": 9,
+    "n": 12,
+    "result": {
+     "cases": 49,
+     "recall": 0.898,
+     "false_alarm_case_rate": 0.0,
+     "balanced_accuracy": 0.949,
+     "median_delay_sec": 108.0,
+     "false_alarms_per_hour": 0.0,
+     "root_service_flagged": 0.8776
+    }
+   },
+   {
+    "quantile": 0.9995,
+    "threshold": 0.5003239512443542,
+    "m": 3,
+    "n": 6,
+    "result": {
+     "cases": 49,
+     "recall": 0.9184,
+     "false_alarm_case_rate": 0.0408,
+     "balanced_accuracy": 0.9388,
+     "median_delay_sec": 54.0,
+     "false_alarms_per_hour": 0.3,
+     "root_service_flagged": 0.9184
+    }
+   },
+   {
+    "quantile": 0.9995,
+    "threshold": 0.5003239512443542,
+    "m": 6,
+    "n": 9,
+    "result": {
+     "cases": 49,
+     "recall": 0.9184,
+     "false_alarm_case_rate": 0.0,
+     "balanced_accuracy": 0.9592,
+     "median_delay_sec": 84.0,
+     "false_alarms_per_hour": 0.0,
+     "root_service_flagged": 0.898
+    }
+   },
+   {
+    "quantile": 0.9995,
+    "threshold": 0.5003239512443542,
+    "m": 9,
+    "n": 12,
+    "result": {
+     "cases": 49,
+     "recall": 0.898,
+     "false_alarm_case_rate": 0.0,
+     "balanced_accuracy": 0.949,
+     "median_delay_sec": 112.0,
+     "false_alarms_per_hour": 0.0,
+     "root_service_flagged": 0.8776
+    }
+   },
+   {
+    "quantile": 0.9999,
+    "threshold": 0.6311042904853821,
+    "m": 3,
+    "n": 6,
+    "result": {
+     "cases": 49,
+     "recall": 0.8776,
+     "false_alarm_case_rate": 0.0204,
+     "balanced_accuracy": 0.9286,
+     "median_delay_sec": 58.0,
+     "false_alarms_per_hour": 0.15,
+     "root_service_flagged": 0.8776
+    }
+   },
+   {
+    "quantile": 0.9999,
+    "threshold": 0.6311042904853821,
+    "m": 6,
+    "n": 9,
+    "result": {
+     "cases": 49,
+     "recall": 0.8776,
+     "false_alarm_case_rate": 0.0,
+     "balanced_accuracy": 0.9388,
+     "median_delay_sec": 88.0,
+     "false_alarms_per_hour": 0.0,
+     "root_service_flagged": 0.8776
+    }
+   },
+   {
+    "quantile": 0.9999,
+    "threshold": 0.6311042904853821,
+    "m": 9,
+    "n": 12,
+    "result": {
+     "cases": 49,
+     "recall": 0.8776,
+     "false_alarm_case_rate": 0.0,
+     "balanced_accuracy": 0.9388,
+     "median_delay_sec": 118.0,
+     "false_alarms_per_hour": 0.0,
+     "root_service_flagged": 0.8776
+    }
+   }
+  ],
+  "train-ticket": [
+   {
+    "quantile": 0.99,
+    "threshold": 0.22397968173027039,
+    "m": 3,
+    "n": 6,
+    "result": {
+     "cases": 48,
+     "recall": 0.9583,
+     "false_alarm_case_rate": 0.4375,
+     "balanced_accuracy": 0.7604,
+     "median_delay_sec": 47.5,
+     "false_alarms_per_hour": 9.5,
+     "root_service_flagged": 0.8542
+    }
+   },
+   {
+    "quantile": 0.99,
+    "threshold": 0.22397968173027039,
+    "m": 6,
+    "n": 9,
+    "result": {
+     "cases": 48,
+     "recall": 0.9167,
+     "false_alarm_case_rate": 0.3542,
+     "balanced_accuracy": 0.7812,
+     "median_delay_sec": 73.5,
+     "false_alarms_per_hour": 6.79,
+     "root_service_flagged": 0.875
+    }
+   },
+   {
+    "quantile": 0.99,
+    "threshold": 0.22397968173027039,
+    "m": 9,
+    "n": 12,
+    "result": {
+     "cases": 48,
+     "recall": 0.9167,
+     "false_alarm_case_rate": 0.3542,
+     "balanced_accuracy": 0.7812,
+     "median_delay_sec": 104.0,
+     "false_alarms_per_hour": 6.7,
+     "root_service_flagged": 0.875
+    }
+   },
+   {
+    "quantile": 0.995,
+    "threshold": 0.33997032046318054,
+    "m": 3,
+    "n": 6,
+    "result": {
+     "cases": 48,
+     "recall": 0.8542,
+     "false_alarm_case_rate": 0.2083,
+     "balanced_accuracy": 0.8229,
+     "median_delay_sec": 53.0,
+     "false_alarms_per_hour": 4.17,
+     "root_service_flagged": 0.7917
+    }
+   },
+   {
+    "quantile": 0.995,
+    "threshold": 0.33997032046318054,
+    "m": 6,
+    "n": 9,
+    "result": {
+     "cases": 48,
+     "recall": 0.8542,
+     "false_alarm_case_rate": 0.1458,
+     "balanced_accuracy": 0.8542,
+     "median_delay_sec": 80.0,
+     "false_alarms_per_hour": 2.99,
+     "root_service_flagged": 0.8125
+    }
+   },
+   {
+    "quantile": 0.995,
+    "threshold": 0.33997032046318054,
+    "m": 9,
+    "n": 12,
+    "result": {
+     "cases": 48,
+     "recall": 0.8542,
+     "false_alarm_case_rate": 0.1458,
+     "balanced_accuracy": 0.8542,
+     "median_delay_sec": 110.0,
+     "false_alarms_per_hour": 2.39,
+     "root_service_flagged": 0.8125
+    }
+   },
+   {
+    "quantile": 0.999,
+    "threshold": 0.6290716528892517,
+    "m": 3,
+    "n": 6,
+    "result": {
+     "cases": 48,
+     "recall": 0.7083,
+     "false_alarm_case_rate": 0.1042,
+     "balanced_accuracy": 0.8021,
+     "median_delay_sec": 72.0,
+     "false_alarms_per_hour": 1.4,
+     "root_service_flagged": 0.6667
+    }
+   },
+   {
+    "quantile": 0.999,
+    "threshold": 0.6290716528892517,
+    "m": 6,
+    "n": 9,
+    "result": {
+     "cases": 48,
+     "recall": 0.6875,
+     "false_alarm_case_rate": 0.0833,
+     "balanced_accuracy": 0.8021,
+     "median_delay_sec": 103.0,
+     "false_alarms_per_hour": 0.83,
+     "root_service_flagged": 0.6458
+    }
+   },
+   {
+    "quantile": 0.999,
+    "threshold": 0.6290716528892517,
+    "m": 9,
+    "n": 12,
+    "result": {
+     "cases": 48,
+     "recall": 0.6667,
+     "false_alarm_case_rate": 0.0625,
+     "balanced_accuracy": 0.8021,
+     "median_delay_sec": 133.5,
+     "false_alarms_per_hour": 0.61,
+     "root_service_flagged": 0.625
+    }
+   },
+   {
+    "quantile": 0.9995,
+    "threshold": 0.7116619348526001,
+    "m": 3,
+    "n": 6,
+    "result": {
+     "cases": 48,
+     "recall": 0.6667,
+     "false_alarm_case_rate": 0.0833,
+     "balanced_accuracy": 0.7917,
+     "median_delay_sec": 77.0,
+     "false_alarms_per_hour": 0.95,
+     "root_service_flagged": 0.6458
+    }
+   },
+   {
+    "quantile": 0.9995,
+    "threshold": 0.7116619348526001,
+    "m": 6,
+    "n": 9,
+    "result": {
+     "cases": 48,
+     "recall": 0.6458,
+     "false_alarm_case_rate": 0.0417,
+     "balanced_accuracy": 0.8021,
+     "median_delay_sec": 107.0,
+     "false_alarms_per_hour": 0.34,
+     "root_service_flagged": 0.6042
+    }
+   },
+   {
+    "quantile": 0.9995,
+    "threshold": 0.7116619348526001,
+    "m": 9,
+    "n": 12,
+    "result": {
+     "cases": 48,
+     "recall": 0.6458,
+     "false_alarm_case_rate": 0.0417,
+     "balanced_accuracy": 0.8021,
+     "median_delay_sec": 137.0,
+     "false_alarms_per_hour": 0.34,
+     "root_service_flagged": 0.6042
+    }
+   },
+   {
+    "quantile": 0.9999,
+    "threshold": 0.8803448677062988,
+    "m": 3,
+    "n": 6,
+    "result": {
+     "cases": 48,
+     "recall": 0.6458,
+     "false_alarm_case_rate": 0.0208,
+     "balanced_accuracy": 0.8125,
+     "median_delay_sec": 83.0,
+     "false_alarms_per_hour": 0.11,
+     "root_service_flagged": 0.5833
+    }
+   },
+   {
+    "quantile": 0.9999,
+    "threshold": 0.8803448677062988,
+    "m": 6,
+    "n": 9,
+    "result": {
+     "cases": 48,
+     "recall": 0.625,
+     "false_alarm_case_rate": 0.0208,
+     "balanced_accuracy": 0.8021,
+     "median_delay_sec": 112.0,
+     "false_alarms_per_hour": 0.11,
+     "root_service_flagged": 0.5625
+    }
+   },
+   {
+    "quantile": 0.9999,
+    "threshold": 0.8803448677062988,
+    "m": 9,
+    "n": 12,
+    "result": {
+     "cases": 48,
+     "recall": 0.625,
+     "false_alarm_case_rate": 0.0208,
+     "balanced_accuracy": 0.8021,
+     "median_delay_sec": 142.0,
+     "false_alarms_per_hour": 0.11,
+     "root_service_flagged": 0.5417
+    }
+   }
+  ]
+ },
+ "logs": [
+  {
+   "alpha": 0.0001,
+   "result": {
+    "cases": 71,
+    "recall": 0.6338,
+    "false_alarm_case_rate": 0.5634,
+    "balanced_accuracy": 0.5352,
+    "median_delay_sec": 78.0,
+    "false_alarms_per_hour": 12.14,
+    "root_service_flagged": 0.3099
+   }
+  },
+  {
+   "alpha": 1e-06,
+   "result": {
+    "cases": 71,
+    "recall": 0.5211,
+    "false_alarm_case_rate": 0.4507,
+    "balanced_accuracy": 0.5352,
+    "median_delay_sec": 77.0,
+    "false_alarms_per_hour": 8.99,
+    "root_service_flagged": 0.3099
+   }
+  },
+  {
+   "alpha": 1e-08,
+   "result": {
+    "cases": 71,
+    "recall": 0.4789,
+    "false_alarm_case_rate": 0.3803,
+    "balanced_accuracy": 0.5493,
+    "median_delay_sec": 79.5,
+    "false_alarms_per_hour": 6.74,
+    "root_service_flagged": 0.3099
+   }
+  },
+  {
+   "alpha": 1e-10,
+   "result": {
+    "cases": 71,
+    "recall": 0.4366,
+    "false_alarm_case_rate": 0.2817,
+    "balanced_accuracy": 0.5775,
+    "median_delay_sec": 69.0,
+    "false_alarms_per_hour": 4.53,
+    "root_service_flagged": 0.3099
+   }
+  }
+ ],
+ "traces": [
+  {
+   "k": 4,
+   "result": {
+    "cases": 47,
+    "recall": 0.9362,
+    "false_alarm_case_rate": 0.5532,
+    "balanced_accuracy": 0.6915,
+    "median_delay_sec": 51.0,
+    "false_alarms_per_hour": 11.27,
+    "root_service_flagged": 0.6596
+   }
+  },
+  {
+   "k": 6,
+   "result": {
+    "cases": 47,
+    "recall": 0.9149,
+    "false_alarm_case_rate": 0.4255,
+    "balanced_accuracy": 0.7447,
+    "median_delay_sec": 54.0,
+    "false_alarms_per_hour": 6.43,
+    "root_service_flagged": 0.6383
+   }
+  },
+  {
+   "k": 8,
+   "result": {
+    "cases": 47,
+    "recall": 0.8936,
+    "false_alarm_case_rate": 0.3404,
+    "balanced_accuracy": 0.7766,
+    "median_delay_sec": 54.5,
+    "false_alarms_per_hour": 3.84,
+    "root_service_flagged": 0.617
+   }
+  },
+  {
+   "k": 12,
+   "result": {
+    "cases": 47,
+    "recall": 0.8511,
+    "false_alarm_case_rate": 0.1489,
+    "balanced_accuracy": 0.8511,
+    "median_delay_sec": 59.0,
+    "false_alarms_per_hour": 1.61,
+    "root_service_flagged": 0.5957
+   }
+  },
+  {
+   "k": 20,
+   "result": {
+    "cases": 47,
+    "recall": 0.766,
+    "false_alarm_case_rate": 0.0851,
+    "balanced_accuracy": 0.8404,
+    "median_delay_sec": 60.0,
+    "false_alarms_per_hour": 0.66,
+    "root_service_flagged": 0.5532
+   }
+  }
+ ],
+ "ensemble": [
+  {
+   "trigger_detectors": [
+    "zscore"
+   ],
+   "result": {
+    "cases": 146,
+    "recall": 0.9041,
+    "false_alarm_case_rate": 0.0205,
+    "balanced_accuracy": 0.9418,
+    "median_delay_sec": 96.0,
+    "false_alarms_per_hour": 0.43,
+    "root_service_flagged": 0.8288
+   }
+  },
+  {
+   "trigger_detectors": [
+    "iforest"
+   ],
+   "result": {
+    "cases": 146,
+    "recall": 0.8904,
+    "false_alarm_case_rate": 0.0548,
+    "balanced_accuracy": 0.9178,
+    "median_delay_sec": 94.0,
+    "false_alarms_per_hour": 0.93,
+    "root_service_flagged": 0.8288
+   }
+  },
+  {
+   "trigger_detectors": [
+    "lstm_ae"
+   ],
+   "result": {
+    "cases": 146,
+    "recall": 0.8836,
+    "false_alarm_case_rate": 0.1096,
+    "balanced_accuracy": 0.887,
+    "median_delay_sec": 76.0,
+    "false_alarms_per_hour": 1.88,
+    "root_service_flagged": 0.8562
+   }
+  },
+  {
+   "trigger_detectors": [
+    "logs"
+   ],
+   "result": {
+    "cases": 146,
+    "recall": 0.2123,
+    "false_alarm_case_rate": 0.137,
+    "balanced_accuracy": 0.5377,
+    "median_delay_sec": 69.0,
+    "false_alarms_per_hour": 2.2,
+    "root_service_flagged": 0.1507
+   }
+  },
+  {
+   "trigger_detectors": [
+    "traces"
+   ],
+   "result": {
+    "cases": 146,
+    "recall": 0.274,
+    "false_alarm_case_rate": 0.0479,
+    "balanced_accuracy": 0.613,
+    "median_delay_sec": 59.0,
+    "false_alarms_per_hour": 0.52,
+    "root_service_flagged": 0.1918
+   }
+  },
+  {
+   "trigger_detectors": [
+    "zscore",
+    "iforest"
+   ],
+   "result": {
+    "cases": 146,
+    "recall": 0.9658,
+    "false_alarm_case_rate": 0.0548,
+    "balanced_accuracy": 0.9555,
+    "median_delay_sec": 90.0,
+    "false_alarms_per_hour": 1.36,
+    "root_service_flagged": 0.9178
+   }
+  },
+  {
+   "trigger_detectors": [
+    "zscore",
+    "lstm_ae"
+   ],
+   "result": {
+    "cases": 146,
+    "recall": 0.9452,
+    "false_alarm_case_rate": 0.1164,
+    "balanced_accuracy": 0.9144,
+    "median_delay_sec": 77.5,
+    "false_alarms_per_hour": 2.31,
+    "root_service_flagged": 0.911
+   }
+  },
+  {
+   "trigger_detectors": [
+    "zscore",
+    "logs"
+   ],
+   "result": {
+    "cases": 146,
+    "recall": 0.9521,
+    "false_alarm_case_rate": 0.1575,
+    "balanced_accuracy": 0.8973,
+    "median_delay_sec": 94.0,
+    "false_alarms_per_hour": 2.63,
+    "root_service_flagged": 0.9041
+   }
+  },
+  {
+   "trigger_detectors": [
+    "zscore",
+    "traces"
+   ],
+   "result": {
+    "cases": 146,
+    "recall": 0.9247,
+    "false_alarm_case_rate": 0.0685,
+    "balanced_accuracy": 0.9281,
+    "median_delay_sec": 92.0,
+    "false_alarms_per_hour": 0.94,
+    "root_service_flagged": 0.8699
+   }
+  },
+  {
+   "trigger_detectors": [
+    "iforest",
+    "lstm_ae"
+   ],
+   "result": {
+    "cases": 146,
+    "recall": 0.9658,
+    "false_alarm_case_rate": 0.1438,
+    "balanced_accuracy": 0.911,
+    "median_delay_sec": 75.0,
+    "false_alarms_per_hour": 2.82,
+    "root_service_flagged": 0.9315
+   }
+  },
+  {
+   "trigger_detectors": [
+    "iforest",
+    "logs"
+   ],
+   "result": {
+    "cases": 146,
+    "recall": 0.911,
+    "false_alarm_case_rate": 0.1918,
+    "balanced_accuracy": 0.8596,
+    "median_delay_sec": 92.0,
+    "false_alarms_per_hour": 3.14,
+    "root_service_flagged": 0.8562
+   }
+  },
+  {
+   "trigger_detectors": [
+    "iforest",
+    "traces"
+   ],
+   "result": {
+    "cases": 146,
+    "recall": 0.8973,
+    "false_alarm_case_rate": 0.1027,
+    "balanced_accuracy": 0.8973,
+    "median_delay_sec": 90.0,
+    "false_alarms_per_hour": 1.45,
+    "root_service_flagged": 0.8493
+   }
+  },
+  {
+   "trigger_detectors": [
+    "lstm_ae",
+    "logs"
+   ],
+   "result": {
+    "cases": 146,
+    "recall": 0.8904,
+    "false_alarm_case_rate": 0.2329,
+    "balanced_accuracy": 0.8288,
+    "median_delay_sec": 72.0,
+    "false_alarms_per_hour": 4.09,
+    "root_service_flagged": 0.863
+   }
+  },
+  {
+   "trigger_detectors": [
+    "lstm_ae",
+    "traces"
+   ],
+   "result": {
+    "cases": 146,
+    "recall": 0.8904,
+    "false_alarm_case_rate": 0.1438,
+    "balanced_accuracy": 0.8733,
+    "median_delay_sec": 70.5,
+    "false_alarms_per_hour": 2.4,
+    "root_service_flagged": 0.8699
+   }
+  },
+  {
+   "trigger_detectors": [
+    "logs",
+    "traces"
+   ],
+   "result": {
+    "cases": 146,
+    "recall": 0.3836,
+    "false_alarm_case_rate": 0.1575,
+    "balanced_accuracy": 0.613,
+    "median_delay_sec": 58.0,
+    "false_alarms_per_hour": 2.72,
+    "root_service_flagged": 0.2877
+   }
+  },
+  {
+   "trigger_detectors": [
+    "zscore",
+    "iforest",
+    "lstm_ae"
+   ],
+   "result": {
+    "cases": 146,
+    "recall": 0.9795,
+    "false_alarm_case_rate": 0.1438,
+    "balanced_accuracy": 0.9178,
+    "median_delay_sec": 75.0,
+    "false_alarms_per_hour": 3.24,
+    "root_service_flagged": 0.9452
+   }
+  },
+  {
+   "trigger_detectors": [
+    "zscore",
+    "iforest",
+    "logs"
+   ],
+   "result": {
+    "cases": 146,
+    "recall": 0.9795,
+    "false_alarm_case_rate": 0.1918,
+    "balanced_accuracy": 0.8938,
+    "median_delay_sec": 88.0,
+    "false_alarms_per_hour": 3.56,
+    "root_service_flagged": 0.9452
+   }
+  },
+  {
+   "trigger_detectors": [
+    "zscore",
+    "iforest",
+    "traces"
+   ],
+   "result": {
+    "cases": 146,
+    "recall": 0.9658,
+    "false_alarm_case_rate": 0.1027,
+    "balanced_accuracy": 0.9315,
+    "median_delay_sec": 88.0,
+    "false_alarms_per_hour": 1.88,
+    "root_service_flagged": 0.9384
+   }
+  },
+  {
+   "trigger_detectors": [
+    "zscore",
+    "lstm_ae",
+    "logs"
+   ],
+   "result": {
+    "cases": 146,
+    "recall": 0.9521,
+    "false_alarm_case_rate": 0.2397,
+    "balanced_accuracy": 0.8562,
+    "median_delay_sec": 74.0,
+    "false_alarms_per_hour": 4.51,
+    "root_service_flagged": 0.9178
+   }
+  },
+  {
+   "trigger_detectors": [
+    "zscore",
+    "lstm_ae",
+    "traces"
+   ],
+   "result": {
+    "cases": 146,
+    "recall": 0.9521,
+    "false_alarm_case_rate": 0.1507,
+    "balanced_accuracy": 0.9007,
+    "median_delay_sec": 73.0,
+    "false_alarms_per_hour": 2.83,
+    "root_service_flagged": 0.9247
+   }
+  },
+  {
+   "trigger_detectors": [
+    "zscore",
+    "logs",
+    "traces"
+   ],
+   "result": {
+    "cases": 146,
+    "recall": 0.9589,
+    "false_alarm_case_rate": 0.1781,
+    "balanced_accuracy": 0.8904,
+    "median_delay_sec": 89.5,
+    "false_alarms_per_hour": 3.15,
+    "root_service_flagged": 0.9247
+   }
+  },
+  {
+   "trigger_detectors": [
+    "iforest",
+    "lstm_ae",
+    "logs"
+   ],
+   "result": {
+    "cases": 146,
+    "recall": 0.9658,
+    "false_alarm_case_rate": 0.2671,
+    "balanced_accuracy": 0.8493,
+    "median_delay_sec": 73.0,
+    "false_alarms_per_hour": 5.02,
+    "root_service_flagged": 0.9384
+   }
+  },
+  {
+   "trigger_detectors": [
+    "iforest",
+    "lstm_ae",
+    "traces"
+   ],
+   "result": {
+    "cases": 146,
+    "recall": 0.9658,
+    "false_alarm_case_rate": 0.1781,
+    "balanced_accuracy": 0.8938,
+    "median_delay_sec": 71.0,
+    "false_alarms_per_hour": 3.33,
+    "root_service_flagged": 0.9384
+   }
+  },
+  {
+   "trigger_detectors": [
+    "iforest",
+    "logs",
+    "traces"
+   ],
+   "result": {
+    "cases": 146,
+    "recall": 0.911,
+    "false_alarm_case_rate": 0.2123,
+    "balanced_accuracy": 0.8493,
+    "median_delay_sec": 87.0,
+    "false_alarms_per_hour": 3.65,
+    "root_service_flagged": 0.8699
+   }
+  },
+  {
+   "trigger_detectors": [
+    "lstm_ae",
+    "logs",
+    "traces"
+   ],
+   "result": {
+    "cases": 146,
+    "recall": 0.8973,
+    "false_alarm_case_rate": 0.2466,
+    "balanced_accuracy": 0.8253,
+    "median_delay_sec": 66.0,
+    "false_alarms_per_hour": 4.6,
+    "root_service_flagged": 0.8767
+   }
+  },
+  {
+   "trigger_detectors": [
+    "zscore",
+    "iforest",
+    "lstm_ae",
+    "logs"
+   ],
+   "result": {
+    "cases": 146,
+    "recall": 0.9795,
+    "false_alarm_case_rate": 0.2671,
+    "balanced_accuracy": 0.8562,
+    "median_delay_sec": 73.0,
+    "false_alarms_per_hour": 5.45,
+    "root_service_flagged": 0.9521
+   }
+  },
+  {
+   "trigger_detectors": [
+    "zscore",
+    "iforest",
+    "lstm_ae",
+    "traces"
+   ],
+   "result": {
+    "cases": 146,
+    "recall": 0.9795,
+    "false_alarm_case_rate": 0.1781,
+    "balanced_accuracy": 0.9007,
+    "median_delay_sec": 71.0,
+    "false_alarms_per_hour": 3.76,
+    "root_service_flagged": 0.9521
+   }
+  },
+  {
+   "trigger_detectors": [
+    "zscore",
+    "iforest",
+    "logs",
+    "traces"
+   ],
+   "result": {
+    "cases": 146,
+    "recall": 0.9795,
+    "false_alarm_case_rate": 0.2123,
+    "balanced_accuracy": 0.8836,
+    "median_delay_sec": 86.0,
+    "false_alarms_per_hour": 4.08,
+    "root_service_flagged": 0.9589
+   }
+  },
+  {
+   "trigger_detectors": [
+    "zscore",
+    "lstm_ae",
+    "logs",
+    "traces"
+   ],
+   "result": {
+    "cases": 146,
+    "recall": 0.9589,
+    "false_alarm_case_rate": 0.2534,
+    "balanced_accuracy": 0.8527,
+    "median_delay_sec": 67.0,
+    "false_alarms_per_hour": 5.03,
+    "root_service_flagged": 0.9315
+   }
+  },
+  {
+   "trigger_detectors": [
+    "iforest",
+    "lstm_ae",
+    "logs",
+    "traces"
+   ],
+   "result": {
+    "cases": 146,
+    "recall": 0.9658,
+    "false_alarm_case_rate": 0.2808,
+    "balanced_accuracy": 0.8425,
+    "median_delay_sec": 66.0,
+    "false_alarms_per_hour": 5.54,
+    "root_service_flagged": 0.9452
+   }
+  },
+  {
+   "trigger_detectors": [
+    "zscore",
+    "iforest",
+    "lstm_ae",
+    "logs",
+    "traces"
+   ],
+   "result": {
+    "cases": 146,
+    "recall": 0.9795,
+    "false_alarm_case_rate": 0.2808,
+    "balanced_accuracy": 0.8493,
+    "median_delay_sec": 66.0,
+    "false_alarms_per_hour": 5.96,
+    "root_service_flagged": 0.9589
+   }
+  }
+ ]
+}

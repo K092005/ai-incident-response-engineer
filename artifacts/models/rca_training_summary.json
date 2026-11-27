@@ -1,0 +1,25 @@
+{
+ "evidence_rows": 13447,
+ "evidence_positives": 440,
+ "standardised_weights": {
+  "severity": -0.107,
+  "severity_rank": -0.646,
+  "temporal": 0.8096,
+  "precedence": -0.0359,
+  "coverage": 0.73,
+  "consistency": -0.3367,
+  "cross_signal": 0.1225,
+  "victim_penalty": -0.4575,
+  "pagerank": 2.1705
+ },
+ "fault_classifier_cases": 388,
+ "fault_classes": [
+  "CPU_SATURATION",
+  "DISK_IO_STRESS",
+  "MEMORY_LEAK",
+  "NETWORK_DELAY",
+  "PACKET_LOSS",
+  "SOCKET_EXHAUSTION"
+ ],
+ "seconds": 196.5
+}

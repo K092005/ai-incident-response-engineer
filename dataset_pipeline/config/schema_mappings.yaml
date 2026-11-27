@@ -1,0 +1,183 @@
+# Schema mapping derived empirically from the 9 RCAEval source archives
+# (see reports/dataset_inventory.csv and reports/phase1_inspection.json for
+# the raw evidence this file is based on). Nothing here is invented: every
+# fault code, service name and file role listed was observed directly in the
+# source zips.
+
+# ---------------------------------------------------------------------------
+# Three microservice applications appear across the 9 archives. Generation
+# (RE1/RE2/RE3) x application (OB/SS/TT) = one source archive.
+# ---------------------------------------------------------------------------
+applications:
+  online-boutique:
+    code: OB
+    services:
+      - adservice
+      - cartservice
+      - checkoutservice
+      - currencyservice
+      - emailservice
+      - frontend
+      - paymentservice
+      - productcatalogservice
+      - recommendationservice
+      - redis
+      - shippingservice
+    # Envoy/Istio/control-plane pseudo-nodes that appear as metric columns in
+    # RE1-OB only; not real application services, excluded from the service
+    # dependency graph and from root_cause_service candidates.
+    non_service_pseudo_nodes: [PassthroughCluster, main, frontend-external, loadgenerator]
+    # Online Boutique's OTel trace instrumentation names the frontend span
+    # "frontendservice" while its metrics/deployment name is "frontend" -
+    # same real microservice, inconsistent naming between telemetry types
+    # in the source data itself (verified: every other OB service name is
+    # already consistent between metrics columns and trace serviceName).
+    # Normalized here, not fabricated - the raw name is never discarded,
+    # just mapped once for graph/feature consistency.
+    trace_service_name_aliases: {frontendservice: frontend}
+
+  sock-shop:
+    code: SS
+    services:
+      - carts
+      - carts-db
+      - catalogue
+      - catalogue-db
+      - front-end
+      - orders
+      - orders-db
+      - payment
+      - queue-master
+      - rabbitmq
+      - rabbitmq-exporter
+      - session-db
+      - shipping
+      - user
+      - user-db
+    non_service_pseudo_nodes: []
+
+  train-ticket:
+    code: TT
+    services:
+      - ts-admin-basic-info-service
+      - ts-admin-order-service
+      - ts-admin-route-service
+      - ts-admin-travel-service
+      - ts-admin-user-service
+      - ts-assurance-mongo
+      - ts-assurance-service
+      - ts-auth-mongo
+      - ts-auth-service
+      - ts-avatar-service
+      - ts-basic-service
+      - ts-cancel-service
+      - ts-config-mongo
+      - ts-config-service
+      - ts-consign-mongo
+      - ts-consign-price-mongo
+      - ts-consign-price-service
+      - ts-consign-service
+      - ts-contacts-mongo
+      - ts-contacts-service
+      - ts-execute-service
+      - ts-food-map-mongo
+      - ts-food-map-service
+      - ts-food-mongo
+      - ts-food-mysql
+      - ts-food-service
+      - ts-inside-payment-mongo
+      - ts-inside-payment-service
+      - ts-news-service
+      - ts-notification-mongo
+      - ts-notification-service
+      - ts-order-mongo
+      - ts-order-other-mongo
+      - ts-order-other-service
+      - ts-order-service
+      - ts-payment-mongo
+      - ts-payment-service
+      - ts-preserve-mongo
+      - ts-preserve-other-mongo
+      - ts-preserve-other-service
+      - ts-preserve-service
+      - ts-price-mongo
+      - ts-price-service
+      - ts-rebook-service
+      - ts-route-mongo
+      - ts-route-plan-service
+      - ts-route-service
+      - ts-seat-service
+      - ts-security-mongo
+      - ts-security-service
+      - ts-station-mongo
+      - ts-station-service
+      - ts-ticket-office-mongo
+      - ts-ticket-office-service
+      - ts-ticketinfo-service
+      - ts-train-mongo
+      - ts-train-service
+      - ts-travel-mongo
+      - ts-travel-plan-service
+      - ts-travel-service
+      - ts-travel2-mongo
+      - ts-travel2-service
+      - ts-ui-dashboard
+      - ts-user-mongo
+      - ts-user-service
+      - ts-verification-code-service
+      - ts-voucher-mysql
+      - ts-voucher-service
+    non_service_pseudo_nodes: [istio-init]
+
+# ---------------------------------------------------------------------------
+# Source archives. file_roles says, per archive, which actual file inside
+# each trial folder is used for each modality (first match wins). This
+# matters because RE1/RE2/RE3 ship differently-named files, and some
+# metrics files are raw cAdvisor counter dumps (hundreds of monotonic
+# counter columns) vs. pre-aggregated per-service gauges ("simple_*").
+# We always prefer the pre-aggregated "simple_*" file where present -
+# documented under preprocessing.yaml: metrics_source_policy.
+# ---------------------------------------------------------------------------
+sources:
+  RE1-OB: {application: online-boutique, generation: RE1, metrics_file: [data.csv], logs_file: [], traces_file: [], has_cluster_info: false}
+  RE1-SS: {application: sock-shop,       generation: RE1, metrics_file: [simple_data.csv, data.csv], logs_file: [], traces_file: [], has_cluster_info: false}
+  RE1-TT: {application: train-ticket,    generation: RE1, metrics_file: [simple_data.csv, data.csv], logs_file: [], traces_file: [], has_cluster_info: false}
+
+  RE3-OB: {application: online-boutique, generation: RE3, metrics_file: [simple_metrics.csv, metrics.csv], logs_file: [logs.csv], traces_file: [traces.csv], has_cluster_info: false}
+  RE3-SS: {application: sock-shop,       generation: RE3, metrics_file: [simple_metrics.csv, metrics.csv], logs_file: [logs.csv], traces_file: [traces.csv], has_cluster_info: false, has_root_cause_txt: true}
+  RE3-TT: {application: train-ticket,    generation: RE3, metrics_file: [simple_metrics.csv, metrics.csv], logs_file: [logs.csv], traces_file: [traces.csv], has_cluster_info: false}
+
+  RE2-OB: {application: online-boutique, generation: RE2, metrics_file: [simple_metrics.csv, metrics.csv], logs_file: [logs.csv], traces_file: [traces.csv], has_cluster_info: true}
+  RE2-SS: {application: sock-shop,       generation: RE2, metrics_file: [simple_metrics.csv, metrics.csv], logs_file: [logs.csv], traces_file: [], has_cluster_info: true}
+  RE2-TT: {application: train-ticket,    generation: RE2, metrics_file: [simple_metrics.csv, metrics.csv], logs_file: [logs.csv], traces_file: [traces.csv], has_cluster_info: true}
+
+# ---------------------------------------------------------------------------
+# Fault-code vocabulary. RE1/RE2 use short chaos-engineering stressor codes
+# (consistent with common tools such as chaosblade/pumba) that are
+# self-explanatory; we map them to a readable fault_type while retaining the
+# raw code in fault_code_raw for full traceability. RE3 uses opaque "fN"
+# codes with NO legend anywhere in the archives (no README/manifest was
+# found) - these are kept as-is, UNDOCUMENTED, per the "do not invent
+# missing data" rule.
+# ---------------------------------------------------------------------------
+fault_code_map:
+  cpu:    CPU_SATURATION
+  mem:    MEMORY_LEAK
+  disk:   DISK_IO_STRESS
+  delay:  NETWORK_DELAY
+  loss:   PACKET_LOSS
+  socket: SOCKET_EXHAUSTION
+  # f1..f5 (and the f3_1 variant seen once in RE3-TT) intentionally absent:
+  # fault_type for these is emitted as "UNDOCUMENTED_<code>" by prepare_labels.py
+
+# ---------------------------------------------------------------------------
+# Canonical long-format schemas (see Complete_Project_Explanation.docx and
+# DataSet 1.docx for the rationale behind this shape).
+# ---------------------------------------------------------------------------
+canonical_schemas:
+  metrics: [case_id, combined_case_id, source_dataset, timestamp, service, metric_name, value]
+  logs: [case_id, combined_case_id, source_dataset, timestamp, service, log_level, event_id, log_template, message, is_error, is_exception, is_timeout]
+  traces: [case_id, combined_case_id, source_dataset, timestamp, trace_id, span_id, parent_span_id, source_service, destination_service, operation, duration_ms, status]
+  dependency_edges: [case_id, combined_case_id, source_dataset, time_window, source_service, destination_service, request_count, mean_latency_ms, max_latency_ms, error_count, edge_weight]
+  labels: [case_id, combined_case_id, source_dataset, application, fault_type, fault_code_raw, root_cause_service, fault_start_time, affected_services, has_logs, has_traces, has_root_cause_text, root_cause_text]
+  multimodal_features: [combined_case_id, source_dataset, timestamp, time_window, service, cpu, memory, latency, error_rate, log_count, error_count, exception_count, timeout_count, trace_request_count, trace_error_count, mean_trace_latency_ms, max_trace_latency_ms, has_metrics, has_logs, has_traces]

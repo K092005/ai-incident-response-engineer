@@ -1,0 +1,6 @@
+{
+ "embedder": "sentence-transformers",
+ "model": "sentence-transformers/all-MiniLM-L6-v2",
+ "n_docs": 453,
+ "dim": 384
+}

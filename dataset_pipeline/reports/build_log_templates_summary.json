@@ -1,0 +1,32 @@
+[
+  {
+    "application": "online-boutique",
+    "sources": [
+      "RE3-OB",
+      "RE2-OB"
+    ],
+    "distinct_masked_messages": 16374,
+    "templates": 128,
+    "elapsed_sec": 8.7
+  },
+  {
+    "application": "sock-shop",
+    "sources": [
+      "RE3-SS",
+      "RE2-SS"
+    ],
+    "distinct_masked_messages": 4228,
+    "templates": 455,
+    "elapsed_sec": 154.7
+  },
+  {
+    "application": "train-ticket",
+    "sources": [
+      "RE3-TT",
+      "RE2-TT"
+    ],
+    "distinct_masked_messages": 129040,
+    "templates": 237,
+    "elapsed_sec": 19.6
+  }
+]

@@ -1,0 +1,238 @@
+event_id,template,total_count,n_variants
+TT-E3,INFO f.microservice.service.BasicServiceImpl : [Basic Information Service][Query For <*> <*> <*> <*> <*> <*>,2427324,7
+TT-E2,INFO travel<NUM>.service.Travel<NUM>ServiceImpl : [Travel <*> <*> <*> <*> <*> <*>,2416964,2
+TT-E1,INFO route.controller.RouteController : Route id: <UUID>,2084345,1
+TT-E7,"INFO <*> : Seat request To String: <*> <*> <NUM> <NUM>:<NUM>:<NUM> GMT <NUM>, trainNumber=<*>, startStation=<*>, destStation=<*>, seatType=<*>",973973,9
+TT-E13,INFO <*> : <*> <*> <*> <*> <*> <*> <*> <NUM> <NUM>:<NUM>:<NUM> GMT <NUM>,692825,19
+TT-E31,"<IP> - - <*> +<NUM>] <*> <*> HTTP/<NUM>"" <NUM> <NUM> <*> ""Mozilla/<NUM> (Macintosh; Intel Mac OS X <NUM>_<NUM>_<NUM>) AppleWebKit/<NUM> (KHTML, like Gecko) Chrome/<NUM>.<NUM> Safari/<NUM>""",647864,47
+TT-E4,INFO travel.service.TravelServiceImpl : [Travel Service][Get Route By Id] Route ID：<UUID>,620397,1
+TT-E8,INFO <*> : [Get Route By Trip ID] TripId: <*>,545695,3
+TT-E14,INFO f.microservice.service.BasicServiceImpl : [Basic Information Service][Check Station Exists] Station Name: <*> <*>,512118,3
+TT-E15,INFO f.microservice.service.BasicServiceImpl : [Basic Information <*> <*> <*> <*> <*> <*>,512113,5
+TT-E21,INFO seat.service.SeatServiceImpl : [SeatService <*> The request seat type is <*> and the total num is <ID>,499474,4
+TT-E5,"INFO travel.service.TravelServiceImpl : Query for Station id is: Response(status=<*>, msg=Success, data=<*>",494166,1
+TT-E10,INFO seat.service.SeatServiceImpl : [SeatService getLeftTicketOfInterval] TrainNumber start with <*> <*>,486988,3
+TT-E12,"INFO <*> : Get Rest tickets num is: Response(status=<*>, msg=Get Left Ticket of Internal Success, data=<*>",486951,2
+TT-E6,"INFO seat.service.SeatServiceImpl : Configs is : Config(name=<*>, value=<*>, description=<*> Proportion Of The Direct Ticket - From Start To End)",486947,1
+TT-E24,"INFO travel.service.TravelServiceImpl : Route is: Route{id=<*>, stations=<*>, <*> distances=<*>, <NUM>], startStationId=<*>, terminalStationId=<*>",378872,2
+TT-E23,"INFO travel.service.TravelServiceImpl : Routes Response is : Response(status=<*>, msg=Success, data=<*>, stations=<*>, <*> distances=<*>, <NUM>], startStationId=<*>, terminalStationId=<*>",378870,2
+TT-E47,INFO <*> : <*> Other <*> <*> <*> Date: <*> <*> <NUM> <NUM>:<NUM>:<NUM> GMT <NUM>,306124,16
+TT-E9,INFO travel<NUM>.service.Travel<NUM>ServiceImpl : [Get Route By Trip ID] Success,301121,1
+TT-E30,"INFO seat.service.SeatServiceImpl : [SeatService getLeftTicketOfInterval] The result of getRouteResult is Response(status=<*>, msg=[Get Route By Trip ID] Success, data=<*>, stations=<*>, <*> <*> <*> distances=<*>, <NUM>, <NUM>",296117,2
+TT-E11,"INFO seat.service.SeatServiceImpl : [SeatService getLeftTicketOfInterval] The result of getTrainTypeResult is Response(status=<*>, msg=Success query Train by trip id, data=<*>, economyClass=<*>, confortClass=<*>, averageSpeed=<*>",296110,1
+TT-E16,INFO <*> : <*> <*> Service][Get <*> By Id] <*>,276089,4
+TT-E32,INFO price.service.PriceServiceImpl : [Price Service][Find By Route And Train Type] Rote: <UUID> Train Type: <*>,256050,4
+TT-E44,INFO f.microservice.service.BasicServiceImpl : startingPlaceId : <*> : <*>,256048,4
+TT-E17,INFO f.microservice.service.BasicServiceImpl : route.getDistances().size : <NUM>,256048,1
+TT-E18,INFO f.microservice.service.BasicServiceImpl : indexStart : <NUM> __ indexEnd : <NUM>,256048,1
+TT-E19,"INFO f.microservice.service.BasicServiceImpl : Response Resutl to String Response(status=<*>, msg=Success, data=<*>, trainType=<*>, routeId=<*>, basicPriceRate=<*>, firstClassPriceRate=<*>",256047,1
+TT-E20,INFO price.service.PriceServiceImpl : [Price Service][Find By Route Id And Train Type],256046,1
+TT-E52,INFO <*> : [Order Other Service][Calculate Sold Tickets] Date: <*> <*> <NUM> <NUM>:<NUM>:<NUM> GMT <NUM> TrainNumber: <*>,243508,24
+TT-E74,INFO <*> : <*> <*>,243227,128052
+TT-E27,INFO <*> : [Travel Service] Query TripResponse,216476,2
+TT-E39,"INFO <*> : Left ticket info <*> <*> <*> <*> <*> startStation=<*>, destStation=<*>, Ticket(seatNo=<*>, startStation=<*>, <*>",205867,4
+TT-E25,INFO seat.service.SeatServiceImpl : [SeatService <*> The result of getRouteResult is Success,198383,2
+TT-E29,INFO auth.service.impl.TokenServiceImpl : LOGIN USER <*> __ <NUM> __ null,198208,4
+TT-E28,INFO auth.security.UserDetailsServiceImpl : UsernamePasswordAuthenticationToken username <*>,198206,3
+TT-E51,"INFO seat.service.SeatServiceImpl : Get Order tickets result is : <<NUM>,Response(status=<*>, msg=Success, data=<*>, startStation=<*>, destStation=<*>, Ticket(seatNo=<*>, startStation=<*>, destStation=<*>, <*>",194111,6
+TT-E22,INFO auth.service.impl.TokenServiceImpl : <UUID> USER ID,192951,1
+TT-E26,"INFO seat.service.SeatServiceImpl : [SeatService getLeftTicketOfInterval] The result of getTrainTypeResult is Response(status=<*>, msg=Success, data=<*>, economyClass=<*>, confortClass=<*>, averageSpeed=<*>",190843,1
+TT-E33,INFO other.service.OrderOtherServiceImpl : [Order Other Service][Calculate Sold Ticket] Get Orders Number: <NUM>,148065,1
+TT-E34,"INFO travel<NUM>.service.Travel<NUM>ServiceImpl : Ticket info is: Response(status=<*>, msg=Success, data=<*>, percent=<*>, trainType=<*>, economyClass=<*>, confortClass=<*>, averageSpeed=<*>, prices=<*>, economyClass=<*>",148065,1
+TT-E35,"INFO travel<NUM>.service.Travel<NUM>ServiceImpl : Order other Ticket info is: Response(status=<*>, msg=Success, data=<*>, percent=<*>, trainType=<*>, economyClass=<*>, confortClass=<*>, averageSpeed=<*>, prices=<*>, economyClass=<*>",148064,1
+TT-E48,INFO travel<NUM>.service.Travel<NUM>ServiceImpl : [TravelService][getTickets] route: <UUID> station: <*> <*> <*> <*>,148047,2
+TT-E36,"INFO seat.service.SeatServiceImpl : Get Order tickets result is : <<NUM>,Response(status=<*>, msg=Seat is Null., data=<*>,{x-application-context=<*>, x-content-type-options=<*>, x-xss-protection=<*> mode=<*>, cache-control=<*>, no-store, max-age=<*>",137756,1
+TT-E37,INFO order.service.OrderServiceImpl : Left ticket info is empty,137747,1
+TT-E38,"INFO seat.service.SeatServiceImpl : Get Order tickets result is : <<NUM>,Response(status=<*>, msg=Order is Null., data=<*>,{x-application-context=<*>, x-content-type-options=<*>, x-xss-protection=<*> mode=<*>, cache-control=<*>, no-store, max-age=<*>, mu",137740,1
+TT-E40,"INFO travel.service.TravelServiceImpl : Routes Response is : Response(status=<*>, msg=Success, data=<*>, stations=<*>, zhenjiang, wuxi, suzhou, shanghai], distances=<*>, <NUM>, <NUM>, <NUM>, <NUM>], startStationId=<*>, terminalStationId=<*>",122324,1
+TT-E41,"INFO travel.service.TravelServiceImpl : Route is: Route{id=<*>, stations=<*>, zhenjiang, wuxi, suzhou, shanghai], distances=<*>, <NUM>, <NUM>, <NUM>, <NUM>], startStationId=<*>, terminalStationId=<*>",122324,1
+TT-E42,"INFO travel.service.TravelServiceImpl : Routes Response is : Response(status=<*>, msg=Success, data=<*>, stations=<*>, suzhou, shanghai], distances=<*>, <NUM>, <NUM>], startStationId=<*>, terminalStationId=<*>",118780,1
+TT-E43,"INFO travel.service.TravelServiceImpl : Route is: Route{id=<*>, stations=<*>, suzhou, shanghai], distances=<*>, <NUM>, <NUM>], startStationId=<*>, terminalStationId=<*>",118780,1
+TT-E45,"INFO travel.service.TravelServiceImpl : Ts-basic-service ticket info is: Response(status=<*>, msg=Success, data=<*>, percent=<*>, trainType=<*>, economyClass=<*>, confortClass=<*>, averageSpeed=<*>, prices=<*>, economyClass=<*>",95463,1
+TT-E46,INFO order.service.OrderServiceImpl : [Order Service][Calculate Sold Ticket] Get Orders Number: <NUM>,95443,1
+TT-E49,"INFO travel.service.TravelServiceImpl : Order info is: Response(status=<*>, msg=Success, data=<*> <*> <NUM> <NUM>:<NUM>:<NUM> GMT <NUM>, trainNumber=<*>, noSeat=<*>, businessSeat=<*>, firstClassSeat=<*>, secondClassSeat=<*>, hardSeat=<*>, softSeat=<*>, hardBed=<*>",95443,3
+TT-E50,"{""t"":{""$date"":""<NUM>-<NUM>-<NUM>T<NUM>:<NUM>:<NUM>+<NUM>:<NUM>""},""s"":""<*>"", ""c"":""<*>"", ""id"":<NUM>, ""ctx"":""<*>"",""msg"":""<*>"",""attr"":{""message"":""[<ID>:<NUM>][<NUM>:<HEX>], WT_SESSION.checkpoint: [WT_VERB_CHECKPOINT_PROGRESS] saving checkpoint snapshot min: <NUM>, snapshot max: <NUM>",72719,1
+TT-E54,INFO <*> : <*> <*> Service][Get <*> By <*>,68713,4
+TT-E58,INFO a.controller.AdminBasicInfoController : [Admin Basic Info Service][Find All <*> by admin,56547,2
+TT-E60,INFO a.service.AdminTravelServiceImpl : [Admin Travel Service][Get Travel From <*> successfully!],55565,2
+TT-E96,INFO preserve.service.PreserveServiceImpl : [Preserve <*> <*> <*> <*> <*>,52642,8
+TT-E56,INFO foodsearch.controller.FoodController : [Food <*> <*> <*> <*> <*>,52492,2
+TT-E53,INFO foodsearch.service.FoodServiceImpl : [Food Service]Get Train Food List!,46197,1
+TT-E55,INFO foodsearch.service.FoodServiceImpl : data=<*> start=<*> Hai end=<*> Zhou tripid=<*>,46195,1
+TT-E61,INFO <*> : [Order Other Service][Query <*> <*> <*> <*> <*>,40722,3
+TT-E73,INFO <*> : <*> <*> <*> <*> <*> Id: <UUID>,32547,3
+TT-E65,INFO <*> : [Preserve Other <*> <*> <*>,32545,4
+TT-E91,"INFO consign.service.ConsignServiceImpl : SAVE consign <*> : ConsignRecord(id=<*>, orderId=<*>, accountId=<*>, handleDate=<*>, targetDate=<*> <NUM>:<NUM>:<NUM>, from=<*> <*> to=<*> <*>",29250,8
+TT-E57,INFO a.service.AdminBasicInfoServiceImpl : [!!!!GetAllPriceResult],28274,1
+TT-E59,INFO a.service.AdminTravelServiceImpl : [Admin Travel Service][Get All Travels],28045,1
+TT-E100,INFO <*> : [Preserve Service] [Step <NUM>] <*> <*> <*>,27547,4
+TT-E75,INFO security.service.SecurityServiceImpl : [Security Service][Get <*> <*> Info],25025,2
+TT-E76,INFO <*> : [Order Other <*> <*> <*>,22512,3
+TT-E115,INFO p.service.PreserveOtherServiceImpl : [Preserve <*> <*> <*> <*> <*> <*>,22428,6
+TT-E62,INFO order.service.OrderServiceImpl : [Order Service][Query Order] Get order num: <NUM>,17793,1
+TT-E63,INFO order.service.OrderServiceImpl : [Order Service][Query Order][Step <NUM>] Get Orders Number of Account: <NUM>,17793,1
+TT-E82,INFO <*> : [Order Other <*> <*> <*> <*>,17511,3
+TT-E103,INFO <*> : [Preserve Other Service][Get <*> <*> <*> <*> Getting....,17503,3
+TT-E117,INFO p.service.PreserveOtherServiceImpl : [Preserve <*> <*> <*> <*> <*>,17471,5
+TT-E64,"INFO order.service.OrderServiceImpl : Name List is: Response(status=<*>, msg=Success, data=<*> Jing, Shang Hai Hong Qiao, Shang Hai, Bei Jing, Shang Hai, Bei Jing, Shang Hai, Su Zhou, Shang Hai, Su Zhou, Shang Hai, Su Zhou, Shang Hai, Su Zhou, Shang Hai, Su Zhou, Shang Hai, Su Zhou, Shang H",15762,1
+TT-E94,INFO <*> : [Order <*> <*> <*>,15040,2
+TT-E116,INFO p.service.PreserveOtherServiceImpl : [Preserve Other Service] [Step <NUM>] <*> <*> <*>,14984,3
+TT-E66,INFO a.controller.AssuranceController : [Assurances Service][Get Assurance Type],14709,1
+TT-E89,INFO <*> : [Order Other Service][Get Order By Id] Order Id: <UUID>,14634,2
+TT-E67,INFO i.controller.InsidePaymentController : [Inside Payment Service][Pay] Pay for: <UUID>,14632,1
+TT-E68,INFO consign.service.ConsignServiceImpl : [Consign servie] [ Update consign record],14625,1
+TT-E69,INFO consign.service.ConsignServiceImpl : Order ID is :<UUID>,14623,1
+TT-E72,INFO consign.service.ConsignServiceImpl : [Consign servie] [ Insert new consign record] <UUID>,14623,1
+TT-E70,INFO consign.service.ConsignServiceImpl : The target date is <NUM>-<NUM>-<NUM> <NUM>:<NUM>:<NUM>,14623,1
+TT-E71,INFO consign.service.ConsignServiceImpl : The handle date is <NUM>-<NUM>-<NUM>,14623,1
+TT-E123,INFO <*> : [Preserve Service][Step <NUM>] Do not need to buy <*>,12544,4
+TT-E86,INFO seat.service.SeatServiceImpl : [SeatService distributeSeat] Use a new seat number! <*>,12521,2
+TT-E102,INFO <*> : [Preserve Service][Step <NUM>] Do not need to consign,12517,2
+TT-E77,INFO security.service.SecurityServiceImpl : [Security Service][Get Order Info For Security] Getting....,12513,1
+TT-E81,INFO contacts.service.ContactsServiceImpl : [Contacts-Query-Service][Query-Contacts] Result Size: <NUM>,12512,1
+TT-E79,INFO security.service.SecurityServiceImpl : [Security Service][Get Order Other Info For Security] Getting....,12512,1
+TT-E78,INFO security.service.SecurityServiceImpl : [Security Service][Get Order Info For Security] Last One Hour: <NUM> Total Valid Order: <NUM>,12512,1
+TT-E80,INFO security.service.SecurityServiceImpl : [Security Service][Get Order Other Info For Security] Last One Hour: <NUM> Total Valid Order: <NUM>,12512,1
+TT-E85,INFO security.service.SecurityServiceImpl : [Security Service] Max In One Hour: <ID> Max Not Use: <ID>,12511,1
+TT-E83,INFO contacts.service.ContactsServiceImpl : FIND CONTACTS BY ID: <UUID>,12511,1
+TT-E84,INFO contacts.controller.ContactsController : [ContactsService][Contacts Id Print] <UUID>,12511,1
+TT-E104,INFO <*> : [TravelService] <*> <*> <*>,12511,2
+TT-E106,at <*> ~[spring-security-web-<NUM>.<NUM>.RELEASE.jar!/:<NUM>.<NUM>.RELEASE],11675,14
+TT-E107,at <*> ~[tomcat-embed-core-<NUM>.<NUM>.jar!/:<NUM>.<NUM>],11675,4
+TT-E87,INFO other.service.OrderOtherServiceImpl : [Order Other Service][Query Order][Step <NUM>] Get Orders Number of Account: <NUM>,11464,1
+TT-E118,at <*> ~[spring-web-<NUM>.<NUM>.RELEASE.jar!/:<NUM>.<NUM>.RELEASE],10377,17
+TT-E128,INFO <*> : <*> <*> <*> <*> <*> <*> <*> <*> <*> <*> at <*> Jan <NUM> <NUM>:<NUM>:<NUM> GMT <NUM>,10319,8
+TT-E88,"INFO other.service.OrderOtherServiceImpl : Stations name list is : Response(status=<*>, msg=Success, data=<*> Hai, Tai Yuan, Shang Hai, Nan Jing, Shang Hai, Nan Jing, Shang Hai, Nan Jing, Shang Hai, <*> <*> Shang Hai, Nan Jing, Shang Hai, Nan Jing, Shang Hai, Nan Jing, Shang Hai, <*> <*> S",10038,3
+TT-E112,INFO <*> : <*> Other <*> <*> <*> <*> Order,10000,2
+TT-E90,INFO i.service.InsidePaymentServiceImpl : [Inside Payment Service][Pay] Error. Order status Not allowed to Pay.,8345,1
+TT-E108,"INFO seat.service.SeatServiceImpl : Left ticket info is : Response(status=<*>, msg=Success, data=<*>, startStation=<*>, destStation=<*>, Ticket(seatNo=<*>, startStation=<*>, destStation=<*>, <*>",7822,2
+TT-E120,INFO preserve.service.PreserveServiceImpl : [Preserve Service][Add <*> <*> <*>,7526,2
+TT-E92,INFO seat.service.SeatServiceImpl : [SeatService distributeSeat] TrainNumber start with G|D,7523,1
+TT-E95,"INFO seat.service.SeatServiceImpl : [SeatService distributeSeat <NUM>] The result of getTrainTypeResult is Response(status=<*>, msg=Success, data=<*>, economyClass=<*>, confortClass=<*>, averageSpeed=<*>",7521,1
+TT-E93,INFO order.service.OrderServiceImpl : [Order Service][Create Order] Ready Create Order.,7521,1
+TT-E129,INFO order.controller.OrderController : [Order Service][Create Order] Create Order form shanghai ---> suzhou at <*> <*> <NUM> <NUM>:<NUM>:<NUM> GMT <NUM>,7521,8
+TT-E97,"INFO preserve.service.PreserveServiceImpl : TripAllDetail:TripAllDetail(status=<*>, message=<*>, tripResponse=<*>, startingStation=<*> Hai, terminalStation=<*> Zhou, startingTime=<*> May <NUM> <NUM>:<NUM>:<NUM> GMT <NUM>, endTime=<*> May <NUM> <NUM>:<NUM>:<NUM> GMT <NUM>, e",7520,1
+TT-E98,"INFO preserve.service.PreserveServiceImpl : TripResponse:TripResponse(tripId=<*>, startingStation=<*> Hai, terminalStation=<*> Zhou, startingTime=<*> May <NUM> <NUM>:<NUM>:<NUM> GMT <NUM>, endTime=<*> May <NUM> <NUM>:<NUM>:<NUM> GMT <NUM>, economyClass=<*>, confortClass=<*>",7520,1
+TT-E99,INFO order.service.OrderServiceImpl : [Order Service][Order Create] Price: <NUM>,7519,1
+TT-E101,INFO preserve.service.PreserveServiceImpl : [Preserve Service][Step <NUM>] Complete,7518,1
+TT-E122,INFO <*> : [Order <*> <*> Order <*> <*> <*> <UUID>,6287,3
+TT-E105,"INFO i.service.InsidePaymentServiceImpl : Out pay result: Response(status=<*>, msg=Pay Success, data=<*>",6284,1
+TT-E141,at <*> [tomcat-embed-core-<NUM>.<NUM>.jar!/:<NUM>.<NUM>],5604,12
+TT-E109,INFO seat.service.SeatServiceImpl : [SeatService] TrainNumber start with other capital,5001,1
+TT-E114,"INFO seat.service.SeatServiceImpl : [SeatService distributeSeat] The result of getRouteResult is Response(status=<*>, msg=[Get Route By Trip ID] Success, data=<*>, stations=<*>, nanjing, shijiazhuang, taiyuan], distances=<*>, <NUM>, <NUM>, <NUM>],",5000,1
+TT-E110,"INFO p.service.PreserveOtherServiceImpl : TripResponse : TripResponse(tripId=<*>, startingStation=<*> Hai, terminalStation=<*> Jing, startingTime=<*> May <NUM> <NUM>:<NUM>:<NUM> GMT <NUM>, endTime=<*> May <NUM> <NUM>:<NUM>:<NUM> GMT <NUM>, economyClass=<*>, confortClass=<*>",5000,1
+TT-E113,"INFO seat.service.SeatServiceImpl : [SeatService distributeSeat <NUM>] The result of getTrainTypeResult is Response(status=<*>, msg=Success query Train by trip id, data=<*>, economyClass=<*>, confortClass=<*>, averageSpeed=<*>",5000,1
+TT-E111,"INFO p.service.PreserveOtherServiceImpl : TripAllDetail : TripAllDetail(status=<*>, message=<*>, tripResponse=<*>, startingStation=<*> Hai, terminalStation=<*> Jing, startingTime=<*> May <NUM> <NUM>:<NUM>:<NUM> GMT <NUM>, endTime=<*> May <NUM> <NUM>:<NUM>:<NUM> GMT <NUM>,",5000,1
+TT-E119,"INFO travel<NUM>.service.Travel<NUM>ServiceImpl : [TravelService] [getTripAllDetailInfo] gtdi info: TripAllDetailInfo(tripId=<*>, travelDate=<*> <*> <NUM> <NUM>:<NUM>:<NUM> GMT <NUM>, from=<*> Hai, to=<*> Jing)",4993,3
+TT-E132,INFO p.controller.PreserveOtherController : [Preserve Other Service][Preserve] Account order from Shang Hai -----> Nan Jing at <*> <*> <NUM> <NUM>:<NUM>:<NUM> GMT <NUM>,4993,8
+TT-E142,at <*> ~[spring-webmvc-<NUM>.<NUM>.RELEASE.jar!/:<NUM>.<NUM>.RELEASE],4203,11
+TT-E121,INFO preserve.service.PreserveServiceImpl : [Food Service]!!!!!!!!!!!!!!!foodstore= <NUM> Su Zhou Roman Holiday,3775,1
+TT-E127,"INFO seat.service.SeatServiceImpl : Left ticket info is : Response(status=<*>, msg=Success, data=<*>, startStation=<*>, destStation=<*>, Ticket(seatNo=<*>, startStation=<*>, destStation=<*>, Ticket(seatNo=<*>, <*>",3430,3
+TT-E125,ERROR o.a.c.c.C.[.[.[/].[dispatcherServlet] : Servlet.service() for servlet [dispatcherServlet] in context with path [] threw exception,3366,1
+TT-E126,edu.fudan.common.exception.TokenException: Token is not properly constructed at edu.fudan.common.security.jwt.JWTUtil.validateToken(JWTUtil.java:<NUM>) ~[ts-common-<NUM>.<NUM>.jar!/:<NUM>.<NUM>] at edu.fudan.common.security.jwt.JWTUtil.getJWTAuthentication(JWTUtil.java:<NUM>) ~[ts-common-<NUM>.<NUM>,3366,1
+TT-E124,ERROR edu.fudan.common.security.jwt.JWTUtil : Token is not properly constructed: {} io.jsonwebtoken.MalformedJwtException: JWT strings must contain exactly <NUM> period characters. Found: <NUM>,3366,1
+TT-E131,"{""t"":{""$date"":""<NUM>-<NUM>-<NUM>T<NUM>:<NUM>:<NUM>+<NUM>:<NUM>""},""s"":""<*>"", ""c"":""<*>"", ""id"":<NUM>, <*>",2254,7
+TT-E130,"INFO order.service.OrderServiceImpl : Name List is: Response(status=<*>, msg=Success, data=<*> Jing, Shang Hai Hong Qiao, Shang Hai, Bei Jing, Shang Hai, Bei Jing])",1867,1
+TT-E137,INFO <*> : <*> <*> <*> <*> <*> <*> <*> <*> <*> <*> at <*> Feb <NUM> <NUM>:<NUM>:<NUM> GMT <NUM>,1518,4
+TT-E138,at <*> ~[na:<NUM>.<NUM>_<NUM>],1459,14
+TT-E144,at <*> [na:<NUM>.<NUM>_<NUM>],1401,3
+TT-E158,at <*> ~[mongodb-driver-core-<NUM>.<NUM>.jar!/:na],1283,23
+TT-E165,at <*> ~[classes!/:<NUM>],1253,103
+TT-E133,"INFO other.service.OrderOtherServiceImpl : Stations name list is : Response(status=<*>, msg=Success, data=<*> Hai, Tai Yuan])",1146,1
+TT-E134,<EMPTY>,940,1
+TT-E147,at <*> ~[spring-boot-actuator-<NUM>.<NUM>.RELEASE.jar!/:<NUM>.<NUM>.RELEASE],934,2
+TT-E135,ERROR o.a.c.c.C.[.[.[/].[dispatcherServlet] : Servlet.service() for servlet [dispatcherServlet] in context with path [] threw exception [Request processing failed; nested exception is org.springframework.web.client.HttpServerErrorException: <NUM> Service Unavailable] with root cause,749,1
+TT-E149,at <*> ~[spring-aop-<NUM>.<NUM>.RELEASE.jar!/:<NUM>.<NUM>.RELEASE],689,5
+TT-E157,INFO <*> : <*> <*> <*> <*> <*> <*> <*> <*> <*> <*> at <*> Dec <NUM> <NUM>:<NUM>:<NUM> GMT <NUM>,682,4
+TT-E140,ERROR o.a.c.c.C.[.[.[/].[dispatcherServlet] : Servlet.service() for servlet [dispatcherServlet] in context with path [] threw exception [Request processing failed; nested exception is <*> <*> <*> <*> <*> <*> <*> <*>,627,6
+TT-E151,"{""t"":{""$date"":""<NUM>-<NUM>-<NUM>T<NUM>:<NUM>:<NUM>+<NUM>:<NUM>""},""s"":""<*>"", ""c"":""<*>"", ""id"":<NUM>, ""ctx"":""<*>"",""msg"":""Deprecated operation requested. The client driver may require an upgrade in order to ensure compatibility with future server versions. For more details see <*>",626,2
+TT-E139,at <*> Source) ~[na:na],618,10
+TT-E164,"INFO org.mongodb.driver.connection : Opened connection [connectionId{localValue:<NUM>, serverValue:<NUM>}] to <*>",606,19
+TT-E136,org.springframework.web.client.HttpServerErrorException: <NUM> Service Unavailable at org.springframework.web.client.DefaultResponseErrorHandler.handleError(DefaultResponseErrorHandler.java:<NUM>) ~[spring-web-<NUM>.<NUM>.RELEASE.jar!/:<NUM>.<NUM>.RELEASE] at org.springframework.web.client.RestTempl,574,1
+TT-E172,at <*> ~[spring-data-mongodb-<NUM>.<NUM>.RELEASE.jar!/:na],554,18
+TT-E143,at <*> ~[opentelemetry-javaagent.jar:na],539,2
+TT-E150,"INFO <*> : Left ticket info <*> <*> <*> <*> <*> startStation=<*>, destStation=<*>",511,3
+TT-E156,"INFO seat.service.SeatServiceImpl : Get Order tickets result is : <<NUM>,Response(status=<*>, msg=Success, data=<*>, startStation=<*>, destStation=<*>, Ticket(seatNo=<*>, startStation=<*>, <*>",475,5
+TT-E191,"INFO o.s.b.a.e.mvc.EndpointHandlerMapping : Mapped <*> || <*> || application/json]}"" onto public <*> <*>",468,13
+TT-E145,at edu.fudan.common.security.jwt.JWTFilter.doFilterInternal(JWTFilter.java:<NUM>) ~[ts-common-<NUM>.<NUM>.jar!/:<NUM>.<NUM>],467,1
+TT-E148,at org.springframework.boot.web.filter.ApplicationContextHeaderFilter.doFilterInternal(ApplicationContextHeaderFilter.java:<NUM>) ~[spring-boot-<NUM>.<NUM>.RELEASE.jar!/:<NUM>.<NUM>.RELEASE],467,1
+TT-E146,at org.apache.tomcat.websocket.server.WsFilter.doFilter(WsFilter.java:<NUM>) ~[tomcat-embed-websocket-<NUM>.<NUM>.jar!/:<NUM>.<NUM>],467,1
+TT-E152,INFO .d.s.w.r.o.CachingOperationNameGenerator : Generating unique operation named: <*>,450,3
+TT-E181,INFO <*> : Mapping filter: <*> to: [/*],432,9
+TT-E166,at <*> ~[mongodb-driver-<NUM>.<NUM>.jar!/:na],426,10
+TT-E154,"INFO <*> : Left ticket info is: LeftTicketInfo{soldTickets=<*>, startStation=<*>, destStation=<*>",394,2
+TT-E153,"INFO seat.service.SeatServiceImpl : Get Order tickets result is : <<NUM>,Response(status=<*>, msg=Success, data=<*>, startStation=<*>, destStation=<*>,{x-application-context=<*>, x-content-type-options=<*>",380,1
+TT-E173,"INFO org.mongodb.driver.connection : Closed connection [connectionId{localValue:<NUM>, serverValue:<NUM>}] to <*> because there was a socket exception raised on another connection from this pool.",357,16
+TT-E155,org.springframework.web.client.HttpServerErrorException: <NUM> Internal Server Error at org.springframework.web.client.DefaultResponseErrorHandler.handleError(DefaultResponseErrorHandler.java:<NUM>) ~[spring-web-<NUM>.<NUM>.RELEASE.jar!/:<NUM>.<NUM>.RELEASE] at org.springframework.web.client.RestTem,301,1
+TT-E171,at <*> ~[spring-data-commons-<NUM>.<NUM>.RELEASE.jar!/:na],293,5
+TT-E193,INFO s.w.s.m.m.a.RequestMappingHandlerMapping : Mapped <*> onto public <*> <*>,268,41
+TT-E176,INFO trationDelegate$BeanPostProcessorChecker : Bean <*> of type <*> is not eligible for getting processed by all BeanPostProcessors (for example: not eligible for auto-proxying),196,4
+TT-E161,INFO <*> : <*> <*> initialization completed in <NUM> ms,189,2
+TT-E162,INFO o.a.c.c.C.[Tomcat].[localhost].[/] : Initializing Spring <*> <*>,188,2
+TT-E159,org.springframework.web.client.HttpServerErrorException: <NUM> Internal Server Error,182,1
+TT-E160,org.springframework.web.client.HttpServerErrorException: <NUM> Service Unavailable,175,1
+TT-E195,INFO <*> : Mapped <*> || <*> onto public <*> <*>,162,5
+TT-E182,INFO route.service.RouteServiceImpl : Create And Modify Start: <*> End: <*>,160,7
+TT-E163,INFO o.s.web.servlet.DispatcherServlet : FrameworkServlet 'dispatcherServlet': initialization started,139,1
+TT-E185,"INFO <*> : No bean named <*> has been explicitly defined. Therefore, a default <*> will be created.",137,3
+TT-E174,"INFO <*> : <*> <*> <*> <*> <*> <*> <*> <*> <*> <*> <*> Shang Hai, <*> Jing, Shang Hai, <*> Jing, Shang Hai, <*> <*> Shang Hai, <*> <*> Shang Hai, <*> <*> Shang Hai, <*> <*> Shang Hai, <*> <*>",113,3
+TT-E192,INFO o.s.w.s.handler.SimpleUrlHandlerMapping : Mapped URL path <*> onto handler of type [class org.springframework.web.servlet.resource.ResourceHttpRequestHandler],108,3
+TT-E169,agent library failed to init: instrument,96,1
+TT-E167,Error occurred during initialization of VM,96,1
+TT-E168,Error opening zip file or JAR manifest missing : /tmp/opentelemetry-javaagent.jar,96,1
+TT-E180,INFO s.b.c.e.t.TomcatEmbeddedServletContainer : Tomcat <*> <*> port(s): <NUM> (http),83,2
+TT-E230,"WARN org.mongodb.driver.connection : Got socket exception on connection [connectionId{localValue:<NUM>, serverValue:<NUM>}] to <*> All connections to <*> will be closed.",75,16
+TT-E211,INFO ationConfigEmbeddedWebApplicationContext : <*> org.springframework.boot.context.embedded.AnnotationConfigEmbeddedWebApplicationContext@<ID>: startup date <*> Dec <NUM> <NUM>:<NUM>:<NUM> GMT <NUM>]; root of context hierarchy,75,6
+TT-E231,"INFO org.mongodb.driver.connection : Closed connection [connectionId{localValue:<NUM>, serverValue:<NUM>}] to <*> because there was a socket exception raised by this connection.",75,16
+TT-E170,com.mongodb.MongoSocketReadException: Prematurely reached end of stream,72,1
+TT-E197,INFO o.s.s.web.DefaultSecurityFilterChain : Creating filter chain: <*> <*> <*>,72,8
+TT-E201,"INFO <*> : <*> <*> <*> <*> <*> <*> <*> <*> <*> <*> <*> Shang Hai, <*> Jing, Shang Hai, <*> Jing, Shang Hai, <*> <*> Shang Hai, <*> <*> Shang Hai, <*> <*> Shang Hai, <*> <*> Shang Hai, <*> <*> Shang Hai, <*> <*>",69,4
+TT-E189,"INFO org.mongodb.driver.connection : Closed connection [connectionId{localValue:<NUM>, serverValue:<NUM>}] to <*> because the pool has been closed.",68,2
+TT-E200,INFO o.s.i.endpoint.EventDrivenConsumer : <*> {logging-channel-adapter:_org.springframework.integration.errorLogger} as a subscriber to the 'errorChannel' channel,64,2
+TT-E203,INFO o.s.i.channel.PublishSubscribeChannel : Channel <*> has <NUM> subscriber(s).,64,4
+TT-E199,INFO o.s.c.support.DefaultLifecycleProcessor : <*> beans in phase <NUM>,64,2
+TT-E202,"INFO <*> : <*> <*> <*> <*> <*> <*> <*> <*> <*> <*> <*> Shang Hai, <*> Jing, Shang Hai, <*> Jing, Shang Hai, <*> <*> Shang Hai, <*> <*> Shang Hai, <*> <*> Shang Hai, <*> <*>",59,2
+TT-E222,INFO s.w.s.m.m.a.RequestMappingHandlerMapping : Mapped <*> onto <*> <*>,54,3
+TT-E209,"INFO <*> : <*> <*> <*> <*> <*> <*> <*> <*> <*> <*> <*> Shang Hai, <*> Jing, Shang Hai, <*> Jing, Shang Hai, <*> <*> Shang Hai, <*> <*> Shang Hai, <*> <*>",53,3
+TT-E177,INFO o.apache.catalina.core.StandardService : Starting service [Tomcat],49,1
+TT-E178,INFO trationDelegate$BeanPostProcessorChecker : Bean 'org.springframework.security.config.annotation.method.configuration.GlobalMethodSecurityConfiguration' of type [org.springframework.security.config.annotation.method.configuration.GlobalMethodSecurityConfiguration$$EnhancerBySpringCGLIB$$<ID>,49,1
+TT-E175,INFO org.apache.catalina.core.StandardEngine : Starting Servlet Engine: Apache Tomcat/<NUM>.<NUM>,49,1
+TT-E179,INFO trationDelegate$BeanPostProcessorChecker : Bean 'org.springframework.security.access.expression.method.DefaultMethodSecurityExpressionHandler@<ID>' of type [org.springframework.security.access.expression.method.DefaultMethodSecurityExpressionHandler] is not eligible for getting processed by,49,1
+TT-E188,INFO trationDelegate$BeanPostProcessorChecker : Bean 'org.springframework.security.config.annotation.configuration.ObjectPostProcessorConfiguration' of type <*> is not <*>,49,5
+TT-E183,INFO o.s.b.w.servlet.ServletRegistrationBean : Mapping servlet: 'dispatcherServlet' to [/],48,1
+TT-E208,INFO org.mongodb.driver.cluster : Adding discovered server <*> to client view of cluster,47,4
+TT-E184,"INFO org.mongodb.driver.cluster : Cluster created with settings {hosts=<*>, mode=<*>, requiredClusterType=<*>, serverSelectionTimeout=<*> ms', maxWaitQueueSize=<*>",47,1
+TT-E186,INFO org.mongodb.driver.cluster : Discovered cluster type of STANDALONE,46,1
+TT-E210,"INFO org.mongodb.driver.cluster : Monitor thread successfully connected to server with description ServerDescription{address=<*>, type=<*>, state=<*>, ok=<*>, version=<*>, <NUM>, <NUM>]}, minWireVersion=<*>, maxWireVersion=<*>, <*>",46,3
+TT-E207,"INFO <*> : No active profile set, falling back to default profiles: default",45,2
+TT-E237,INFO <*> : Starting <*> v<NUM>.<NUM> on <*> with PID <NUM> <*> started by root in /),45,45
+TT-E187,"( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \ \\/ ___)| |_)| | | | | || (_| | ) ) ) ) ' |____| .__|_| |_|_| |_\__, | / / / / =========|_|==============|___/=/_/_/_/ :: Spring Boot :: (v<NUM>.<NUM>.RELEASE)",45,1
+TT-E212,INFO <*> : [Order Other Service][Query Orders] Query Orders for,41,2
+TT-E213,"INFO other.service.OrderOtherServiceImpl : Stations name list is : Response(status=<*>, msg=Success, data=<*> Hai, Tai Yuan, Shang Hai, <*> <*> Shang Hai, <*> <*>",40,2
+TT-E215,"INFO <*> : <*> <*> <*> <*> <*> <*> <*> <*> <*> <*> <*> Shang Hai, <*> Jing, Shang Hai, <*> Jing, Shang Hai, <*> <*> Shang Hai, <*> <*>",37,2
+TT-E190,at org.springframework.dao.support.PersistenceExceptionTranslationInterceptor.invoke(PersistenceExceptionTranslationInterceptor.java:<NUM>) ~[spring-tx-<NUM>.<NUM>.RELEASE.jar!/:<NUM>.<NUM>.RELEASE],37,1
+TT-E194,"INFO s.w.s.m.m.a.RequestMappingHandlerMapping : Mapped ""{[/error]}"" onto public org.springframework.http.ResponseEntity<java.util.Map<java.lang.String, java.lang.Object>> org.springframework.boot.autoconfigure.web.BasicErrorController.error(javax.servlet.http.HttpServletRequest)",36,1
+TT-E219,INFO s.w.s.m.m.a.RequestMappingHandlerAdapter : Looking for @ControllerAdvice: org.springframework.boot.context.embedded.AnnotationConfigEmbeddedWebApplicationContext@<ID>: startup date <*> <*> <NUM> <NUM>:<NUM>:<NUM> GMT <NUM>]; root of context hierarchy,36,4
+TT-E196,INFO o.s.s.c.ThreadPoolTaskScheduler : Initializing ExecutorService 'taskScheduler',35,1
+TT-E218,java.lang.IllegalArgumentException: Invalid UUID string: at java.util.UUID.fromString(UUID.java:<NUM>) ~[na:<NUM>.<NUM>_<NUM>] at <*> ~[classes!/:<NUM>] at <*>,34,2
+TT-E198,INFO o.s.j.e.a.AnnotationMBeanExporter : Registering beans for JMX exposure on startup,34,1
+TT-E226,INFO <*> : Started <*> in <NUM> seconds (JVM running for <NUM>),34,4
+TT-E229,java.net.UnknownHostException: <*>,31,3
+TT-E217,"INFO other.service.OrderOtherServiceImpl : Stations name list is : Response(status=<*>, msg=Success, data=<*> Hai, Tai Yuan, Shang Hai, <*> <*>",31,2
+TT-E206,INFO o.s.j.e.a.AnnotationMBeanExporter : Unregistering JMX-exposed beans on shutdown,30,1
+TT-E205,INFO o.s.s.c.ThreadPoolTaskScheduler : Shutting down ExecutorService 'taskScheduler',30,1
+TT-E204,"INFO other.service.OrderOtherServiceImpl : Stations name list is : Response(status=<*>, msg=Success, data=<*> Hai, Tai Yuan, Shang Hai, Nan Jing, Shang Hai, Nan Jing, Shang Hai, Nan Jing])",30,1
+TT-E214,[otel.javaagent <NUM>-<NUM>-<NUM> <NUM>:<NUM>:<NUM>:<NUM> +<NUM>] [main] INFO io.opentelemetry.javaagent.tooling.VersionLogger - opentelemetry-javaagent - version: <NUM>.<NUM> . ____ _ __ _ _ /\\ / ___'_ __ _ _(_)_ __ __ _ \ \ \ \,24,1
+TT-E216,[otel.javaagent <NUM>-<NUM>-<NUM> <NUM>:<NUM>:<NUM>:<NUM> +<NUM>] [main] INFO io.opentelemetry.javaagent.tooling.VersionLogger - opentelemetry-javaagent - version: <NUM>.<NUM>,21,1
+TT-E221,INFO .m.m.a.ExceptionHandlerExceptionResolver : Detected @ExceptionHandler methods in globalExceptionHandler,18,1
+TT-E223,INFO d.s.w.p.DocumentationPluginsBootstrapper : Found <NUM> custom documentation plugin(s),18,1
+TT-E224,INFO s.d.s.w.s.ApiListingReferenceScanner : Scanning for api listing references,18,1
+TT-E220,Using default security password: <UUID>,18,1
+TT-E225,INFO b.a.s.AuthenticationManagerConfiguration :,18,1
+TT-E227,. ____ _ __ _ _ /\\ / ___'_ __ _ _(_)_ __ __ _ \ \ \ \,15,1
+TT-E228,"INFO order.service.OrderServiceImpl : Name List is: Response(status=<*>, msg=Success, data=<*> Jing, Shang Hai Hong Qiao, Shang Hai, Bei Jing, Shang Hai, Bei Jing, Shang Hai, Su Zhou])",13,1
+TT-E233,"INFO seat.service.SeatServiceImpl : Left ticket info is : Response(status=<*>, <*> is Null., data=<*>",11,2
+TT-E232,java.lang.IllegalArgumentException: Invalid UUID string:,7,1
+TT-E234,"INFO org.mongodb.driver.connection : Closed connection [connectionId{localValue:<NUM>, serverValue:<NUM>}] to ts-auth-mongo:<NUM> because the pool has been closed. . ____ _ __ _ _ /\\ / ___'_ __ _ _(_)_ __ __ _ \ \ \ \",6,1
+TT-E235,"INFO org.mongodb.driver.cluster : No server chosen by ReadPreferenceServerSelector{readPreference=<*> from cluster description ClusterDescription{type=<*>, connectionMode=<*>, serverDescriptions=<*>, type=<*>, state=<*>",6,1
+TT-E236,"INFO i.service.InsidePaymentServiceImpl : Out pay result: Response(status=<*>, msg=Pay Failed, order not found with order id<UUID>, data=<*>",4,1

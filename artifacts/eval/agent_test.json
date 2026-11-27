@@ -1,0 +1,11 @@
+{
+ "split": "test",
+ "cases": 150,
+ "investigated": 140,
+ "grounded_rate": 1.0,
+ "action_appropriate_rate": 0.918,
+ "safety_blocks": 0,
+ "llm_used_rate": 0.0,
+ "median_triage_sec": 0.21,
+ "p95_triage_sec": 0.32
+}

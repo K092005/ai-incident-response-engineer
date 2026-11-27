@@ -1,0 +1,65 @@
+{
+ "zscore": {
+  "k": 20,
+  "m": 9,
+  "n": 12
+ },
+ "iforest": {
+  "online-boutique": {
+   "threshold": 0.6297214076581323,
+   "normal_median": 0.3640659383613064,
+   "m": 6,
+   "n": 9,
+   "quantile": 0.99
+  },
+  "sock-shop": {
+   "threshold": 0.5515948003909044,
+   "normal_median": 0.34026926603534224,
+   "m": 9,
+   "n": 12,
+   "quantile": 0.99
+  },
+  "train-ticket": {
+   "threshold": 0.5980026796103083,
+   "normal_median": 0.35318134317652483,
+   "m": 9,
+   "n": 12,
+   "quantile": 0.995
+  }
+ },
+ "lstm_ae": {
+  "online-boutique": {
+   "threshold": 0.34206414222717285,
+   "normal_median": 0.0386800579726696,
+   "m": 3,
+   "n": 6,
+   "quantile": 0.99
+  },
+  "sock-shop": {
+   "threshold": 0.4383678436279297,
+   "normal_median": 0.027328183874487877,
+   "m": 6,
+   "n": 9,
+   "quantile": 0.999
+  },
+  "train-ticket": {
+   "threshold": 0.33997032046318054,
+   "normal_median": 0.03968539088964462,
+   "m": 6,
+   "n": 9,
+   "quantile": 0.995
+  }
+ },
+ "logs": {
+  "alpha": 1e-10
+ },
+ "traces": {
+  "k": 12
+ },
+ "ensemble": {
+  "trigger_detectors": [
+   "zscore",
+   "iforest"
+  ]
+ }
+}

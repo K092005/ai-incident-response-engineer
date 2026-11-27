@@ -1,0 +1,93 @@
+{
+ "split": "test",
+ "cases": 150,
+ "failed_sessions": 0,
+ "detection": {
+  "recall_within_10min": 0.92,
+  "false_incident_case_rate": 0.04,
+  "median_time_to_detect_sec": 112.0,
+  "p90_time_to_detect_sec": 135.3
+ },
+ "rca_vs_delay": [
+  {
+   "delay_sec": 60,
+   "AC@1": 0.8467,
+   "AC@3": 0.8867,
+   "median_time_to_diagnosis_sec": 172.0
+  },
+  {
+   "delay_sec": 120,
+   "AC@1": 0.84,
+   "AC@3": 0.8867,
+   "median_time_to_diagnosis_sec": 232.0
+  },
+  {
+   "delay_sec": 180,
+   "AC@1": 0.8467,
+   "AC@3": 0.8867,
+   "median_time_to_diagnosis_sec": 292.0
+  },
+  {
+   "delay_sec": 300,
+   "AC@1": 0.8467,
+   "AC@3": 0.8867,
+   "median_time_to_diagnosis_sec": 395.5
+  }
+ ],
+ "tick_latency_ms": {
+  "ticks": 10343,
+  "p50": 208.6,
+  "p95": 796.3,
+  "max": 2693.9,
+  "note": "measured with 3 sessions running in parallel on a laptop CPU"
+ },
+ "realtime_headroom_x": 25.1,
+ "seconds": 1130.6,
+ "by_source": {
+  "RE1-OB": {
+   "cases": 25,
+   "recall": 0.92,
+   "AC@1@180": 0.84
+  },
+  "RE1-SS": {
+   "cases": 25,
+   "recall": 1.0,
+   "AC@1@180": 1.0
+  },
+  "RE1-TT": {
+   "cases": 25,
+   "recall": 0.84,
+   "AC@1@180": 0.8
+  },
+  "RE2-OB": {
+   "cases": 18,
+   "recall": 1.0,
+   "AC@1@180": 1.0
+  },
+  "RE2-SS": {
+   "cases": 18,
+   "recall": 1.0,
+   "AC@1@180": 0.8889
+  },
+  "RE2-TT": {
+   "cases": 18,
+   "recall": 0.9444,
+   "AC@1@180": 0.7778
+  },
+  "RE3-OB": {
+   "cases": 6,
+   "recall": 0.6667,
+   "AC@1@180": 0.6667
+  },
+  "RE3-SS": {
+   "cases": 7,
+   "recall": 0.8571,
+   "AC@1@180": 0.5714
+  },
+  "RE3-TT": {
+   "cases": 8,
+   "recall": 0.75,
+   "AC@1@180": 0.625
+  }
+ }
+}

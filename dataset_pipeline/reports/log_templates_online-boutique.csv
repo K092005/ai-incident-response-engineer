@@ -1,0 +1,129 @@
+event_id,template,total_count,n_variants
+OB-E1,conversion request successful,3947727,1
+OB-E2,request <*>,3777615,3
+OB-E3,GetCartAsync called with userId=<*>,1519522,1
+OB-E4,Getting supported currencies...,1478401,1
+OB-E36,"[Recv ListRecommendations] product_ids=<*>, <*> <*> <*> <*>",1270411,3024
+OB-E7,[GetQuote] <*> request,921638,2
+OB-E5,serving product page,861942,1
+OB-E6,received ad request (context_words=<*>,757499,1
+OB-E8,view user cart,396018,1
+OB-E16,"received ad request (context_words=<*>, <*>",280962,3
+OB-E9,adding to cart,199349,1
+OB-E10,"AddItemAsync called with userId=<*>, productId=<*>, quantity=<*>",199203,1
+OB-E11,home,198932,1
+OB-E13,ENV_PLATFORM is: <*>,197127,2
+OB-E12,"Detected Google metadata server: [<IP>], setting ENV_PLATFORM to GCP.",173846,1
+OB-E14,env platform is either empty or invalid,173845,1
+OB-E15,setting currency,132523,1
+OB-E21,[ShipOrder] <*> request,131280,2
+OB-E17,placing order,66305,1
+OB-E27,"[PlaceOrder] user_id=""<UUID>"" <*>",66263,6
+OB-E22,PaymentService#Charge invoked with request <*>,65683,2
+OB-E18,order placed,65643,1
+OB-E28,Transaction processed: visa ending <NUM> Amount: <*>,65642,13
+OB-E19,EmptyCartAsync called with userId=<*>,65642,1
+OB-E20,payment went through (transaction_id: <UUID>),65641,1
+OB-E24,A request to send order confirmation email to <*> has been received.,63955,5252
+OB-E23,order confirmation email sent to <*>,63534,4914
+OB-E25,Checking CartService Health,25894,1
+OB-E59,"[Recv ListRecommendations] product_ids=<*>, <*> <*> <*>",20311,504
+OB-E26,failed to retrieve ads,18214,1
+OB-E41,"[Recv ListRecommendations] product_ids=<*>, <*> <*>",11021,72
+OB-E35,"[Recv ListRecommendations] product_ids=<*>, <*>",5374,9
+OB-E31,SEVERE: Exception while executing runnable <*>,5227,429
+OB-E32,"Nov <NUM>, <NUM> <NUM>:<NUM>:<NUM> <*> io.grpc.internal.SerializingExecutor run",5227,2
+OB-E29,"java.lang.NullPointerException: Cannot invoke ""java.util.Collection.toArray()"" because ""<parameter<NUM>>"" is null at java.base/java.util.ArrayList.addAll(Unknown Source) at hipstershop.AdService$AdServiceImpl.getAds(AdService.java:<NUM>) at hipstershop.AdServiceGrpc$MethodHandlers.invoke(AdServiceGrpc.",5200,1
+OB-E30,failed to get product recommendations,4589,1
+OB-E33,[Recv ListRecommendations] product_ids=<*>,3348,1
+OB-E60,failed to send order confirmation to <*> rpc error: code = <*> desc = <*> <*> <*>,1633,1509
+OB-E34,info: Grpc.AspNetCore.Server.ServerCallHandler[<NUM>] Error status code 'FailedPrecondition' with detail 'Can't access cart storage. System.OverflowException: Value was either too large or too small for an Int<NUM>. at System.Number.ThrowOverflowException[TInteger]() at <*>,1218,2
+OB-E38,<NUM>:M <NUM> <*> <NUM> <NUM>:<NUM>:<NUM> * <*> <*> <*> <*> <*> <*>,1142,6
+OB-E42,"File <*> line <NUM>, in <*>",770,9
+OB-E39,<NUM>:M <NUM> <*> <NUM> <NUM>:<NUM>:<NUM> * Background saving terminated with success,571,3
+OB-E40,<NUM>:C <NUM> <*> <NUM> <NUM>:<NUM>:<NUM> * DB saved on disk,571,3
+OB-E37,"<NUM>:C <NUM> <*> <NUM> <NUM>:<NUM>:<NUM> * Fork CoW for RDB: current <NUM> MB, peak <NUM> MB, average <NUM> MB",571,3
+OB-E99,failed to send order confirmation to <*> rpc error: code = Internal desc = Failed to serialize response!,421,413
+OB-E52,return <*>,140,2
+OB-E47,raise <*>,140,2
+OB-E43,Profiler disabled.,135,1
+OB-E44,starting the email service in dummy mode.,91,1
+OB-E48,"return behavior(request_or_iterator, context)",70,1
+OB-E49,"return _end_unary_response_blocking(state, call, False, None)",70,1
+OB-E58,Traceback (most recent call last):,70,1
+OB-E51,status = StatusCode.UNAVAILABLE,70,1
+OB-E45,"response_or_iterator = behavior(argument, context)",70,1
+OB-E46,grpc._channel._InactiveRpcError: <_InactiveRpcError of RPC that terminated with:,70,1
+OB-E50,>,70,1
+OB-E56,raise _InactiveRpcError(state) # pytype: disable=<*>,70,1
+OB-E63,"debug_error_string = ""UNKNOWN:Error received from peer <*> <*> <*> <*> <*>",70,3
+OB-E57,"return self._intercept(request, metadata, client_info, invoker)",70,1
+OB-E55,"result = invoker(request, metadata)",70,1
+OB-E54,"details = ""no healthy upstream""",70,1
+OB-E53,cat_response = product_catalog_stub.ListProducts(demo_pb<NUM>.Empty()),70,1
+OB-E61,<NUM>/<NUM>/<NUM> <NUM>:<NUM>:<NUM> traces export: context deadline exceeded: rpc error: code = <*> desc = <*> <*> <*>,62,2
+OB-E118,"failed to send order confirmation to <*> rpc error: code = Unavailable desc = upstream connect error or disconnect/reset before headers. retried and the latest reset reason: remote connection failure, transport failure reason: delayed connect error: Connection refused",53,53
+OB-E62,listening on port: <NUM>,51,1
+OB-E65,"UnacceptedCreditCard [Error]: Sorry, we cannot process visa_electron credit cards. Only VISA or MasterCard is accepted. at charge (/usr/src/app/charge.js:<NUM>:<NUM>) at HipsterShopServer.ChargeServiceHandler (/usr/src/app/server.js:<NUM>:<NUM>) at clientStreamAndUnaryHandler (/usr/src/app/node_modu",41,1
+OB-E64,},41,1
+OB-E66,initializing recommendationservice,32,1
+OB-E67,product catalog address: productcatalogservice:<NUM>,32,1
+OB-E68,See https://github.com/GoogleCloudPlatform/microservices-demo/issues/<NUM> for more info.,29,1
+OB-E69,"Stats enabled, but temporarily unavailable",29,1
+OB-E72,Tracing <*> but temporarily unavailable,29,2
+OB-E71,Tracing enabled - Stackdriver exporter initialized.,28,1
+OB-E70,AdService starting.,28,1
+OB-E76,AttributeError: '_Server' object has no attribute 'Check',24,1
+OB-E73,"Traceback (most recent call last): File ""/email_server/email_server.py"", line <NUM>, in <module> start(dummy_mode = False) File ""/email_server/email_server.py"", line <NUM>, in start raise Exception('non-dummy mode not implemented yet')",24,1
+OB-E77,"Traceback (most recent call last): File ""/email_server/email_server.py"", line <NUM>, in <module> start(dummy_mode = True) File ""/email_server/email_server.py"", line <NUM>, in start health_pb<NUM>_grpc.add_HealthServicer_to_server(server, service) File ""/usr/local/lib/python<NUM>.<NUM>/site-packages/g",24,1
+OB-E78,"Traceback (most recent call last): File ""/email_server/email_server.py"", line <NUM>, in <module> start(dummy_mode = True) File ""/email_server/email_server.py"", line <NUM>, in start health_pb<NUM>_grpc.add_HealthServicer_to_server(service)",24,1
+OB-E74,TypeError: add_HealthServicer_to_server() missing <NUM> required positional argument: 'server',24,1
+OB-E75,Exception: non-dummy mode not implemented yet,24,1
+OB-E79,Caused by: java.net.BindException: Address in use at java.base/sun.nio.ch.Net.bind<NUM>(Native Method) at java.base/sun.nio.ch.Net.bind(Unknown Source) at java.base/sun.nio.ch.ServerSocketChannelImpl.netBind(Unknown Source) at java.base/sun.nio.ch.ServerSocketChannelImpl.bind(Unknown Source) at io.,22,1
+OB-E80,"Exception in thread ""main"" java.io.IOException: Failed to bind to address <IP>/<IP> at io.grpc.netty.NettyServer.start(NettyServer.java:<NUM>) at io.grpc.internal.ServerImpl.start(ServerImpl.java:<NUM>) at io.grpc.internal.ServerImpl.start(ServerImpl.java:<NUM>) at hipstershop.AdService.sta",22,1
+OB-E81,"Transient error StatusCode.DEADLINE_EXCEEDED encountered while exporting traces to jaeger-collector.telemetry:<NUM>, retrying in <NUM>s.",20,1
+OB-E104,received ad request (context_words=<*> at <*> <*> <*> <*> <*>,18,11
+OB-E109,"received ad request (context_words=<*>, <*> at <*> <*> <*> <*> <*>",17,10
+OB-E82,Tracing enabled.,14,1
+OB-E90,received ad request (context_words=<*> at <*> Source) at <*> <*> <*> <*> <*>,12,4
+OB-E83,"java.lang.NullPointerException: Cannot invoke ""java.util.Collection.toArray()"" because ""<parameter<NUM>>"" is null",12,1
+OB-E86,*** server shut down,11,1
+OB-E85,Profiling disabled.,11,1
+OB-E84,*** shutting down gRPC ads server since JVM is shutting down,11,1
+OB-E88,Starting gRPC server on port <NUM>...,10,1
+OB-E87,CurrencyService gRPC server started on port <NUM>,10,1
+OB-E89,"java.lang.NullPointerException: Cannot invoke ""java.util.Collection.toArray()"" because ""<parameter<NUM>>"" is null at java.base/java.util.ArrayList.addAll(Unknown Source)",8,1
+OB-E91,"java.lang.NullPointerException: Cannot invoke ""java.util.Collection.toArray()"" because ""<parameter<NUM>>"" is null at java.base/java.util.ArrayList.addAll(Unknown Source) at hipstershop.AdService$AdServiceImpl.getAds(AdService.java:<NUM>)",7,1
+OB-E92,starting grpc server at :<NUM>,7,1
+OB-E93,successfully parsed product catalog json,7,1
+OB-E107,received ad request <*> <*> <*> <*> <*> <*> at <*> Source) at <*>,6,4
+OB-E95,"Ad Service started, listening on <NUM>",6,1
+OB-E94,info: Microsoft.Hosting.Lifetime[<NUM>],6,1
+OB-E105,(node:<NUM>) DeprecationWarning: Calling start() is no longer necessary. It can be safely omitted.,3,1
+OB-E100,info: Microsoft.Hosting.Lifetime[<NUM>] Application started. Press Ctrl+C to shut down.,3,1
+OB-E102,info: Microsoft.Hosting.Lifetime[<NUM>] Hosting environment: Production,3,1
+OB-E106,(Use `node --trace-deprecation ...` to show where the warning was created),3,1
+OB-E101,info: Microsoft.Hosting.Lifetime[<NUM>] Content root path: /app,3,1
+OB-E96,service config: &{productCatalogSvcAddr:productcatalogservice:<NUM> productCatalogSvcConn:<HEX> cartSvcAddr:cartservice:<NUM> cartSvcConn:<HEX> currencySvcAddr:currencyservice:<NUM> currencySvcConn:<HEX> shippingSvcAddr:shippingservice:<NUM> shippingSvcConn:<HEX> emailSvcAdd,3,1
+OB-E97,"starting to listen on tcp: ""[::]:<NUM>""",3,1
+OB-E103,info: Microsoft.Hosting.Lifetime[<NUM>] Now listening on: http://[::]:<NUM>,3,1
+OB-E98,info: Microsoft.Hosting.Lifetime[<NUM>] Application is shutting down...,3,1
+OB-E111,Application is shutting down...,2,1
+OB-E108,<NUM>-<NUM>-<NUM>T<NUM>:<NUM>:<NUM>.<NUM>Z Thread-<NUM> WARN Unable to register Log<NUM>j shutdown hook because JVM is shutting down. Using SimpleLogger,2,1
+OB-E110,received ad request (context_words=<*> at java.base/java.lang.Thread.run(Unknown Source),2,1
+OB-E128,"<NUM>/<NUM>/<NUM> <NUM>:<NUM>:<NUM> traces export: context deadline exceeded: rpc error: code = Unavailable desc = connection error: desc = ""transport: Error while dialing: dial tcp: lookup jaeger-collector.telemetry: i/o timeout""",1,1
+OB-E112,Content root path: /app,1,1
+OB-E113,Application started. Press Ctrl+C to shut down.,1,1
+OB-E114,PaymentService gRPC server started on port <NUM>,1,1
+OB-E116,Hosting environment: Production,1,1
+OB-E115,Now listening on: http://[::]:<NUM>,1,1
+OB-E117,Shipping Service listening on port :<NUM>,1,1
+OB-E119,"<NUM>:M <NUM> Feb <NUM> <NUM>:<NUM>:<NUM> # Redis is now ready to exit, bye bye...",1,1
+OB-E120,<NUM>:M <NUM> Feb <NUM> <NUM>:<NUM>:<NUM> * DB saved on disk,1,1
+OB-E121,<NUM>:M <NUM> Feb <NUM> <NUM>:<NUM>:<NUM> * Saving the final RDB snapshot before exiting.,1,1
+OB-E122,<NUM>:M <NUM> Feb <NUM> <NUM>:<NUM>:<NUM> * User requested shutdown...,1,1
+OB-E123,<NUM>:signal-handler (<ID>) Received SIGTERM scheduling shutdown...,1,1
+OB-E124,"received ad request (context_words=<*>, beauty]) at io.grpc.internal.SerializingExecutor.run(SerializingExecutor.java:<NUM>) at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(Unknown Source) at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(Unknown Source) at java.base",1,1
+OB-E125,"failed to send order confirmation to ""someone@example.com"": rpc error: code = Unavailable desc = upstream connect error or disconnect/reset before headers. reset reason: remote connection failure, transport failure reason: delayed connect error: <NUM>",1,1
+OB-E126,received ad request (context_words=<*> at io.grpc.internal.ContextRunnable.run(ContextRunnable.java:<NUM>) at io.grpc.internal.SerializingExecutor.run(SerializingExecutor.java:<NUM>) at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(Unknown Source) at java.base/java.util.conc,1,1
+OB-E127,"received ad request (context_words=<*>, beauty]) at java.base/java.util.ArrayList.addAll(Unknown Source) at hipstershop.AdService$AdServiceImpl.getAds(AdService.java:<NUM>) at hipstershop.AdServiceGrpc$MethodHandlers.invoke(AdServiceGrpc.java:<NUM>) at io.grpc.stub.ServerCalls$UnaryServerCallHandl",1,1

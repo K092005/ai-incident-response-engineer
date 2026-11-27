@@ -1,0 +1,456 @@
+event_id,template,total_count,n_variants
+SS-E1,ts=<*> caller=middlewares.go:<NUM> <*> <*> <*> took=<*>,1315283,5
+SS-E10,POST <*> <NUM> <*> ms - <*>,829054,12
+SS-E4,ts=<*> <*> <*> result=<*> took=<*>,499400,3
+SS-E24,Received response: <*>,497126,836
+SS-E2,INFO o.apache.http.impl.execchain.RetryExec : Retrying request to {}->unix://localhost:<NUM>,460914,1
+SS-E3,INFO o.apache.http.impl.execchain.RetryExec : I/O exception (org.newsclub.net.unix.AFUNIXSocketException) caught when processing request to {}->unix://localhost:<NUM>: No such file or directory,460914,1
+SS-E21,GET Request to: <*>,331426,2
+SS-E47,Order response: <*>,325289,32
+SS-E32,GET <*> <NUM> <*> ms - <*>,172026,5
+SS-E5,ts=<*> caller=logging.go:<NUM> method=List tags= order=id pageNum=<*> pageSize=<*> result=<*> err=null took=<*>,167124,1
+SS-E6,"Posting Customer: {""username"":""<*>"",""password"":""<*>"",""email"":""<*>"",""firstName"":""<*>"",""lastName"":""<*>""}",166212,1
+SS-E8,Sent cookies.,165962,1
+SS-E9,set cooki<ID>,165962,1
+SS-E7,Carts merged.,165962,1
+SS-E11,{ id: '<ID>' },165961,1
+SS-E76,Merging carts for customer id: <ID> and session id: <*>,165961,1250
+SS-E12,<ID>,165961,1
+SS-E13,"Posting Address: {""number"":""<*>"",""street"":""<*>"",""city"":""<*>"",""postcode"":""<*>"",""country"":""<*>"",""userID"":""<*>""}",165813,1
+SS-E14,"Posting Card: {""longNum"":""<*>"",""expires"":""<*>"",""ccv"":""<*>"",""userID"":""<*>""}",165798,1
+SS-E15,Attempting to delete cart for user: <ID>,165788,1
+SS-E33,DELETE /cart <NUM> <*> ms - -,165785,2
+SS-E16,User cart deleted with status: <NUM>,165784,1
+SS-E17,"Attempting to add to cart: {""id"":""<*>"",""quantity"":<NUM>}",165783,1
+SS-E19,POST to carts: http://carts/carts/<ID>/items body: <*>,165755,2
+SS-E18,ts=<*> caller=logging.go:<NUM> method=Get id=<*> sock=<*> err=null took=<*>,165751,1
+SS-E20,Request received with body: {},165734,1
+SS-E22,"[ undefined, undefined ]",165703,1
+SS-E25,Posting Order: <*>,165703,3
+SS-E23,ts=<*> caller=middlewares.go:<NUM> method=PostAddress street=<*> number=<*> user=<*> took=<*>,165674,1
+SS-E34,"<NUM>-<NUM>-<NUM> <NUM>:<NUM>:<NUM> INFO <*> <NUM> --- <*> w.w.s.o.controllers.OrdersController : Sending payment request: PaymentRequest{address=<*>, number=<*>, street=<*>, city=<*>, country=<*>, postcode=<*>, <*>",159889,6
+SS-E31,<NUM>-<NUM>-<NUM> <NUM>:<NUM>:<NUM> INFO <*> <NUM> --- <*> <*> : <*> <*> <*> <*> <*> <*>,154579,43
+SS-E26,Received shipment task: <ID>,153638,1
+SS-E29,Adding shipment to queue...,153633,1
+SS-E27,ERROR w.weave.socks.queuemaster.DockerSpawner : Exception trying to launch/remove worker container. javax.ws.rs.ProcessingException: org.newsclub.net.unix.AFUNIXSocketException: No such file or directory (socket: /var/run/docker.sock),153633,1
+SS-E28,INFO w.weave.socks.queuemaster.DockerSpawner : Spawning new container,153633,1
+SS-E30,<EMPTY>,138356,1
+SS-E35,"{""t"":{""$date"":""<NUM>-<NUM>-<NUM>T<NUM>:<NUM>:<NUM>+<NUM>:<NUM>""},""s"":""<*>"", ""c"":""<*>"", ""id"":<NUM>, <*>",115482,50
+SS-E48,at <*> ~[na:<NUM>.<NUM>_<NUM>],78940,22
+SS-E88,"<NUM>-<NUM>-<NUM> <NUM>:<NUM>:<NUM> INFO [carts,<ID>,<ID>,false] <NUM> --- <*> w.w.s.cart.controllers.CartsController : Merge carts request received for ids: <ID> and <*>",37989,500
+SS-E44,"<NUM>-<NUM>-<NUM> <NUM>:<NUM>:<NUM> INFO [carts,<ID>,<ID>,false] <NUM> --- <*> <*> : <*> <*> <*> <*> <*> <*> <*> <*>",33224,7
+SS-E45,"<NUM>-<NUM>-<NUM> <NUM>:<NUM>:<NUM> INFO [carts,<ID>,<ID>,false] <NUM> --- <*> w.w.s.cart.controllers.ItemsController : Did not find item. Creating item for user: <ID>, Item{id=<*>, itemId=<*>, qua",33134,2
+SS-E36,"{""id"":""<*>"",""name"":""<*>"",""description"":""<*>"",""imageUrl"":[""/catalogue/images/catsocks.jpg"",""/catalogue/images/catsocks<NUM>.jpg""],""price"":<NUM>,""count"":<NUM>,""tag"":[""brown"",""green"",""formal""]}",18815,1
+SS-E37,"{""id"":""<*>"",""name"":""<*>"",""description"":""<*>"",""imageUrl"":[""/catalogue/images/WAT.jpg"",""/catalogue/images/WAT<NUM>.jpg""],""price"":<NUM>,""count"":<NUM>,""tag"":[""formal"",""green"",""blue""]}",18595,1
+SS-E38,"{""id"":""<*>"",""name"":""<*>"",""description"":""<*>"",""imageUrl"":[""/catalogue/images/bit_of_leg_<NUM>.jpeg"",""/catalogue/ima",18548,1
+SS-E39,"{""id"":""<*>"",""name"":""<*>"",""description"":""<*>"",""imageUrl"":[""/catalogue/images/classic.jpg"",""/catalogue/images/classic<NUM>.jpg""],""price"":<NUM>,""count"":<NUM>,""tag"":[""brown"",""green""]}",18447,1
+SS-E40,"{""id"":""<*>"",""name"":""<*>"",""description"":""<*>"",""imageUrl"":[""/catalogue/images/colourful_socks.jpg"",""/catalogue/images/colourful_socks.jpg""],""price"":<NUM>,""count"":<NUM>,""tag"":[""brown"",""blue""]}",18402,1
+SS-E41,"{""id"":""<*>"",""name"":""<*>"",""description"":""<*>"",""imageUrl"":[""/catalogue/images/youtube_<NUM>.jpeg"",""/catalogue/images/youtube_<NUM>.jpeg""],""price"":<NUM>,""count"":<NUM>,""tag"":[""geek"",""formal""]}",18379,1
+SS-E42,"{""id"":""<*>"",""name"":""<*>"",""description"":""<*>"",""imageUrl"":[""/catalogue/images/cross_<NUM>.jpeg"",""/catalogue/images/cross_<NUM>.jpeg""],""price"":<NUM>,""count"":<NUM>,""tag"":[""blue"",""red"",""action"",""formal""]}",18307,1
+SS-E43,"{""id"":""<*>"",""name"":""<*>"",""description"":""<*>"",""imageUrl"":[""/catalogue/image",18248,1
+SS-E46,"{""id"":""<*>"",""name"":""<*>"",""description"":""<*>"",""imageUrl"":[""/catalogue/ima",18007,1
+SS-E55,at <*> ~[spring-aop-<NUM>.<NUM>.RELEASE.jar!/:<NUM>.<NUM>.RELEASE],13095,9
+SS-E52,at <*> ~[zipkin-sender-urlconnection-<NUM>.<NUM>.jar!/:na],9720,2
+SS-E51,at <*> [zipkin-reporter-<NUM>.<NUM>.jar!/:na],9720,2
+SS-E68,at <*> ~[spring-web-<NUM>.<NUM>.RELEASE.jar!/:<NUM>.<NUM>.RELEASE],8159,17
+SS-E49,at <*> [na:<NUM>.<NUM>_<NUM>],6352,3
+SS-E50,at <*> Source) <*>,6241,4
+SS-E54,java.net.UnknownHostException: <*>,4998,5
+SS-E53,"<NUM>-<NUM>-<NUM> <NUM>:<NUM>:<NUM> <*> [carts,,,] <NUM> --- <*> <*> : <*> <*> <*> <*> to <*>",4884,2
+SS-E59,"<NUM>-<NUM>-<NUM> <NUM>:<NUM>:<NUM> <*> [carts,<ID>,<ID>,false] <NUM> --- <*> <*> : <*> <*> <*> <*> <*>",4775,5
+SS-E56,"{""t"":{""$date"":""<NUM>-<NUM>-<NUM>T<NUM>:<NUM>:<NUM>+<NUM>:<NUM>""},""s"":""<*>"", ""c"":""<*>"", ""id"":<NUM>, ""ctx"":""<*>"",""msg"":""<*>"",""attr"":{""message"":""[<ID>:<NUM>][<NUM>:<HEX>], WT_SESSION.checkpoint: [WT_VERB_CHECKPOINT_PROGRESS] saving checkpoint snapshot min: <NUM>, snapshot max: <NUM>",3217,1
+SS-E58,"<NUM>-<NUM>-<NUM> <NUM>:<NUM>:<NUM> INFO [orders,<ID>,<ID>,false] <NUM> --- <*> w.w.s.o.controllers.OrdersController : Received payment response: PaymentResponse{authorised=<*>, message=<*> declined: amount exceeds <NUM>}",3036,2
+SS-E57,<NUM>-<NUM>-<NUM> <NUM>:<NUM>:<NUM> ERROR <*> <NUM> --- <*> o.a.c.c.C.[.[.[/].[dispatcherServlet] : Servlet.service() for servlet [dispatcherServlet] in context with path [] threw exception [Request processing failed; nested exception is <*>,2951,6
+SS-E69,at <*> ~[spring-cloud-sleuth-core-<NUM>.<NUM>.RELEASE.jar!/:<NUM>.<NUM>.RELEASE],2948,5
+SS-E70,at <*> ~[classes!/:<NUM>.<NUM>.RELEASE],2686,16
+SS-E60,org.springframework.web.client.HttpServerErrorException: <NUM> Service Unavailable at org.springframework.web.client.DefaultResponseErrorHandler.handleError(DefaultResponseErrorHandler.java:<NUM>) ~[spring-web-<NUM>.<NUM>.RELEASE.jar!/:<NUM>.<NUM>.RELEASE] at org.springframework.web.client.RestTempl,2203,1
+SS-E67,<NUM>-<NUM>-<NUM> <NUM>:<NUM>:<NUM> INFO <*> <NUM> --- <*> <*> : <*> <*> <*> <*>,2065,11
+SS-E62,"Order response: {""statusCode"":<NUM>,""body"":{""cause"":{""cause"":{""cause"":null,""message"":""<*>""items\"": works.weave.socks.orders.entities.CustomerOrder#setItems(<NUM> params) vs works.weave.socks.orders.entities.CustomerOrder#setItems(<NUM> params)""},""message"":""C",1944,1
+SS-E64,"Caused by: java.lang.IllegalArgumentException: Conflicting setter definitions for property ""items"": works.weave.socks.orders.entities.CustomerOrder#setItems(<NUM> params) vs works.weave.socks.orders.entities.CustomerOrder#setItems(<NUM> params) at com.fasterxml.jackson.databind.introspect.POJOProper",1944,1
+SS-E63,"org.springframework.http.converter.HttpMessageNotReadableException: Could not read document: Conflicting setter definitions for property ""items"": works.weave.socks.orders.entities.CustomerOrder#setItems(<NUM> params) vs works.weave.socks.orders.entities.CustomerOrder#setItems(<NUM> params) at [Sourc",1944,1
+SS-E61,"Order response: {""cause"":{""cause"":{""cause"":null,""message"":""<*>""items\"": works.weave.socks.orders.entities.CustomerOrder#setItems(<NUM> params) vs works.weave.socks.orders.entities.CustomerOrder#setItems(<NUM> params)""},""message"":""Conflicting setter definitio",1944,1
+SS-E66,"<NUM>-<NUM>-<NUM> <NUM>:<NUM>:<NUM> ERROR [orders,<ID>,<ID>,false] <NUM> --- <*> o.s.d.r.w.RepositoryRestExceptionHandler : Could not read document: Conflicting setter definitions for property ""items"": works.weave.socks.orders.entities.CustomerOrder#setItems(<NUM> params) vs <*>",1944,2
+SS-E65,"Caused by: com.fasterxml.jackson.databind.JsonMappingException: Conflicting setter definitions for property ""items"": works.weave.socks.orders.entities.CustomerOrder#setItems(<NUM> params) vs works.weave.socks.orders.entities.CustomerOrder#setItems(<NUM> params) at [Source: org.apache.catalina.connec",1944,1
+SS-E75,at <*> ~[tomcat-embed-core-<NUM>.<NUM>.jar!/:<NUM>.<NUM>],1426,4
+SS-E71,at <*> ~[spring-core-<NUM>.<NUM>.RELEASE.jar!/:<NUM>.<NUM>.RELEASE],1306,2
+SS-E72,org.springframework.web.client.HttpServerErrorException: <NUM> Service Unavailable,1165,1
+SS-E80,<NUM>:M <NUM> <*> <NUM> <NUM>:<NUM>:<NUM> * <*> <*> <*> <*> <*> <*>,1130,4
+SS-E106,npm timing <*> Completed in <NUM>ms,1073,29
+SS-E104,<NUM>-<NUM>-<NUM> <NUM>:<NUM>:<NUM> INFO <*> <NUM> --- [ main] <*> : <*> <*> <*> <*> <*> <*> <*> <*> <*>,1007,60
+SS-E73,"Order response: ""upstream connect error or disconnect/reset before headers. retried and the latest reset reason: remote connection failure, transport failure reason: delayed connect error: Connection refused""",884,1
+SS-E146,<NUM>-<NUM>-<NUM> <NUM>:<NUM>:<NUM> INFO <*> <NUM> --- [ main] <*> : <*> <*> <*> <*> <*> <*> <*> <*>,882,54
+SS-E98,at <*> [tomcat-embed-core-<NUM>.<NUM>.jar!/:<NUM>.<NUM>],744,12
+SS-E145,<NUM>-<NUM>-<NUM> <NUM>:<NUM>:<NUM> INFO <*> <NUM> --- [ main] <*> : <*> <*> <*> <*> <*> <*>,705,57
+SS-E74,"<NUM>-<NUM>-<NUM> <NUM>:<NUM>:<NUM> ERROR [orders,,,] <NUM> --- [-nio-<NUM>-exec-<NUM>] o.a.c.c.C.[.[.[/].[dispatcherServlet] : Servlet.service() for servlet [dispatcherServlet] in context with path [] threw exception [Request processing failed; nested exception is java.lang.IllegalStateException: U",661,1
+SS-E143,<NUM>-<NUM>-<NUM> <NUM>:<NUM>:<NUM> INFO <*> <NUM> --- [ main] <*> : <*> <*> <*> <*> <*> <*> <*> <*> <*> <*>,657,44
+SS-E114,"<NUM>-<NUM>-<NUM> <NUM>:<NUM>:<NUM> INFO <*> <NUM> --- <*> o.s.d.r.w.RepositoryRestHandlerMapping : Mapped <*> || application/json || application/*+json;charset=<*>"" onto public <*>",632,54
+SS-E79,<NUM>:M <NUM> <*> <NUM> <NUM>:<NUM>:<NUM> * <*> <*> <*> <*> <*>,566,3
+SS-E78,"<NUM>:C <NUM> <*> <NUM> <NUM>:<NUM>:<NUM> * Fork CoW for RDB: current <NUM> MB, peak <NUM> MB, average <NUM> MB",565,2
+SS-E81,<NUM>:C <NUM> <*> <NUM> <NUM>:<NUM>:<NUM> * DB saved on disk,565,2
+SS-E97,at <*> ~[spring-webmvc-<NUM>.<NUM>.RELEASE.jar!/:<NUM>.<NUM>.RELEASE],558,11
+SS-E77,"Order response: ""upstream connect error or disconnect/reset before headers. reset reason: remote connection failure, transport failure reason: delayed connect error: <NUM>""",484,1
+SS-E82,Order response: <*> <NUM> Jan <NUM> <NUM>:<,484,2
+SS-E103,<NUM>-<NUM>-<NUM> <NUM>:<NUM>:<NUM> INFO <*> <NUM> --- [ <*> <*> : <*> <*> <*> <*> <*>,456,28
+SS-E83,"{""t"":{""$date"":""<NUM>-<NUM>-<NUM>T<NUM>:<NUM>:<NUM>+<NUM>:<NUM>""},""s"":""<*>"", ""c"":""<*>"", ""id"":<NUM>, ""ctx"":""<*>"",""msg"":""<*>"",""attr"":{""message"":""[<ID>:<NUM>][<NUM>:<HEX>], WT_SESSION.checkpoint: [WT_VERB_CHECKPOINT_PROGRESS] saving checkpoint snapshot min: <NUM>, snapshot max:",378,1
+SS-E173,<NUM>-<NUM>-<NUM> <NUM>:<NUM>:<NUM> INFO <*> <NUM> --- <*> <*> : <*> <*> <*> <*> <*>,318,35
+SS-E144,<NUM>-<NUM>-<NUM> <NUM>:<NUM>:<NUM> INFO <*> <NUM> --- [ main] <*> : <*> <*> <*> <*> <*> <*> <*>,280,18
+SS-E84,<NUM>,243,1
+SS-E85,Error with log in: true,243,1
+SS-E86,<NUM>-<NUM>-<NUM>T<NUM>:<NUM>:<NUM>+<NUM> I NETWORK <*> connection accepted from <IP> #<NUM> (<NUM> <*> now open),237,3
+SS-E119,npm ERR! <*> <*>,213,8
+SS-E92,npm info <*> <*>,210,4
+SS-E111,npm verb <*> <*>,191,8
+SS-E87,<NUM>-<NUM>-<NUM>T<NUM>:<NUM>:<NUM>+<NUM> I <*> [conn<NUM>] end connection <IP> (<NUM> <*> now open),186,3
+SS-E183,at <*> ~[mongodb-driver-core-<NUM>.<NUM>.jar!/:na],173,26
+SS-E164,"<NUM>-<NUM>-<NUM> <NUM>:<NUM>:<NUM> INFO <*> <NUM> --- <*> o.s.d.r.w.RepositoryRestHandlerMapping : Mapped ""{[/ || ],methods=<*>,produces=<*> || application/json || application/*+json;charset=<*>"" onto public <*>",170,23
+SS-E96,at <*> (events.js:<NUM>:<NUM>),169,6
+SS-E172,<NUM>-<NUM>-<NUM> <NUM>:<NUM>:<NUM> INFO <*> <NUM> --- <*> o.s.d.r.w.RepositoryRestHandlerMapping : Mapped <*> || <*> || <*> <*> <*>,167,27
+SS-E141,"<NUM>-<NUM>-<NUM> <NUM>:<NUM>:<NUM> INFO [carts,,,] <NUM> --- [ main] <*> : <*> <*> <*> <*> <*> <*> <*> <*> <*> <*> <*>",160,6
+SS-E90,npm <*>,140,2
+SS-E158,<NUM>-<NUM>-<NUM> <NUM>:<NUM>:<NUM> INFO <*> <NUM> --- [p-nio-<NUM>-exec-<NUM>] <*> : <*> <*> <*> <*> <*> <*> <*>,134,9
+SS-E156,"<NUM>-<NUM>-<NUM> <NUM>:<NUM>:<NUM> INFO [orders,,,] <NUM> --- [ main] <*> : <*> <*> <*> <*> <*> <*> <*> <*> <*> <*> <*>",126,6
+SS-E99,at <*> ~[spring-boot-actuator-<NUM>.<NUM>.RELEASE.jar!/:<NUM>.<NUM>.RELEASE],124,2
+SS-E155,at <*> ~[spring-rabbit-<NUM>.<NUM>.RELEASE.jar!/:na],123,23
+SS-E110,npm verb <*> <*> <*>,111,3
+SS-E193,<NUM>-<NUM>-<NUM> <NUM>:<NUM>:<NUM> INFO <*> <NUM> --- <*> o.s.d.r.w.RepositoryRestHandlerMapping : Mapped <*> || <*> <*> <*> <*>,107,30
+SS-E133,at <*> (/usr/src/app/node_modules/request/request.js:<NUM>:<NUM>),99,3
+SS-E149,"<NUM>-<NUM>-<NUM> <NUM>:<NUM>:<NUM> INFO <*> <NUM> --- [ main] o.s.d.r.w.RepositoryRestHandlerMapping : Mapped ""{[/ || ],methods=<*>,produces=<*> || application/json || application/*+json;charset=<*>"" onto public <*> <*>",98,6
+SS-E290,<NUM>-<NUM>-<NUM>T<NUM>:<NUM>:<NUM>.<NUM>Z <NUM> [Note] <*> <*> <*> <*>,94,47
+SS-E168,<NUM>-<NUM>-<NUM> <NUM>:<NUM>:<NUM> INFO <*> <NUM> --- [ main] <*> : Looking for @ControllerAdvice: org.springframework.boot.context.embedded.AnnotationConfigEmbeddedWebApplicationContext@<ID>: startup date <*> <*> <NUM> <NUM>:<NUM>:<NUM> GMT <NUM>]; <*>,90,17
+SS-E89,"ts=<*> caller=server.go:<NUM> err=""circuit breaker 'List' is open""",84,1
+SS-E169,npm verb stack <*> <*> <*>,80,5
+SS-E140,<NUM>-<NUM>-<NUM> <NUM>:<NUM>:<NUM> INFO <*> <NUM> --- [ main] <*> : <*> <*>,77,6
+SS-E91,npm http fetch GET <NUM> https://registry.npmjs.org/npm <NUM>ms (cache miss),73,1
+SS-E93,> node server.js,71,1
+SS-E167,"<NUM>-<NUM>-<NUM> <NUM>:<NUM>:<NUM> INFO <*> <NUM> --- <*> org.mongodb.driver.connection : Closed connection [connectionId{localValue:<NUM>, serverValue:<NUM>}] to <*> because there was a socket exception raised <*> <*> <*>",70,13
+SS-E142,"<NUM>-<NUM>-<NUM> <NUM>:<NUM>:<NUM> INFO [carts,,,] <NUM> --- <*> <*> <*> <*> <*> <*> <*> <*> <NUM> <*>",68,3
+SS-E94,App now running in production mode on port <NUM>,67,1
+SS-E95,Using the redis based session manager,67,1
+SS-E127,npm ERR! <*> <*> <*>,66,2
+SS-E100,at org.apache.tomcat.websocket.server.WsFilter.doFilter(WsFilter.java:<NUM>) ~[tomcat-embed-websocket-<NUM>.<NUM>.jar!/:<NUM>.<NUM>],62,1
+SS-E101,at org.springframework.boot.web.filter.ApplicationContextHeaderFilter.doFilterInternal(ApplicationContextHeaderFilter.java:<NUM>) ~[spring-boot-<NUM>.<NUM>.RELEASE.jar!/:<NUM>.<NUM>.RELEASE],62,1
+SS-E136,"{""t"":{""$date"":""<NUM>-<NUM>-<NUM>T<NUM>:<NUM>:<NUM>+<NUM>:<NUM>""},""s"":""<*>"", ""c"":""<*>"", ""id"":<NUM>, ""ctx"":""<*>"",""msg"":""Deprecated operation requested. The client driver may require an upgrade in order to ensure compatibility with future server versions. For more details see <*>",58,3
+SS-E203,at <*> ~[spring-data-mongodb-<NUM>.<NUM>.RELEASE.jar!/:na],58,12
+SS-E148,at <*> ~[mongodb-driver-<NUM>.<NUM>.jar!/:na],56,6
+SS-E102,java.util.concurrent.TimeoutException: null,53,1
+SS-E135,at <*> ~[amqp-client-<NUM>.<NUM>.jar!/:na],50,7
+SS-E166,<NUM>-<NUM>-<NUM> <NUM>:<NUM>:<NUM> INFO <*> <NUM> --- <*> o.s.d.r.w.RepositoryRestHandlerMapping : Mapped <*> || <*> || <*> || <*> <*> <*>,50,6
+SS-E128,npm ERR! <*>,49,2
+SS-E151,"<NUM>-<NUM>-<NUM> <NUM>:<NUM>:<NUM> INFO <*> <NUM> --- <*> org.mongodb.driver.cluster : Monitor thread successfully connected to server with description ServerDescription{address=<*>, type=<*>, state=<*>, ok=<*>, <*>",42,2
+SS-E187,at <*> ~[na:<NUM>.<NUM>_<NUM>-internal],40,10
+SS-E139,=INFO REPORT=<*> <*> ===,38,2
+SS-E107,npm notice Run `npm install -g npm@<NUM>.<NUM>` to update!,37,1
+SS-E105,"npm verb argv ""start"" ""--loglevel"" ""verbose""",37,1
+SS-E112,> microservices-demo-front-end@<NUM>.<NUM> start,37,1
+SS-E108,npm notice New major version of npm available! <NUM>.<NUM> -> <NUM>.<NUM>,37,1
+SS-E109,npm notice Changelog: <https://github.com/npm/cli/releases/tag/v<NUM>.<NUM>>,37,1
+SS-E113,no healthy upstream,36,1
+SS-E199,"<NUM>-<NUM>-<NUM> <NUM>:<NUM>:<NUM> INFO <*> <NUM> --- <*> org.mongodb.driver.connection : Closed connection [connectionId{localValue:<NUM>, serverValue:<NUM>}] to <*> because there was a socket exception raised on another connection from <*>",36,8
+SS-E116,npm info it worked if it ends with ok,34,1
+SS-E117,> microservices-demo-front-end@<NUM>.<NUM> start /usr/src/app,34,1
+SS-E115,java.util.concurrent.TimeoutException: null at java.util.concurrent.FutureTask.get(FutureTask.java:<NUM>) ~[na:<NUM>.<NUM>_<NUM>] at works.weave.socks.orders.controllers.OrdersController.newOrder(OrdersController.java:<NUM>) ~[classes!/:<NUM>.<NUM>.RELEASE] at sun.reflect.GeneratedMethodAccessor<NUM>.invoke,34,1
+SS-E129,npm info microservices-demo-front-end@<NUM>.<NUM> Failed to exec start script,33,1
+SS-E126,npm ERR! npm owner ls microservices-demo-front-end,33,1
+SS-E125,^,33,1
+SS-E124,npm ERR! You can get information on how to open an issue for this project with:,33,1
+SS-E123,"npm ERR! argv ""/usr/local/bin/node"" ""/usr/local/bin/npm"" ""start""",33,1
+SS-E132,npm ERR! Please include the following file with any support request:,33,1
+SS-E131,npm ERR! Tell the author that this fails on your system:,33,1
+SS-E130,npm ERR! There is likely additional logging output above.,33,1
+SS-E134,npm ERR! microservices-demo-front-end@<NUM>.<NUM> start: `node server.js`,33,1
+SS-E120,npm ERR! Failed at the microservices-demo-front-end@<NUM>.<NUM> start script 'node server.js'.,33,1
+SS-E122,"npm ERR! This is most likely a problem with the microservices-demo-front-end package,",33,1
+SS-E121,npm ERR! not with npm itself.,33,1
+SS-E118,"npm ERR! Or if that isn't available, you can get their info via:",33,1
+SS-E165,at Request._callback <*>,33,2
+SS-E198,at <*> ~[spring-data-commons-<NUM>.<NUM>.RELEASE.jar!/:na],32,4
+SS-E266,INFO <*> : Mapped <*> || <*> onto <*> <*> <*>,32,16
+SS-E253,"INFO o.s.d.r.w.RepositoryRestHandlerMapping : Mapped <*> || application/json || application/*+json;charset=<*>"" onto public <*> <*>",32,16
+SS-E138,at Object.parse (native),31,1
+SS-E147,SyntaxError: Unexpected token <*>,31,2
+SS-E137,undefined:<NUM>,31,1
+SS-E176,<NUM>-<NUM>-<NUM> <NUM>:<NUM>:<NUM> INFO <*> <NUM> --- [ <*> <*> : <*> <*> <*>,30,4
+SS-E197,<NUM>-<NUM>-<NUM> <NUM>:<NUM>:<NUM> INFO <*> <NUM> --- [ <*> ationConfigEmbeddedWebApplicationContext : <*> org.springframework.boot.context.embedded.AnnotationConfigEmbeddedWebApplicationContext@<ID>: startup date <*> <*> <NUM> <NUM>:<NUM>:<NUM> GMT <NUM>]; parent: <*>,27,8
+SS-E178,<NUM>-<NUM>-<NUM> <NUM>:<NUM>:<NUM> WARN <*> <NUM> --- [ main] o.s.c.a.ConfigurationClassPostProcessor : Cannot enhance @Configuration bean definition 'refreshScope' since its singleton instance has been created too early. The typical cause is a non-static @Bean method with a <*>,26,3
+SS-E181,"<NUM>-<NUM>-<NUM> <NUM>:<NUM>:<NUM> INFO [bootstrap,,,] <NUM> --- [ main] s.c.a.AnnotationConfigApplicationContext : Refreshing <*> startup date <*> <*> <NUM> <NUM>:<NUM>:<NUM> GMT <NUM>]; root of context hierarchy",26,5
+SS-E180,<NUM>-<NUM>-<NUM> <NUM>:<NUM>:<NUM> INFO <*> <NUM> --- [ main] o.s.b.f.s.DefaultListableBeanFactory : Overriding bean definition for bean 'managementServletContext' with a different definition: replacing [Root bean: class [null]; scope=<*> abstract=<*> lazyInit=<*> autowireMode=<*> <*>,25,2
+SS-E204,at <*> [spring-rabbit-<NUM>.<NUM>.RELEASE.jar!/:na],24,6
+SS-E150,"ts=<*> caller=logging.go:<NUM> method=List tags= order=id pageNum=<*> pageSize=<*> result=<*> err=""database connection error"" took=<*>",24,1
+SS-E152,"ts=<*> caller=server.go:<NUM> err=""database connection error""",24,1
+SS-E184,<NUM>-<NUM>-<NUM> <NUM>:<NUM>:<NUM> INFO <*> <NUM> --- <*> org.mongodb.driver.cluster : Exception in monitor thread while connecting to server <*>,22,2
+SS-E154,ts=<*> caller=main.go:<NUM> exit=<*>,22,1
+SS-E153,ts=<*> caller=main.go:<NUM> transport=<*> port=<*>,22,1
+SS-E162,},21,1
+SS-E160,"TypeError [ERR_INVALID_ARG_TYPE]: The ""chunk"" argument must be of type string or an instance of Buffer or Uint<NUM>Array. Received undefined at new NodeError (node:internal/errors:<NUM>:<NUM>) at write_ (node:_http_outgoing:<NUM>:<NUM>) at ServerResponse.write (node:_http_outgoing:<NUM>:<NUM>) at Object",21,1
+SS-E245,"<NUM>-<NUM>-<NUM> <NUM>:<NUM>:<NUM> INFO [shipping,,,] <NUM> --- [ main] <*> : <*> <*> <*> <*> <*> <*> <*> <*> <*> <*> <*>",21,7
+SS-E157,node:_http_outgoing:<NUM> throw new ERR_INVALID_ARG_TYPE( ^,21,1
+SS-E159,com.mongodb.MongoSocketOpenException: Exception opening socket at com.mongodb.connection.SocketStream.open(SocketStream.java:<NUM>) ~[mongodb-driver-core-<NUM>.<NUM>.jar!/:na] at com.mongodb.connection.InternalStreamConnection.open(InternalStreamConnection.java:<NUM>) ~[mongodb-driver-core-<NUM>.<NU,21,1
+SS-E163,"( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \ \\/ ___)| |_)| | | | | || (_| | ) ) ) ) ' |____| .__|_| |_|_| |_\__, | / / / / =========|_|==============|___/=/_/_/_/ :: Spring Boot :: (v<NUM>.<NUM>.RELEASE)",21,1
+SS-E161,Caused by: java.net.ConnectException: Connection refused (Connection refused) at java.net.PlainSocketImpl.socketConnect(Native Method) ~[na:<NUM>.<NUM>_<NUM>] at java.net.AbstractPlainSocketImpl.doConnect(AbstractPlainSocketImpl.java:<NUM>) ~[na:<NUM>.<NUM>_<NUM>] at java.net.AbstractPlainSocketImpl.connectToAd,21,1
+SS-E179,<NUM>-<NUM>-<NUM> <NUM>:<NUM>:<NUM> INFO <*> <NUM> --- <*> <*> : <*> <*> initialization completed in <NUM> ms,20,3
+SS-E288,at <*> ~[httpclient-<NUM>.<NUM>.jar!/:<NUM>.<NUM>],18,9
+SS-E194,"<NUM>-<NUM>-<NUM> <NUM>:<NUM>:<NUM> INFO <*> <NUM> --- <*> org.mongodb.driver.cluster : No server chosen by <*> from cluster description ClusterDescription{type=<*>, connectionMode=<*>, <*>",17,6
+SS-E177,at <*> [na:<NUM>.<NUM>_<NUM>-internal],17,4
+SS-E170,npm ERR! A complete log of this run can be found in:,16,1
+SS-E171,npm ERR! command sh -c -- node server.js,16,1
+SS-E174,... <NUM> common frames omitted,15,1
+SS-E276,<NUM>-<NUM>-<NUM>T<NUM>:<NUM>:<NUM>+<NUM> I CONTROL <*> <*> <*>,15,9
+SS-E259,INFO <*> : Mapped <*> onto public <*> <*>,14,7
+SS-E175,"Received response: ""no healthy upstream""",14,1
+SS-E299,at <*> ~[docker-java-<NUM>.<NUM>.jar!/:na],13,8
+SS-E189,Caused by: <*> <*>,12,2
+SS-E182,"<NUM>-<NUM>-<NUM>T<NUM>:<NUM>:<NUM>+<NUM> I COMMAND [conn<NUM>] command users.$cmd command: update { update: ""cards"", updates: [ { q: { _id: ObjectId('<ID>') }, u: { longNum: ""<ID>"", expires: ""<NUM>"", ccv: ""<NUM>"", _id: ObjectId('<ID>') }, upsert: true } ], writeConcern: {",12,1
+SS-E185,"<NUM>-<NUM>-<NUM>T<NUM>:<NUM>:<NUM>+<NUM> I WRITE [conn<NUM>] update users.cards query: { _id: ObjectId('<ID>') } planSummary: IDHACK update: { longNum: ""<ID>"", expires: ""<NUM>"", ccv: ""<NUM>"", _id: ObjectId('<ID>') } keysExamined:<NUM> docsExamined:<NUM> nMatched:<NUM> nModified:<NUM> u",12,1
+SS-E234,INFO <*> : Detected <*> <*> in <*>,12,4
+SS-E296,<NUM>-<NUM>-<NUM>T<NUM>:<NUM>:<NUM>.<NUM>Z <NUM> [Note] InnoDB: <*> <*> <*> <*> <*> <*>,12,7
+SS-E262,INFO o.s.w.s.handler.SimpleUrlHandlerMapping : Mapped URL path <*> onto handler of type [class org.springframework.web.servlet.resource.ResourceHttpRequestHandler],12,6
+SS-E233,<NUM>-<NUM>-<NUM>T<NUM>:<NUM>:<NUM>.<NUM>Z <NUM> [Warning] <*> entry <*> <*> ignored in --skip-name-resolve mode.,12,3
+SS-E188,"<NUM>-<NUM>-<NUM>T<NUM>:<NUM>:<NUM>+<NUM> I WRITE [conn<NUM>] update users.addresses query: { _id: ObjectId('<ID>') } planSummary: IDHACK update: { street: ""<NUM>"", number: ""<NUM>"", country: ""<NUM>"", city: ""<NUM>"", postcode: ""<NUM>"", links: {}, _id: ObjectId('<ID>') } keysExamined:<NUM>",11,1
+SS-E186,"<NUM>-<NUM>-<NUM>T<NUM>:<NUM>:<NUM>+<NUM> I COMMAND [conn<NUM>] command users.$cmd command: update { update: ""addresses"", updates: [ { q: { _id: ObjectId('<ID>') }, u: { street: ""<NUM>"", number: ""<NUM>"", country: ""<NUM>"", city: ""<NUM>"", postcode: ""<NUM>"", links: {}, _id: ObjectId('<ID>",11,1
+SS-E191,org.springframework.amqp.AmqpIOException: java.net.UnknownHostException: rabbitmq,11,1
+SS-E190,"Order response: ""no healthy upstream""",11,1
+SS-E287,at <*> ~[jersey-client-<NUM>.jar!/:na],10,5
+SS-E192,"upstream connect error or disconnect/reset before headers. reset reason: remote connection failure, transport failure reason: delayed connect error: <NUM>",10,1
+SS-E297,<NUM>-<NUM>-<NUM>T<NUM>:<NUM>:<NUM>.<NUM>Z <NUM> [Note] InnoDB: <*> <*> <*> <*>,10,5
+SS-E302,<NUM>-<NUM>-<NUM>T<NUM>:<NUM>:<NUM>.<NUM>Z <NUM> [Note] InnoDB: <*> <*> <*> <*> <*>,10,5
+SS-E195,com.mongodb.MongoSocketReadException: Prematurely reached end of stream,9,1
+SS-E196,"ts=<*> caller=server.go:<NUM> err=""read tcp <IP>-><IP>: i/o timeout""",9,1
+SS-E206,"images: ""./images/""",8,1
+SS-E212,at <*> ~[jersey-common-<NUM>.jar!/:na],8,2
+SS-E201,"ts=<*> caller=server.go:<NUM> err=""not found""",8,1
+SS-E202,"Getwd: ""/"" (<nil>)",8,1
+SS-E200,"ts=<*> caller=logging.go:<NUM> method=Get id=<*> sock= err=""not found"" took=<*>",8,1
+SS-E205,"Abs(images): ""/images"" (<nil>)",8,1
+SS-E207,"ls: [""images/WAT.jpg"" ""images/WAT<NUM>.jpg"" ""images/bit_of_leg_<NUM>.jpeg"" ""images/bit_of_leg_<NUM>.jpeg"" ""images/catsocks.jpg"" ""images/catsocks<NUM>.jpg"" ""images/classic.jpg"" ""images/classic<NUM>.jpg"" ""images/colourful_socks.jpg"" ""images/cross_<NUM>.jpeg"" ""images/cross_<NUM>.jpeg"" ""images/holy_<NUM>.jpeg"" ""images/holy_<NUM>.jpeg"" ""im",8,1
+SS-E281,<NUM>-<NUM>-<NUM>T<NUM>:<NUM>:<NUM>+<NUM> I <*> [initandlisten] <*> <*> <*>,8,5
+SS-E401,INFO o.s.b.f.s.DefaultListableBeanFactory : Overriding bean definition for bean <*> with a different definition: replacing [Root bean: class [null]; scope=<*> abstract=<*> lazyInit=<*> autowireMode=<*> dependencyCheck=<*> autowireCandidate=<*> primary=<*> <*>,8,8
+SS-E268,INFO o.s.d.r.w.RepositoryRestHandlerMapping : Mapped <*> || <*> || <*> <*> <*> <*> <*> <*> <*>,8,4
+SS-E210,"{""error"":""<*>"",""status_code"":<NUM>,""status_text"":""<*>""}",7,1
+SS-E208,accepting AMQP connection <<NUM>.<NUM>> (<IP> -> <IP>),7,1
+SS-E209,connection <<NUM>.<NUM>> (<IP> -> <IP>): user 'guest' authenticated and granted access to vhost '/',7,1
+SS-E429,INFO trationDelegate$BeanPostProcessorChecker : Bean <*> of type [class <*> is not eligible for getting processed by all BeanPostProcessors (for example: not eligible for auto-proxying),7,7
+SS-E406,INFO o.s.b.w.servlet.FilterRegistrationBean : Mapping filter: <*> to: [/*],7,7
+SS-E220,"WARN o.s.a.r.l.SimpleMessageListenerContainer : Consumer raised exception, processing can restart if the connection factory supports it",6,1
+SS-E221,( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \,6,1
+SS-E222,"' |____| .__|_| |_|_| |_\__, | / / / /",6,1
+SS-E454,* <*>,6,6
+SS-E215,/\\ / ___'_ __ _ _(_)_ __ __ _ \ \ \ \,6,1
+SS-E236,<NUM>-<NUM>-<NUM>T<NUM>:<NUM>:<NUM>+<NUM> I NETWORK [signalProcessingThread] <*> <*> <*> <*>,6,2
+SS-E218,"Order response: {""statusCode"":<NUM>,""body"":{""timestamp"":<ID>,""status"":<NUM>,""error"":""<*>"",""exception"":""<*>"",""message"":""Prematurely reached end of stream; nested exception is com.mongodb.MongoSocketReadException: Premat",6,1
+SS-E229,<NUM>-<NUM>-<NUM>T<NUM>:<NUM>:<NUM>+<NUM> I <*> [initandlisten],6,2
+SS-E247,"<NUM>-<NUM>-<NUM> <NUM>:<NUM>:<NUM> INFO [carts,<ID>,<ID>,false] <NUM> --- <*> org.mongodb.driver.cluster : No server chosen by ReadPreferenceServerSelector{readPreference=<*> from cluster description ClusterDescription{type=<*>, connecti",6,2
+SS-E275,INFO o.s.c.support.DefaultLifecycleProcessor : Starting beans in phase <*>,6,3
+SS-E219,\\/ ___)| |_)| | | | | || (_| | ) ) ) ),6,1
+SS-E217,ERROR o.s.a.r.l.SimpleMessageListenerContainer : Failed to check/redeclare auto-delete queue(s).,6,1
+SS-E216,"Order response: {""timestamp"":<ID>,""status"":<NUM>,""error"":""<*>"",""exception"":""<*>"",""message"":""Prematurely reached end of stream; nested exception is com.mongodb.MongoSocketReadException: Prematurely reached end of stre",6,1
+SS-E214,. ____ _ __ _ _,6,1
+SS-E213,=========|_|==============|___/=/_/_/_/,6,1
+SS-E211,:: Spring Boot :: (v<NUM>.<NUM>.RELEASE),6,1
+SS-E226,"<NUM>-<NUM>-<NUM> <NUM>:<NUM>:<NUM> WARN <*> <NUM> --- <*> org.mongodb.driver.connection : Got socket exception on connection [connectionId{localValue:<NUM>, serverValue:<NUM>}] to <*> All connections to <*> will",6,2
+SS-E316,<NUM>-<NUM>-<NUM>T<NUM>:<NUM>:<NUM>.<NUM>Z <NUM> [Note] InnoDB: <*> <*> <*> <*> <*> <NUM> <*>,6,3
+SS-E422,"<NUM>-<NUM>-<NUM>T<NUM>:<NUM>:<NUM>+<NUM> I COMMAND [conn<NUM>] command users.$cmd command: update { update: ""customers"", updates: [ { q: { _id: ObjectId('<ID>') }, u: { firstName: <*> lastName: <*> email: <*> username: <*> password: <*>",5,5
+SS-E257,"<NUM>-<NUM>-<NUM> <NUM>:<NUM>:<NUM> WARN <*> <NUM> --- <*> org.mongodb.driver.connection : Got socket exception on connection [connectionId{localValue:<NUM>, serverValue:<NUM>}] to <*> All connections to <*> will be closed.",5,3
+SS-E224,WARN s.a.r.l.ConditionalRejectingErrorHandler : Execution of Rabbit message listener failed.,5,1
+SS-E225,<NUM>-<NUM>-<NUM>T<NUM>:<NUM>:<NUM>.<NUM>Z <NUM> [Note] Aborted connection <NUM> to db: 'socksdb' user: 'catalogue_user' host: '<IP>' (Got an error reading communication packets),5,1
+SS-E223,"<NUM>-<NUM>-<NUM> <NUM>:<NUM>:<NUM> INFO [carts,,,] <NUM> --- [ Thread-<NUM>] org.mongodb.driver.connection : Closed connection [connectionId{localValue:<NUM>, serverValue:<NUM>}] to carts-db:<NUM> because the pool has been closed.",5,1
+SS-E228,ERROR c.g.d.core.async.ResultCallbackTemplate : Error during callback,5,1
+SS-E291,<NUM>-<NUM>-<NUM>T<NUM>:<NUM>:<NUM>.<NUM>Z <NUM> [Note] <*> <*> <*>,5,3
+SS-E227,"INFO o.s.a.r.l.SimpleMessageListenerContainer : Restarting Consumer: tags=[{}], channel=<*>, acknowledgeMode=<*> local queue size=<*>",5,1
+SS-E410,INFO <*> : Looking for @ControllerAdvice: org.springframework.boot.context.embedded.AnnotationConfigEmbeddedWebApplicationContext@<ID>: startup date <*> <*> <NUM> <NUM>:<NUM>:<NUM> GMT <NUM>]; root of context hierarchy,4,4
+SS-E285,at <*> Method) <*>,4,3
+SS-E312,<NUM>-<NUM>-<NUM>T<NUM>:<NUM>:<NUM>.<NUM>Z <NUM> [Note] <*> of list of non-natively partitioned tables,4,2
+SS-E286,at <*> ~[unix-socket-factory-<NUM>-<NUM>-<NUM>T<NUM>-<NUM>-<NUM>.jar!/:na],4,2
+SS-E283,<NUM>-<NUM>-<NUM>T<NUM>:<NUM>:<NUM>.<NUM>Z <NUM> [Warning] 'user' entry <*> ignored in --skip-name-resolve mode.,4,2
+SS-E284,<NUM>-<NUM>-<NUM>T<NUM>:<NUM>:<NUM>+<NUM> I NETWORK [thread<NUM>] <*> <*> <*> <*> <*> <*>,4,2
+SS-E432,INFO trationDelegate$BeanPostProcessorChecker : Bean <*> of type [class <*> is not eligible for getting processed by all <*>,4,4
+SS-E274,INFO o.s.d.r.w.BasePathAwareHandlerMapping : Mapped <*> onto <*> <*>,4,2
+SS-E240,org.springframework.amqp.rabbit.listener.exception.ListenerExecutionFailedException: Listener method 'handleMessage' threw exception at org.springframework.amqp.rabbit.listener.adapter.MessageListenerAdapter.invokeListenerMethod(MessageListenerAdapter.java:<NUM>) ~[spring-rabbit-<NUM>.<NUM>.RELEASE.,4,1
+SS-E239,org.newsclub.net.unix.AFUNIXSocketException: No such file or directory at org.newsclub.net.unix.NativeUnixSocket.connect(Native Method) ~[unix-socket-factory-<NUM>-<NUM>-<NUM>T<NUM>-<NUM>-<NUM>.jar!/:na] at org.newsclub.net.unix.AFUNIXSocketImpl.connect(AFUNIXSocketImpl.java:<NUM>) ~[unix-socket-factory-<,4,1
+SS-E258,INFO s.w.s.m.m.a.RequestMappingHandlerMapping : Mapped <*> onto public <*> <*> <*>,4,2
+SS-E238,Caused by: java.lang.RuntimeException: org.newsclub.net.unix.AFUNIXSocketException: No such file or directory (socket: /var/run/docker.sock) at com.google.common.base.Throwables.propagate(Throwables.java:<NUM>) ~[guava-<NUM>.jar!/:na] at com.github.dockerjava.core.async.ResultCallbackTemplate.getFir,4,1
+SS-E231,com.mongodb.MongoSocketReadException: Prematurely reached end of stream at com.mongodb.connection.SocketStream.read(SocketStream.java:<NUM>) ~[mongodb-driver-core-<NUM>.<NUM>.jar!/:na] at com.mongodb.connection.InternalStreamConnection.receiveResponseBuffers(InternalStreamConnection.java:<NUM>) ~[mo,4,1
+SS-E232,"<NUM>-<NUM>-<NUM> <NUM>:<NUM>:<NUM> INFO [orders,<ID>,<ID>,false] <NUM> --- [p-nio-<NUM>-exec-<NUM>] org.mongodb.driver.connection : Closed connection [connectionId{localValue:<NUM>, serverValue:<NUM>}] to orders-db:<NUM> because there was a socket exception raised on another connection from",4,1
+SS-E271,"INFO o.s.d.r.w.RepositoryRestHandlerMapping : Mapped ""{[/{repository}/{id}/{property}/{propertyId}],methods=<*>,produces=<*> || application/json || application/*+json;charset=<*>"" onto public <*>",4,2
+SS-E230,"INFO o.s.amqp.rabbit.core.RabbitAdmin : Auto-declaring a non-durable, auto-delete, or exclusive Queue (shipping-task) durable:false, auto-delete:false, exclusive:false. It will be redeclared if the broker stops and is restarted while the connection factory is alive, but all messages will be",4,1
+SS-E235,"<NUM>-<NUM>-<NUM> <NUM>:<NUM>:<NUM> INFO [shipping,<ID>,<ID>,false] <NUM> --- [p-nio-<NUM>-exec-<NUM>] o.s.amqp.rabbit.core.RabbitAdmin : Auto-declaring a non-durable, auto-delete, or exclusive Queue (shipping-task) durable:false, auto-delete:false, exclusive:false. It will be redeclared i",4,1
+SS-E237,Caused by: org.newsclub.net.unix.AFUNIXSocketException: No such file or directory at org.newsclub.net.unix.NativeUnixSocket.connect(Native Method) ~[unix-socket-factory-<NUM>-<NUM>-<NUM>T<NUM>-<NUM>-<NUM>.jar!/:na] at org.newsclub.net.unix.AFUNIXSocketImpl.connect(AFUNIXSocketImpl.java:<NUM>) ~[unix-socke,4,1
+SS-E358,<NUM>-<NUM>-<NUM>T<NUM>:<NUM>:<NUM>+<NUM> I WRITE [conn<NUM>] update users.customers query: { _id: ObjectId('<ID>') } planSummary: IDHACK update: { firstName: <*> lastName: <*> email: <*> username: <*> password: <*>,3,3
+SS-E246,"Waiting for Mnesia tables for <NUM> ms, <NUM> retries left",3,1
+SS-E345,Warning: Unable to load <*> as time zone. Skipping it.,3,3
+SS-E333,"<NUM>-<NUM>-<NUM> <NUM>:<NUM>:<NUM> INFO [shipping,,,] <NUM> --- [ main] trationDelegate$BeanPostProcessorChecker : Bean <*> of type [class <*> is not eligible for getting processed by all BeanPostProcessors (for example: not <*>",3,3
+SS-E242,"<NUM>-<NUM>-<NUM> <NUM>:<NUM>:<NUM> ERROR [shipping,,,] <NUM> --- [<IP>] o.s.a.r.c.CachingConnectionFactory : Channel shutdown: connection error",3,1
+SS-E241,"ts=<*> caller=main.go:<NUM> Error=""Unable to connect to Database"" DSN=<*>",3,1
+SS-E244,<NUM>-<NUM>-<NUM>T<NUM>:<NUM>:<NUM>.<NUM>Z <NUM> [Warning] TIMESTAMP with implicit DEFAULT value is deprecated. Please use --explicit_defaults_for_timestamp server option (see documentation for more details).,3,1
+SS-E243,"<NUM>-<NUM>-<NUM> <NUM>:<NUM>:<NUM> WARN [carts,<ID>,<ID>,false] <NUM> --- [p-nio-<NUM>-exec-<NUM>] org.mongodb.driver.connection : Got socket exception on connection [connectionId{localValue:<NUM>, serverValue:<NUM>}] to carts-db:<NUM>. All connections to carts-db:<NUM> will be",3,1
+SS-E260,INFO s.b.c.e.t.TomcatEmbeddedServletContainer : Tomcat <*> <*> port(s): <NUM> (http),3,2
+SS-E365,<NUM>-<NUM>-<NUM>T<NUM>:<NUM>:<NUM>+<NUM> I CONTROL <*> shutting down with code:<NUM>,2,2
+SS-E362,<NUM>-<NUM>-<NUM>T<NUM>:<NUM>:<NUM>+<NUM> I INDEX <*> build index done. scanned <NUM> total records. <NUM> secs,2,2
+SS-E352,"<NUM>-<NUM>-<NUM>T<NUM>:<NUM>:<NUM>+<NUM> I WRITE [conn<NUM>] update users.customers query: { _id: ObjectId('<ID>') } planSummary: IDHACK update: { firstName: <*> lastName: <*> email: <*> username: <*> password: ""<ID>"", <*>",2,2
+SS-E255,<NUM>-<NUM>-<NUM>T<NUM>:<NUM>:<NUM>+<NUM> I CONTROL [initandlisten] ** WARNING: Access control is not enabled for the database.,2,1
+SS-E277,"<NUM>-<NUM>-<NUM>T<NUM>:<NUM>:<NUM>+<NUM> I CONTROL [signalProcessingThread] got signal <NUM> (Terminated), will terminate after current cmd ends",2,1
+SS-E404,<NUM>-<NUM>-<NUM>T<NUM>:<NUM>:<NUM>+<NUM> I CONTROL [initandlisten] OpenSSL version: OpenSSL <*> <NUM> <*> <NUM>,2,2
+SS-E278,"INFO o.s.a.r.c.CachingConnectionFactory : Created new connection: SimpleConnection@<ID> [delegate=<*>, localPort= <NUM>]",2,1
+SS-E430,INFO trationDelegate$BeanPostProcessorChecker : Bean '(inner bean)#<ID>' of type [class <*> is not eligible for getting processed by all BeanPostProcessors (for example: not eligible for auto-proxying),2,2
+SS-E427,INFO <*> : <*> <*> initialization completed in <NUM> ms,2,2
+SS-E433,INFO trationDelegate$BeanPostProcessorChecker : Bean <*> of type [class <*>,2,2
+SS-E434,INFO trationDelegate$BeanPostProcessorChecker : Bean <*> of type [class <*> is not eligible,2,2
+SS-E364,<NUM>-<NUM>-<NUM>T<NUM>:<NUM>:<NUM>+<NUM> I FTDC [initandlisten] Initializing full-time diagnostic data capture with directory <*>,2,2
+SS-E378,<NUM>:M <NUM> Jan <NUM> <NUM>:<NUM>:<NUM> * <*> <*> <*>,2,2
+SS-E387,FHC <*> buffering: <*>,2,2
+SS-E377,<NUM>:M <NUM> Jan <NUM> <NUM>:<NUM>:<NUM> * <*> <*> <*> <*>,2,2
+SS-E350,<NUM>-<NUM>-<NUM>T<NUM>:<NUM>:<NUM>.<NUM>Z <NUM> [Note] Server <*> <*> <*> <*> <*>,2,2
+SS-E280,<NUM>-<NUM>-<NUM>T<NUM>:<NUM>:<NUM>+<NUM> I NETWORK [signalProcessingThread] shutdown: going to close listening sockets...,2,1
+SS-E279,<NUM>-<NUM>-<NUM>T<NUM>:<NUM>:<NUM>+<NUM> I NETWORK [signalProcessingThread] shutdown: going to flush diaglog...,2,1
+SS-E282,<NUM>-<NUM>-<NUM>T<NUM>:<NUM>:<NUM>.<NUM>Z <NUM> [Warning] Failed to set up SSL because of the following SSL library error: SSL context is not usable without certificate and private key,2,1
+SS-E298,"Received response: ""upstream connect error or disconnect/reset before headers. reset reason: remote connection failure, transport failure reason: delayed connect error: <NUM>""",2,1
+SS-E300,at com.github.dockerjava.jaxrs.async.AbstractCallbackNotifier.call(AbstractCallbackNotifier.java:<NUM>) [docker-java-<NUM>.<NUM>.jar!/:na],2,1
+SS-E301,<NUM>-<NUM>-<NUM>T<NUM>:<NUM>:<NUM>+<NUM> I STORAGE [initandlisten] ** WARNING: Using the XFS filesystem is strongly recommended with the WiredTiger storage engine,2,1
+SS-E303,<NUM>-<NUM>-<NUM>T<NUM>:<NUM>:<NUM>.<NUM>Z <NUM> [Note] Forcefully disconnecting <NUM> remaining clients,2,1
+SS-E304,<NUM>-<NUM>-<NUM>T<NUM>:<NUM>:<NUM>.<NUM>Z <NUM> [Note] Executing 'SELECT * FROM INFORMATION_SCHEMA.TABLES;' to get a list of tables using the deprecated partition engine. You may use the startup option '--disable-partition-engine-check' to skip this check.,2,1
+SS-E293,<NUM>-<NUM>-<NUM>T<NUM>:<NUM>:<NUM>+<NUM> I STORAGE [signalProcessingThread] shutdown: removing fs lock...,2,1
+SS-E292,<NUM>-<NUM>-<NUM>T<NUM>:<NUM>:<NUM>.<NUM>Z <NUM> [Note] mysqld (mysqld <NUM>.<NUM>) starting as process <NUM> ...,2,1
+SS-E289,<NUM>-<NUM>-<NUM>T<NUM>:<NUM>:<NUM>+<NUM> I FTDC [signalProcessingThread] Shutting down full-time diagnostic data capture,2,1
+SS-E307,<NUM>-<NUM>-<NUM>T<NUM>:<NUM>:<NUM>.<NUM>Z <NUM> [Note] Giving <NUM> client threads a chance to die gracefully,2,1
+SS-E306,<NUM>-<NUM>-<NUM>T<NUM>:<NUM>:<NUM>.<NUM>Z <NUM> [Note] InnoDB: <NUM> redo rollback segment(s) found. <NUM> redo rollback segment(s) are active.,2,1
+SS-E310,TypeError: Cannot read property 'self' of null,2,1
+SS-E308,"[{file,""src/rabbit_disk_monitor.erl""},{line,<NUM>}]},",2,1
+SS-E311,<NUM>-<NUM>-<NUM>T<NUM>:<NUM>:<NUM>.<NUM>Z <NUM> [Note] Event Scheduler: Loaded <NUM> events,2,1
+SS-E313,<NUM>-<NUM>-<NUM>T<NUM>:<NUM>:<NUM>.<NUM>Z <NUM> [Note] Binlog end,2,1
+SS-E314,"<NUM>-<NUM>-<NUM>T<NUM>:<NUM>:<NUM>.<NUM>Z <NUM> [Note] InnoDB: If the mysqld execution user is authorized, page cleaner thread priority can be changed. See the man page of setpriority().",2,1
+SS-E309,Version: '<NUM>.<NUM>' socket: '/var/run/mysqld/mysqld.sock' port: <NUM> MySQL Community Server (GPL),2,1
+SS-E315,<NUM>-<NUM>-<NUM>T<NUM>:<NUM>:<NUM>.<NUM>Z <NUM> [Note] InnoDB: GCC builtin __atomic_thread_fence() is used for memory barrier,2,1
+SS-E317,<NUM>-<NUM>-<NUM>T<NUM>:<NUM>:<NUM>.<NUM>Z <NUM> [Note] InnoDB: Mutexes and rw_locks use GCC atomic builtins,2,1
+SS-E318,"<NUM>-<NUM>-<NUM>T<NUM>:<NUM>:<NUM>.<NUM>Z <NUM> [Note] InnoDB: Initializing buffer pool, total size = <NUM>M, instances = <NUM>, chunk size = <NUM>M",2,1
+SS-E319,/usr/src/app/api/orders/index.js:<NUM>,2,1
+SS-E347,Starting <*>,2,2
+SS-E305,<NUM>-<NUM>-<NUM>T<NUM>:<NUM>:<NUM>.<NUM>Z <NUM> [Note] Event Scheduler: Purging the queue. <NUM> events,2,1
+SS-E294,<NUM>-<NUM>-<NUM>T<NUM>:<NUM>:<NUM>+<NUM> I STORAGE [signalProcessingThread] WiredTigerKVEngine shutting down,2,1
+SS-E295,<NUM>-<NUM>-<NUM>T<NUM>:<NUM>:<NUM>.<NUM>Z <NUM> [Note] InnoDB: Setting file './ibtmp<NUM>' size to <NUM> MB. Physically writing the file full; Please wait ...,2,1
+SS-E248,Killed,2,1
+SS-E249,INFO s.a.ScheduledAnnotationBeanPostProcessor : No TaskScheduler/ScheduledExecutorService bean found for scheduled processing,2,1
+SS-E251,org.springframework.web.client.HttpServerErrorException: <NUM> Internal Server Error at org.springframework.web.client.DefaultResponseErrorHandler.handleError(DefaultResponseErrorHandler.java:<NUM>) ~[spring-web-<NUM>.<NUM>.RELEASE.jar!/:<NUM>.<NUM>.RELEASE] at org.springframework.web.client.RestTem,2,1
+SS-E250,INFO w.w.s.q.QueueMasterApplication : Started QueueMasterApplication in <NUM> seconds (JVM running for <NUM>),2,1
+SS-E254,<NUM>-<NUM>-<NUM>T<NUM>:<NUM>:<NUM>+<NUM> I CONTROL [initandlisten] MongoDB starting : pid=<*> port=<*> dbpath=<*> <NUM>-bit host=<*>,2,1
+SS-E252,org.springframework.web.client.HttpServerErrorException: <NUM> Internal Server Error,2,1
+SS-E263,INFO o.s.j.e.a.AnnotationMBeanExporter : Registering beans for JMX exposure on startup,2,1
+SS-E261,order.address = jsonBody._embedded.address[<NUM>]._links.self.href;,2,1
+SS-E256,<NUM>-<NUM>-<NUM>T<NUM>:<NUM>:<NUM>+<NUM> I CONTROL [initandlisten] ** Read and write access to data and configuration is unrestricted.,2,1
+SS-E269,"INFO o.s.d.r.w.RepositoryRestHandlerMapping : Mapped ""{[/{repository}/{id}/{property}],methods=<*>,produces=<*> || application/json || application/*+json;charset=<*>"" onto public org.springframework.http.ResponseEntity<? extends org.springframework.hateoas.ResourceSupp",2,1
+SS-E272,mysql: [Warning] Using a password on the command line interface can be insecure.,2,1
+SS-E270,"INFO o.s.d.r.w.RepositoryRestHandlerMapping : Mapped ""{[/{repository}/{id}/{property}],methods=<*> || PUT || POST],consumes=<*> || application/x-spring-data-compact+json || text/uri-list],produces=<*> || application/json || application/*+json;charset=<*>"" o",2,1
+SS-E267,"INFO o.s.d.r.w.BasePathAwareHandlerMapping : Mapped ""{[/profile/{repository}],methods=<*>,produces=<*> || */*]}"" onto org.springframework.http.HttpEntity<org.springframework.data.rest.webmvc.RootResourceInformation> org.springframework.data.rest.webmvc.alps.AlpsController.des",2,1
+SS-E265,INFO o.s.j.e.a.AnnotationMBeanExporter : Bean with name 'connectionFactory' has been autodetected for JMX exposure,2,1
+SS-E393,INFO o.a.c.c.C.[Tomcat].[localhost].[/] : Initializing Spring <*> <*>,2,2
+SS-E264,"INFO o.s.j.e.a.AnnotationMBeanExporter : Located managed bean 'connectionFactory': registering with JMX server as MBean [org.springframework.amqp.rabbit.connection:name=<*>,type=<*>",2,1
+SS-E273,java.util.ConcurrentModificationException: null at java.util.HashMap$HashIterator.nextNode(HashMap.java:<NUM>) ~[na:<NUM>.<NUM>_<NUM>] at java.util.HashMap$KeyIterator.next(HashMap.java:<NUM>) ~[na:<NUM>.<NUM>_<NUM>] at works.weave.socks.cart.middleware.HTTPMonitoringInterceptor.getMatchingURLPattern(HTTPMonito,2,1
+SS-E357,"<NUM>-<NUM>-<NUM> <NUM>:<NUM>:<NUM> INFO [shipping,<ID>,<ID>,false] <NUM> --- [p-nio-<NUM>-exec-<NUM>] o.s.amqp.rabbit.core.RabbitAdmin : Auto-declaring a non-durable, auto-delete, or exclusive Queue (shipping-task) durable:false, auto-delete:false, exclusive:false. It will",1,1
+SS-E360,<NUM>-<NUM>-<NUM>T<NUM>:<NUM>:<NUM>+<NUM> I INDEX [initandlisten] building index using bulk method; build may temporarily use up to <NUM> megabytes of RAM,1,1
+SS-E368,"<NUM>:C <NUM> Jan <NUM> <NUM>:<NUM>:<NUM> * Redis version=<*>, bits=<*>, commit=<*>, modified=<*>, pid=<*>, just started",1,1
+SS-E367,<NUM>:C <NUM> Jan <NUM> <NUM>:<NUM>:<NUM> * oO<NUM>OoO<NUM>OoO<NUM>Oo Redis is starting oO<NUM>OoO<NUM>OoO<NUM>Oo,1,1
+SS-E366,MySQL init process done. Ready for start up.,1,1
+SS-E361,"<NUM>-<NUM>-<NUM>T<NUM>:<NUM>:<NUM>+<NUM> I INDEX [initandlisten] build index on: admin.system.version properties: { v: <NUM>, key: { version: <NUM> }, name: ""incompatible_with_version_<NUM>"", ns: ""admin.system.version"" }",1,1
+SS-E363,"<NUM>-<NUM>-<NUM>T<NUM>:<NUM>:<NUM>+<NUM> I INDEX [conn<NUM>] build index on: users.customers properties: { v: <NUM>, unique: true, key: { username: <NUM> }, name: ""username_<NUM>"", ns: ""users.customers"", background: true }",1,1
+SS-E356,"Priority queues enabled, real BQ is rabbit_variable_queue",1,1
+SS-E376,<NUM>:signal-handler (<ID>) Received SIGTERM scheduling shutdown...,1,1
+SS-E374,<NUM>-<NUM>-<NUM>T<NUM>:<NUM>:<NUM>.<NUM>Z <NUM> [Warning] InnoDB: Creating foreign key constraint system tables.,1,1
+SS-E375,<NUM>-<NUM>-<NUM>T<NUM>:<NUM>:<NUM>.<NUM>Z <NUM> [Warning] Gtid table is not ready to be used. Table 'mysql.gtid_executed' cannot be opened.,1,1
+SS-E372,"<NUM>-<NUM>-<NUM>T<NUM>:<NUM>:<NUM>.<NUM>Z <NUM> [Warning] No existing UUID has been found, so we assume that this is the first time that this server has been started. Generating a new UUID: <UUID>.",1,1
+SS-E369,"<NUM>:C <NUM> Jan <NUM> <NUM>:<NUM>:<NUM> # Warning: no config file specified, using the default config. In order to specify a config file use redis-server /path/to/redis.conf",1,1
+SS-E370,<NUM>/<NUM>/<NUM> <NUM>:<NUM>:<NUM> no reachable servers,1,1
+SS-E371,<NUM>-<NUM>-<NUM>T<NUM>:<NUM>:<NUM>.<NUM>Z <NUM> [Warning] root@localhost is created with an empty password ! Please consider switching off the --initialize-insecure option.,1,1
+SS-E327,"{rabbit_disk_monitor,init,<NUM>,",1,1
+SS-E330,###### ## tty,1,1
+SS-E329,## ## Licensed under the MPL. See http://www.rabbitmq.com/,1,1
+SS-E328,"{proc_lib,init_p_do_apply,<NUM>,[{file,""proc_lib.erl""},{line,<NUM>}]}]}},",1,1
+SS-E335,"<NUM>-<NUM>-<NUM> <NUM>:<NUM>:<NUM> INFO [shipping,,,] <NUM> --- [ main] trationDelegate$BeanPostProcessorChecker : Bean '(inner bean)#<ID>' of type [class org.springframework.plugin.core.support.PluginRegistryFactoryBean] is not eligible for getting processed by all BeanPostProcessors (for example:",1,1
+SS-E334,"<NUM>-<NUM>-<NUM> <NUM>:<NUM>:<NUM> INFO [shipping,,,] <NUM> --- [ main] trationDelegate$BeanPostProcessorChecker : Bean '_relProvider' of type [class org.springframework.hateoas.core.DelegatingRelProvider] is not eligible for getting processed by all BeanPostProcessors (for example: not eligible fo",1,1
+SS-E332,"<NUM>-<NUM>-<NUM> <NUM>:<NUM>:<NUM> INFO [shipping,,,] <NUM> --- [ main] trationDelegate$BeanPostProcessorChecker : Bean 'jacksonGeoModule' of type [class org.springframework.data.geo.GeoModule] is not eligible for getting processed by all BeanPostProcessors (for example: not eligible for auto-proxy",1,1
+SS-E346,Statistics database started.,1,1
+SS-E341,"Setting permissions for 'guest' in '/' to '.*', '.*', '.*'",1,1
+SS-E340,<NUM>-<NUM>-<NUM>T<NUM>:<NUM>:<NUM>+<NUM> W STORAGE [initandlisten] Detected configuration for non-active storage engine mmapv<NUM> when current storage engine is wiredTiger,1,1
+SS-E342,Server startup complete; <NUM> plugins started.,1,1
+SS-E343,"Request received: /cart, undefined",1,1
+SS-E336,"<NUM>-<NUM>-<NUM> <NUM>:<NUM>:<NUM> INFO [shipping,,,] <NUM> --- [ main] trationDelegate$BeanPostProcessorChecker : Bean '(inner bean)#<ID>' of type [class org.springframework.plugin.core.OrderAwarePluginRegistry] is not eligible for getting processed by all BeanPostProcessors (for example: not elig",1,1
+SS-E337,"<NUM>-<NUM>-<NUM> <NUM>:<NUM>:<NUM> INFO [shipping,,,] <NUM> --- [ main] trationDelegate$BeanPostProcessorChecker : Bean 'springBootRepositoryRestConfigurer' of type [class org.springframework.boot.autoconfigure.data.rest.SpringBootRepositoryRestConfigurer] is not eligible for getting processed by a",1,1
+SS-E338,"<NUM>-<NUM>-<NUM> <NUM>:<NUM>:<NUM> INFO [shipping,,,] <NUM> --- [ main] trationDelegate$BeanPostProcessorChecker : Bean 'jacksonObjectMapperBuilder' of type [class org.springframework.http.converter.json.Jackson<NUM>ObjectMapperBuilder] is not eligible for getting processed by all BeanPostProcessors (f",1,1
+SS-E339,<NUM>-<NUM>-<NUM>T<NUM>:<NUM>:<NUM>.<NUM>Z <NUM> [Note] - '::' resolves to '::';,1,1
+SS-E325,Initializing database,1,1
+SS-E326,"{rabbit_disk_monitor,parse_free_unix,<NUM>,",1,1
+SS-E324,Licensed under the MPL. See http://www.rabbitmq.com/,1,1
+SS-E331,/usr/local/bin/docker-entrypoint.sh: running /docker-entrypoint-initdb.d/dump.sql,1,1
+SS-E320,## ##,1,1
+SS-E321,Management plugin: using rates mode 'basic',1,1
+SS-E322,Management plugin started. Port: <NUM>,1,1
+SS-E323,Limiting to approx <NUM> file handles (<NUM> sockets),1,1
+SS-E359,MySQL init process in progress...,1,1
+SS-E344,"[{erlang,list_to_integer,[""Available""],[]},",1,1
+SS-E349,Setting user tags for user 'guest' to [administrator],1,1
+SS-E348,Starting RabbitMQ <NUM>.<NUM> on Erlang <NUM>,1,1
+SS-E351,application: mnesia,1,1
+SS-E353,at com.google.common.base.Throwables.propagate(Throwables.java:<NUM>) ~[guava-<NUM>.jar!/:na],1,1
+SS-E354,<NUM>-<NUM>-<NUM>T<NUM>:<NUM>:<NUM>+<NUM> I WRITE [conn<NUM>] update users.customers query: { _id: ObjectId('<ID>') } planSummary: IDHACK update: { $addToSet: { cards: ObjectId('<ID>') } } keysExamined:<NUM> docsExamined:<NUM> nMatched:<NUM> nModified:<NUM> numYields:<NUM> locks:{ Global: { a,1,1
+SS-E355,"RabbitMQ <NUM>.<NUM>. Copyright (C) <NUM>-<NUM> Pivotal Software, Inc.",1,1
+SS-E386,Caused by: java.lang.RuntimeException: org.newsclub.net.unix.AFUNIXSocketException: No such file or directory (socket: /var/run/docker.sock),1,1
+SS-E385,"<NUM>-<NUM>-<NUM>T<NUM>:<NUM>:<NUM>+<NUM> I CONTROL [initandlisten] options: { config: ""/etc/mongodb.conf"", storage: { dbPath: ""/data/db-users"", mmapv<NUM>: { smallFiles: true } } }",1,1
+SS-E384,Database directory at /var/lib/rabbitmq/mnesia/rabbit@rabbitmq-<ID>-tbxhz is empty. Initialising from scratch...,1,1
+SS-E383,Database initialized,1,1
+SS-E381,=WARNING REPORT=<*> <NUM>-Jan-<NUM>::<NUM>:<NUM>:<NUM> ===,1,1
+SS-E382,Disabling disk free space monitoring on unsupported platform:,1,1
+SS-E380,Adding vhost '/',1,1
+SS-E379,"<NUM>:M <NUM> Jan <NUM> <NUM>:<NUM>:<NUM> # Redis is now ready to exit, bye bye...",1,1
+SS-E373,"<NUM>-<NUM>-<NUM>T<NUM>:<NUM>:<NUM>.<NUM>Z <NUM> [Warning] InnoDB: New log files created, LSN=<*>",1,1
+SS-E426,INFO o.s.web.servlet.DispatcherServlet : FrameworkServlet 'dispatcherServlet': initialization started,1,1
+SS-E438,started TCP Listener on [::]:<NUM>,1,1
+SS-E437,"time=""<NUM>-<NUM>-<NUM>T<NUM>:<NUM>:<NUM>Z"" level=fatal msg=""http: Server closed""",1,1
+SS-E436,"time=""<NUM>-<NUM>-<NUM>T<NUM>:<NUM>:<NUM>Z"" level=info msg=""Active Configuration"" CAFILE=<*> CERTFILE=<*> EXCLUDE_METRICS=""[]"" INCLUDE_EXCHANGES="".*"" INCLUDE_QUEUES="".*"" INCLUDE_VHOST="".*"" KEYFILE=<*> MAX_QUEUES=<*> OUTPUT_FORMAT=<*> PUBLISH_ADDR= PUBLISH_PORT=<*> RABBIT_CAPABIL",1,1
+SS-E435,INFO trationDelegate$BeanPostProcessorChecker : Bean 'org.springframework.boot.autoconfigure.data.rest.RepositoryRestMvcAutoConfiguration' of type [class org.springframework.boot.autoconfigure.data.rest.RepositoryRestMvcAutoConfiguration$$EnhancerBySpringCGLIB$$<ID>] is not eligible for getting,1,1
+SS-E425,INFO org.apache.catalina.core.StandardEngine : Starting Servlet Engine: Apache Tomcat/<NUM>.<NUM>,1,1
+SS-E431,INFO trationDelegate$BeanPostProcessorChecker : Bean 'spring.jackson-org.springframework.boot.autoconfigure.jackson.JacksonProperties' of type [class org.springframework.boot.autoconfigure.jackson.JacksonProperties] is not eligible for getting processed by all BeanPostProcessors (for example: not el,1,1
+SS-E440,org.springframework.amqp.rabbit.listener.exception.ListenerExecutionFailedException: Listener method 'handleMessage' threw exception,1,1
+SS-E439,sasl log : tty,1,1
+SS-E414,cookie hash : SDuPrPMZRS<NUM>Wu<NUM>L+gAvxeg=<*>,1,1
+SS-E413,database dir : /var/lib/rabbitmq/mnesia/rabbit@rabbitmq-<ID>-tbxhz,1,1
+SS-E409,com.mongodb.MongoSocketException: orders-db: Name does not resolve,1,1
+SS-E411,home dir : /var/lib/rabbitmq,1,1
+SS-E417,msg_store_transient: using rabbit_msg_store_ets_index to provide index,1,1
+SS-E416,node : rabbit@rabbitmq-<ID>-tbxhz,1,1
+SS-E399,Caused by: java.net.UnknownHostException: orders-db: Name does not resolve,1,1
+SS-E398,Caused by: org.newsclub.net.unix.AFUNIXSocketException: No such file or directory,1,1
+SS-E402,INFO o.s.b.f.config.PropertiesFactoryBean : Loading properties file from class path resource [rest-default-messages.properties],1,1
+SS-E400,INFO ationConfigEmbeddedWebApplicationContext : Refreshing org.springframework.boot.context.embedded.AnnotationConfigEmbeddedWebApplicationContext@<ID>: startup date [Sun Jan <NUM> <NUM>:<NUM>:<NUM> GMT <NUM>]; root of context hierarchy,1,1
+SS-E403,ERROR o.s.a.r.c.CachingConnectionFactory : Channel shutdown: connection error,1,1
+SS-E405,INFO o.s.b.w.servlet.ServletRegistrationBean : Mapping servlet: 'dispatcherServlet' to [/],1,1
+SS-E407,completed with <NUM> plugins.,1,1
+SS-E408,com.rabbitmq.client.ShutdownSignalException: connection error,1,1
+SS-E392,INFO o.apache.catalina.core.StandardService : Starting service Tomcat,1,1
+SS-E394,INFO f.a.AutowiredAnnotationBeanPostProcessor : JSR-<NUM> 'javax.inject.Inject' annotation found and supported for autowiring,1,1
+SS-E397,"Copyright (C) <NUM>-<NUM> Pivotal Software, Inc.",1,1
+SS-E396,Creating user 'guest',1,1
+SS-E388,"<NUM>-<NUM>-<NUM> <NUM>:<NUM>:<NUM> INFO [shipping,,,] <NUM> --- [ main] o.s.b.f.s.DefaultListableBeanFactory : Overriding bean definition for bean 'managementServletContext' with a different definition: replacing [Root bean: class [null]; scope=<*> abstract=<*> lazyInit=<*> autowireMode=<*>",1,1
+SS-E389,<NUM>:M <NUM> Jan <NUM> <NUM>:<NUM>:<NUM> * Server initialized,1,1
+SS-E390,<NUM>:M <NUM> Jan <NUM> <NUM>:<NUM>:<NUM> * Saving the final RDB snapshot before exiting.,1,1
+SS-E391,"INFO o.s.a.r.l.SimpleMessageListenerContainer : Restarting Consumer: tags=[{amq.ctag-xnJ<NUM>M<NUM>G-KMsuOugPj<NUM>pvow=<*>, channel=<*> Rabbit Channel: AMQChannel(amqp://guest@<IP>/,<NUM>), conn: Proxy@ea<NUM>ac<NUM>f Shared Rabbit Connection: SimpleConnection@<ID> [delegate=<*>",1,1
+SS-E395,Customer ID: fy<NUM>bZWnhmsFSgacUuWSRHJ<NUM>RBLLCch<NUM>,1,1
+SS-E428,org.newsclub.net.unix.AFUNIXSocketException: No such file or directory,1,1
+SS-E419,msg_store_persistent: rebuilding indices from scratch,1,1
+SS-E418,msg_store_persistent: using rabbit_msg_store_ets_index to provide index,1,1
+SS-E420,log : tty,1,1
+SS-E421,<NUM>-<NUM>-<NUM>T<NUM>:<NUM>:<NUM>+<NUM> I COMMAND [initandlisten] setting featureCompatibilityVersion to <NUM>,1,1
+SS-E423,"<NUM>-<NUM>-<NUM>T<NUM>:<NUM>:<NUM>+<NUM> I COMMAND [conn<NUM>] command users.$cmd command: update { update: ""customers"", updates: [ { q: { _id: ObjectId('<ID>') }, u: { $addToSet: { cards: ObjectId('<ID>') } } } ], writeConcern: { getLastError: <NUM> }, ordered: true } numYield",1,1
+SS-E424,"<NUM>-<NUM>-<NUM>T<NUM>:<NUM>:<NUM>+<NUM> I - [initandlisten] Detected data files in /data/db-users created by the 'wiredTiger' storage engine, so setting the active storage engine to 'wiredTiger'.",1,1
+SS-E412,exited: stopped,1,1
+SS-E415,config file(s) : /etc/rabbitmq/rabbitmq.config,1,1
+SS-E455,########## Logs: tty,1,1
+SS-E451,"{""t"":{""$date"":""<NUM>-<NUM>-<NUM>T<NUM>:<NUM>:<NUM>+<NUM>:<NUM>""},""s"":""<*>"", ""c"":""<*>"", ""id"":<NUM>, ""ctx"":""<*>"",""msg"":""<*>"",""attr"":{""message"":""[<ID>:<NUM>][<NUM>:<HEX>], close_ckpt: [WT_VERB_CHECKPOINT_PROGRESS] saving checkpoint snapshot min: <NUM>, snapshot max: <NUM> snaps",1,1
+SS-E444,"time=""<NUM>-<NUM>-<NUM>T<NUM>:<NUM>:<NUM>Z"" level=info msg=""Using default certificate pool""",1,1
+SS-E443,type: temporary,1,1
+SS-E452,Memory limit set to <NUM>MB of <NUM>MB total.,1,1
+SS-E453,<ID>},1,1
+SS-E448,"INFO w.w.s.q.QueueMasterApplication : No active profile set, falling back to default profiles: default",1,1
+SS-E447,INFO w.w.s.q.QueueMasterApplication : Starting QueueMasterApplication v<NUM>.<NUM>.RELEASE on queue-master-<ID>-lnq<NUM> with PID <NUM> (/usr/src/app/app.jar started by root in /usr/src/app),1,1
+SS-E446,"time=""<NUM>-<NUM>-<NUM>T<NUM>:<NUM>:<NUM>Z"" level=info msg=""Shutting down""",1,1
+SS-E445,"time=""<NUM>-<NUM>-<NUM>T<NUM>:<NUM>:<NUM>Z"" level=info msg=""Starting RabbitMQ exporter"" BRANCH=<*> BUILD_DATE=""<NUM>-<NUM>-<NUM>T<NUM>:<NUM>:<NUM>Z"" REVISION=<*> VERSION=<*>",1,1
+SS-E449,##########,1,1
+SS-E450,"{{'EXIT',",1,1
+SS-E441,"{gen_server,init_it,<NUM>,[{file,""gen_server.erl""},{line,<NUM>}]},",1,1
+SS-E442,"{badarg,",1,1

@@ -1,0 +1,32 @@
+[
+  {
+    "source": "RE2-OB",
+    "application": "online-boutique",
+    "trials_ok": 91,
+    "trials_skipped": 0,
+    "skipped_detail": [],
+    "rows_written": 9512749,
+    "elapsed_sec": 34.1,
+    "output": "D:\\Download\\Capstone\\dataset_pipeline\\data\\processed/RE2-OB/metrics.csv"
+  },
+  {
+    "source": "RE2-SS",
+    "application": "sock-shop",
+    "trials_ok": 90,
+    "trials_skipped": 0,
+    "skipped_detail": [],
+    "rows_written": 9849224,
+    "elapsed_sec": 32.4,
+    "output": "D:\\Download\\Capstone\\dataset_pipeline\\data\\processed/RE2-SS/metrics.csv"
+  },
+  {
+    "source": "RE2-TT",
+    "application": "train-ticket",
+    "trials_ok": 90,
+    "trials_skipped": 0,
+    "skipped_detail": [],
+    "rows_written": 46724694,
+    "elapsed_sec": 189.9,
+    "output": "D:\\Download\\Capstone\\dataset_pipeline\\data\\processed/RE2-TT/metrics.csv"
+  }
+]

@@ -1,0 +1,39 @@
+# ---------------------------------------------------------------- environments / tooling
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+dashboard/node_modules/
+dashboard/dist/
+*.log
+
+# ---------------------------------------------------------------- raw + generated data (GBs; rebuilt by `python -m aiops.build_all`)
+*.zip
+RE2-OB/
+dataset_pipeline/data/
+dataset_pipeline/logs_run/
+# synthetic set, regenerate with `node LS/generate_dataset.js`
+LS/DATA/
+artifacts/case_store/
+artifacts/*.db
+artifacts/traces_md5_before.txt
+# kept on purpose: artifacts/models (9 MB trained detectors/RCA), artifacts/kb_index,
+# artifacts/eval (the reported results)
+
+# ---------------------------------------------------------------- documents not to publish
+# not part of this project (other coursework, job description, personal images)
+LS/UI/
+# contain team members' phone numbers / e-mails
+capstone_sy2*.pdf
+LS/WhatsApp Image*.jpeg
+LS/*.jpg
+# third-party research papers (copyright) - cite them, don't redistribute
+LS/OutSpot.pdf
+LS/TSC22-RobustSpot.pdf
+LS/Real_Time_Anomaly_Detection_Using_Distributed_Tracing_in_Microservice_Cloud_Applications.pdf
+
+# ---------------------------------------------------------------- secrets / local accounts (never commit)
+.env
+.env.*
+!.env.example
+artifacts/local_test_accounts.txt

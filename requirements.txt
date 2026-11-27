@@ -1,0 +1,33 @@
+# AI Incident Response Engineer - runtime dependencies (Python 3.11+)
+# Data
+# 2.3.3 on the dev laptop: since Nov 2026 Windows Smart App Control blocks pandas 3.0.6's DLLs there
+pandas>=2.0
+numpy>=1.24
+pyarrow>=14.0
+pyyaml>=6.0
+scipy>=1.11
+# ML
+# pinned: on this machine Windows Smart App Control blocks some compiled modules of
+# scikit-learn 1.9.x and, since Nov 2026, 1.6.1; 1.6.0 loads and reads the models saved with 1.6.1
+# (InconsistentVersionWarning only; all tests pass).
+scikit-learn==1.6.0
+# 2.14.0+cpu on the dev laptop (2.14.1's torch_python.dll is blocked there)
+torch>=2.2
+# Logs / graph
+drain3>=0.9.11
+networkx>=3.2
+# Retrieval (RAG)
+faiss-cpu>=1.8
+sentence-transformers>=3.0
+# Agent / LLM
+langgraph>=0.2
+anthropic>=0.40
+# Backend
+fastapi>=0.110
+uvicorn[standard]>=0.29
+sqlalchemy>=2.0
+pymysql>=1.1
+pydantic>=2.6
+httpx>=0.27
+# Tests
+pytest>=7.0

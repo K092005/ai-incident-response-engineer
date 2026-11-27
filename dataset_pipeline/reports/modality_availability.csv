@@ -1,0 +1,10 @@
+source_dataset,has_metrics,has_logs,logs_coverage,has_traces,traces_coverage,has_dependency_derivable,has_root_cause_label,root_cause_label_coverage,has_fault_injection_ground_truth,ground_truth_source
+RE1-OB,True,False,0/125,False,0/125,False,False,0/125,True,folder_name+inject_time.txt
+RE1-SS,True,False,0/125,False,0/125,False,False,0/125,True,folder_name+inject_time.txt
+RE1-TT,True,False,0/125,False,0/125,False,False,0/125,True,folder_name+inject_time.txt
+RE3-OB,True,True,30/30,True,30/30,True,False,0/30,True,folder_name+inject_time.txt
+RE3-SS,True,True,30/30,True,13/30,True,True,8/30,True,folder_name+inject_time.txt+root_cause.txt
+RE3-TT,True,True,30/30,True,30/30,True,False,0/30,True,folder_name+inject_time.txt
+RE2-OB,True,True,91/91,True,91/91,True,False,0/91,True,folder_name+inject_time.txt
+RE2-SS,True,True,90/90,False,0/90,False,False,0/90,True,folder_name+inject_time.txt
+RE2-TT,True,True,90/90,True,90/90,True,False,0/90,True,folder_name+inject_time.txt

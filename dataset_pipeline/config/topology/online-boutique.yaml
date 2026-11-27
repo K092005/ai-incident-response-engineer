@@ -1,0 +1,27 @@
+# Configured (documented) topology of Google's Online Boutique demo
+# (github.com/GoogleCloudPlatform/microservices-demo, architecture diagram).
+# source: configured  -> taken from the application's published architecture,
+# NOT observed in this dataset's traces. Traces in RE2/RE3-OB only cover a
+# subset of services (adservice/cartservice/shippingservice/redis emit no
+# spans), so the RCA topology merges these edges with the observed ones.
+application: online-boutique
+source: configured
+reference: https://github.com/GoogleCloudPlatform/microservices-demo
+edges:  # caller -> callee
+  - [frontend, adservice]
+  - [frontend, cartservice]
+  - [frontend, checkoutservice]
+  - [frontend, currencyservice]
+  - [frontend, productcatalogservice]
+  - [frontend, recommendationservice]
+  - [frontend, shippingservice]
+  - [checkoutservice, cartservice]
+  - [checkoutservice, currencyservice]
+  - [checkoutservice, emailservice]
+  - [checkoutservice, paymentservice]
+  - [checkoutservice, productcatalogservice]
+  - [checkoutservice, shippingservice]
+  - [recommendationservice, productcatalogservice]
+  - [cartservice, redis]
+user_facing: [frontend]
+datastores: [redis]

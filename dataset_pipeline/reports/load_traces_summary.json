@@ -1,0 +1,242 @@
+[
+  {
+    "source": "RE1-OB",
+    "application": "online-boutique",
+    "has_traces": false,
+    "trials_ok": 0
+  },
+  {
+    "source": "RE1-SS",
+    "application": "sock-shop",
+    "has_traces": false,
+    "trials_ok": 0
+  },
+  {
+    "source": "RE1-TT",
+    "application": "train-ticket",
+    "has_traces": false,
+    "trials_ok": 0
+  },
+  {
+    "source": "RE3-OB",
+    "application": "online-boutique",
+    "has_traces": true,
+    "trials_ok": 30,
+    "trials_skipped": 0,
+    "skipped_detail": [],
+    "total_spans": 4755090,
+    "error_spans": 31617,
+    "normal_spans_kept": 60000,
+    "edges_rows": 8726,
+    "elapsed_sec": 27.0
+  },
+  {
+    "source": "RE3-SS",
+    "application": "sock-shop",
+    "has_traces": true,
+    "trials_ok": 0,
+    "trials_skipped": 30,
+    "skipped_detail": [
+      {
+        "case_folder": "carts_f1",
+        "trial": "1",
+        "reason": "no traces file present"
+      },
+      {
+        "case_folder": "carts_f1",
+        "trial": "2",
+        "reason": "no traces file present"
+      },
+      {
+        "case_folder": "carts_f1",
+        "trial": "3",
+        "reason": "empty/unparseable traces.csv"
+      },
+      {
+        "case_folder": "carts_f1",
+        "trial": "4",
+        "reason": "no traces file present"
+      },
+      {
+        "case_folder": "carts_f3",
+        "trial": "1",
+        "reason": "no traces file present"
+      },
+      {
+        "case_folder": "carts_f3",
+        "trial": "2",
+        "reason": "no traces file present"
+      },
+      {
+        "case_folder": "carts_f3",
+        "trial": "3",
+        "reason": "empty/unparseable traces.csv"
+      },
+      {
+        "case_folder": "carts_f3",
+        "trial": "4",
+        "reason": "no traces file present"
+      },
+      {
+        "case_folder": "carts_f4",
+        "trial": "1",
+        "reason": "no traces file present"
+      },
+      {
+        "case_folder": "carts_f4",
+        "trial": "2",
+        "reason": "no traces file present"
+      },
+      {
+        "case_folder": "carts_f4",
+        "trial": "3",
+        "reason": "empty/unparseable traces.csv"
+      },
+      {
+        "case_folder": "carts_f4",
+        "trial": "4",
+        "reason": "no traces file present"
+      },
+      {
+        "case_folder": "front-end_f1",
+        "trial": "1",
+        "reason": "no traces file present"
+      },
+      {
+        "case_folder": "front-end_f1",
+        "trial": "2",
+        "reason": "no traces file present"
+      },
+      {
+        "case_folder": "front-end_f1",
+        "trial": "3",
+        "reason": "empty/unparseable traces.csv"
+      },
+      {
+        "case_folder": "front-end_f2",
+        "trial": "1",
+        "reason": "no traces file present"
+      },
+      {
+        "case_folder": "front-end_f2",
+        "trial": "2",
+        "reason": "no traces file present"
+      },
+      {
+        "case_folder": "front-end_f2",
+        "trial": "3",
+        "reason": "empty/unparseable traces.csv"
+      },
+      {
+        "case_folder": "front-end_f3",
+        "trial": "1",
+        "reason": "empty/unparseable traces.csv"
+      },
+      {
+        "case_folder": "front-end_f3",
+        "trial": "2",
+        "reason": "empty/unparseable traces.csv"
+      },
+      {
+        "case_folder": "front-end_f3",
+        "trial": "3",
+        "reason": "empty/unparseable traces.csv"
+      },
+      {
+        "case_folder": "orders_f1",
+        "trial": "1",
+        "reason": "empty/unparseable traces.csv"
+      },
+      {
+        "case_folder": "orders_f1",
+        "trial": "2",
+        "reason": "empty/unparseable traces.csv"
+      },
+      {
+        "case_folder": "orders_f1",
+        "trial": "3",
+        "reason": "empty/unparseable traces.csv"
+      },
+      {
+        "case_folder": "orders_f3",
+        "trial": "1",
+        "reason": "no traces file present"
+      },
+      {
+        "case_folder": "orders_f3",
+        "trial": "2",
+        "reason": "no traces file present"
+      },
+      {
+        "case_folder": "orders_f3",
+        "trial": "3",
+        "reason": "empty/unparseable traces.csv"
+      },
+      {
+        "case_folder": "orders_f4",
+        "trial": "1",
+        "reason": "no traces file present"
+      },
+      {
+        "case_folder": "orders_f4",
+        "trial": "2",
+        "reason": "no traces file present"
+      },
+      {
+        "case_folder": "orders_f4",
+        "trial": "3",
+        "reason": "empty/unparseable traces.csv"
+      }
+    ],
+    "total_spans": 0,
+    "error_spans": 0,
+    "normal_spans_kept": 0,
+    "edges_rows": 0,
+    "elapsed_sec": 0.0
+  },
+  {
+    "source": "RE3-TT",
+    "application": "train-ticket",
+    "has_traces": true,
+    "trials_ok": 30,
+    "trials_skipped": 0,
+    "skipped_detail": [],
+    "total_spans": 4152676,
+    "error_spans": 0,
+    "normal_spans_kept": 60000,
+    "edges_rows": 42296,
+    "elapsed_sec": 22.2
+  },
+  {
+    "source": "RE2-OB",
+    "application": "online-boutique",
+    "has_traces": true,
+    "trials_ok": 91,
+    "trials_skipped": 0,
+    "skipped_detail": [],
+    "total_spans": 34853232,
+    "error_spans": 9313,
+    "normal_spans_kept": 182000,
+    "edges_rows": 26808,
+    "elapsed_sec": 207.5
+  },
+  {
+    "source": "RE2-SS",
+    "application": "sock-shop",
+    "has_traces": false,
+    "trials_ok": 0
+  },
+  {
+    "source": "RE2-TT",
+    "application": "train-ticket",
+    "has_traces": true,
+    "trials_ok": 90,
+    "trials_skipped": 0,
+    "skipped_detail": [],
+    "total_spans": 67345051,
+    "error_spans": 0,
+    "normal_spans_kept": 180000,
+    "edges_rows": 162391,
+    "elapsed_sec": 394.7
+  }
+]

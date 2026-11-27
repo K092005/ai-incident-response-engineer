@@ -1,0 +1,187 @@
+[
+  {
+    "source": "RE1-OB",
+    "application": "online-boutique",
+    "num_cases": 125,
+    "fault_types": [
+      "CPU_SATURATION",
+      "DISK_IO_STRESS",
+      "MEMORY_LEAK",
+      "NETWORK_DELAY",
+      "PACKET_LOSS"
+    ],
+    "root_cause_services": [
+      "adservice",
+      "cartservice",
+      "checkoutservice",
+      "currencyservice",
+      "productcatalogservice"
+    ],
+    "missing_inject_time": 0,
+    "with_root_cause_text": 0
+  },
+  {
+    "source": "RE1-SS",
+    "application": "sock-shop",
+    "num_cases": 125,
+    "fault_types": [
+      "CPU_SATURATION",
+      "DISK_IO_STRESS",
+      "MEMORY_LEAK",
+      "NETWORK_DELAY",
+      "PACKET_LOSS"
+    ],
+    "root_cause_services": [
+      "carts",
+      "catalogue",
+      "orders",
+      "payment",
+      "user"
+    ],
+    "missing_inject_time": 0,
+    "with_root_cause_text": 0
+  },
+  {
+    "source": "RE1-TT",
+    "application": "train-ticket",
+    "num_cases": 125,
+    "fault_types": [
+      "CPU_SATURATION",
+      "DISK_IO_STRESS",
+      "MEMORY_LEAK",
+      "NETWORK_DELAY",
+      "PACKET_LOSS"
+    ],
+    "root_cause_services": [
+      "ts-auth-service",
+      "ts-order-service",
+      "ts-route-service",
+      "ts-train-service",
+      "ts-travel-service"
+    ],
+    "missing_inject_time": 0,
+    "with_root_cause_text": 0
+  },
+  {
+    "source": "RE3-OB",
+    "application": "online-boutique",
+    "num_cases": 30,
+    "fault_types": [
+      "UNDOCUMENTED_F1",
+      "UNDOCUMENTED_F2",
+      "UNDOCUMENTED_F3",
+      "UNDOCUMENTED_F4",
+      "UNDOCUMENTED_F5"
+    ],
+    "root_cause_services": [
+      "adservice",
+      "cartservice",
+      "currencyservice",
+      "emailservice"
+    ],
+    "missing_inject_time": 0,
+    "with_root_cause_text": 0
+  },
+  {
+    "source": "RE3-SS",
+    "application": "sock-shop",
+    "num_cases": 30,
+    "fault_types": [
+      "UNDOCUMENTED_F1",
+      "UNDOCUMENTED_F2",
+      "UNDOCUMENTED_F3",
+      "UNDOCUMENTED_F4"
+    ],
+    "root_cause_services": [
+      "carts",
+      "front-end",
+      "orders"
+    ],
+    "missing_inject_time": 0,
+    "with_root_cause_text": 8
+  },
+  {
+    "source": "RE3-TT",
+    "application": "train-ticket",
+    "num_cases": 30,
+    "fault_types": [
+      "UNDOCUMENTED_F1",
+      "UNDOCUMENTED_F2",
+      "UNDOCUMENTED_F3",
+      "UNDOCUMENTED_F3_1",
+      "UNDOCUMENTED_F4"
+    ],
+    "root_cause_services": [
+      "ts-auth-service",
+      "ts-route-service"
+    ],
+    "missing_inject_time": 0,
+    "with_root_cause_text": 0
+  },
+  {
+    "source": "RE2-OB",
+    "application": "online-boutique",
+    "num_cases": 91,
+    "fault_types": [
+      "CPU_SATURATION",
+      "DISK_IO_STRESS",
+      "MEMORY_LEAK",
+      "NETWORK_DELAY",
+      "PACKET_LOSS",
+      "SOCKET_EXHAUSTION"
+    ],
+    "root_cause_services": [
+      "checkoutservice",
+      "currencyservice",
+      "emailservice",
+      "productcatalogservice",
+      "recommendationservice"
+    ],
+    "missing_inject_time": 0,
+    "with_root_cause_text": 0
+  },
+  {
+    "source": "RE2-SS",
+    "application": "sock-shop",
+    "num_cases": 90,
+    "fault_types": [
+      "CPU_SATURATION",
+      "DISK_IO_STRESS",
+      "MEMORY_LEAK",
+      "NETWORK_DELAY",
+      "PACKET_LOSS",
+      "SOCKET_EXHAUSTION"
+    ],
+    "root_cause_services": [
+      "carts",
+      "catalogue",
+      "orders",
+      "payment",
+      "user"
+    ],
+    "missing_inject_time": 0,
+    "with_root_cause_text": 0
+  },
+  {
+    "source": "RE2-TT",
+    "application": "train-ticket",
+    "num_cases": 90,
+    "fault_types": [
+      "CPU_SATURATION",
+      "DISK_IO_STRESS",
+      "MEMORY_LEAK",
+      "NETWORK_DELAY",
+      "PACKET_LOSS",
+      "SOCKET_EXHAUSTION"
+    ],
+    "root_cause_services": [
+      "ts-auth-service",
+      "ts-order-service",
+      "ts-route-service",
+      "ts-train-service",
+      "ts-travel-service"
+    ],
+    "missing_inject_time": 0,
+    "with_root_cause_text": 0
+  }
+]
