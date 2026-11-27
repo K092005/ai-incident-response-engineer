@@ -271,6 +271,8 @@ Backup first: branch `backup/before-phase-15-incidents`, commit `d4ddd9c` (inclu
 | F14 | new index migration failed on an old-schema table | index created only when its columns exist (caught by `test_additive_migration_keeps_existing_rows`) |
 | F5 (rest) | template explainer still said "confidence" | "relative score … not a calibrated probability" |
 
+**UI revision (2026-11-27, owner feedback "too shabby")**: the incident page returned to the original card layout (telemetry; root cause ranking | supporting evidence; dependency graph; AI investigation | recommended action; audit trail | evaluation check). The P15 extras moved into drop-downs (*Manage incident*, *Problem description*, *Incident lifecycle*, plus small drop-downs inside the cards); no data was removed. Two more fixes: the evidence list shows 6 items and expands on request, and the graph picks a tree layout for ≤ 20 services and a force layout above that, because Train Ticket incident graphs were a flat line. Lint and build clean; checked in the browser on a Train Ticket and an Online Boutique incident.
+
 **Open:** 23 incidents in the development DB were stored as Awaiting approval by the pre-F3 pipeline. `python -m aiops.incidents repair-statuses` lists them; `--apply` fixes them with audit entries. Not run: the owner decides.
 
 ## G. Next steps (priority order)

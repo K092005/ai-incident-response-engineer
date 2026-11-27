@@ -58,7 +58,7 @@ and the table always use the same filter, so their numbers agree.
 ## 4. Incident details
 
 Route `/projects/{project}/incidents/{incident}` (the API checks the incident belongs to that project)
-or `/incidents/{incident}` from the global list. Sections:
+or `/incidents/{incident}` from the global list. The page uses the card layout of the original incident page. Three drop-downs (*Manage incident*, *Problem description*, *Incident lifecycle*) and smaller drop-downs inside the cards hold the Phase 15 detail, so the main view stays short. Content:
 
 | | Section | Content and rules |
 |---|---|---|

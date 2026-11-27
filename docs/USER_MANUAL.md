@@ -42,31 +42,39 @@ are shown; the server enforces this.
 
 ## 3. Work on an incident
 
-Open an incident with *View details*. The links at the top jump to each section.
+Open an incident with *View details*. The page is a set of cards. From top to bottom: what went wrong, key
+figures, telemetry timeline, root cause ranking next to supporting evidence, dependency graph, AI investigation
+next to the recommended action, and audit trail next to the evaluation check. Three drop-downs under the key
+figures hold the rest: **Manage incident**, **Problem description** and **Incident lifecycle**. Smaller
+drop-downs inside the cards hold detail such as all anomaly events, evidence gaps and investigation history.
 
 ![Incident overview](screenshots/p15-03-incident-overview.jpg)
 
 1. **Read the summary.** *What went wrong* gives the probable cause with its relative score (not a
    probability), the next step and the status.
-2. **Check the evidence.** *Problem description* separates what the telemetry shows (with anomaly ids)
-   from what the analysis infers.
-   ![Problem description](screenshots/p15-04-problem-description.jpg)
-3. **Follow the timeline.** On the left, recording time: baseline, first anomaly, estimated onset. On the
-   right, what the system and people did, and when.
-   ![Timeline](screenshots/p15-05-incident-timeline.jpg)
-4. **Judge the root cause.** If the RCA is inconclusive a yellow banner says so and no root cause is named.
-   Look at the alternatives and the *evidence gaps*.
-   ![Root cause analysis](screenshots/p15-06-incident-rca.jpg)
-5. **Investigate.** *AI investigation* → *Re-run investigation* runs RCA and the agent again with this
-   project's knowledge only. The previous result is kept in the history.
-6. **Decide on the action.** *Recommended resolution* shows the action, risk, expected impact and whether
-   approval is needed. *Approve* records a **dry run**: nothing is executed. Use *Propose a different
-   action* for another allowlisted action.
-7. **Change the status.** In *Incident overview* → *Change status*, the list offers only the allowed next
+2. **Check the evidence.** Open *Problem description* to see what the telemetry shows (with anomaly ids)
+   kept apart from what the analysis infers.
+   ![Manage incident and problem description](screenshots/p15-04-problem-description.jpg)
+3. **Follow the timeline.** Open *Incident lifecycle*. On the left is recording time (baseline, first anomaly,
+   estimated onset); on the right is what the system and people did, and when.
+   ![Lifecycle](screenshots/p15-05-incident-timeline.jpg)
+4. **Judge the root cause.** If the RCA is inconclusive, a yellow banner in *Root cause ranking* says so.
+   Open *Dependencies and evidence gaps* under the ranking. *Supporting evidence* shows the first 6 items,
+   with *Show all* and *All N anomaly events* for the rest.
+   ![Root cause and evidence](screenshots/p15-06-incident-rca.jpg)
+   ![Dependency graph](screenshots/p15-12-incident-graph.jpg)
+5. **Investigate.** *AI investigation* → *Re-run* runs RCA and the agent again with this project's
+   knowledge only. The previous result is kept under *Investigation history*.
+6. **Decide on the action.** *Recommended action* shows the action, risk and steps; *Why, expected impact
+   and execution* gives the rest. *Approve* records a **dry run**: nothing is executed. Use *Propose a
+   different action* for another allowlisted action.
+   ![AI investigation and recommended action](screenshots/p15-11-incident-ai-and-action.jpg)
+7. **Change the status.** In *Manage incident* → *Change status*, the list offers only the allowed next
    statuses. Resolved, False positive, Reopened and Closed need a note. *Awaiting approval* and
    *Remediating* are set by the approval workflow, not by hand. Resolving withdraws any recommendation still
    waiting for a decision.
-8. **Collaborate.** Assign an owner (must be a project member) and add comments in *Activity*.
+8. **Collaborate.** In *Manage incident*, assign an owner (must be a project member) and add comments; they
+   appear in the *Audit trail*.
 
 ## 4. Project analysis sections
 
