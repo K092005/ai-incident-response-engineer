@@ -24,6 +24,8 @@ export interface IncidentSummary {
   created_at: number
   top_candidate: { service: string; confidence: number } | null
   rca_status: string | null
+  predicted_fault_type: string | null
+  fault_type_confidence: number | null
   recommendation: { id: string; action_id: string; status: string } | null
   project_id?: string | null
 }

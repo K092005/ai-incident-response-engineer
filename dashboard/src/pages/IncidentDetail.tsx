@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
+import { FAULT_LABEL, problemText } from '../faults'
 import { api, errorMessage, fmtClock, fmtTime, isNotFound, pct } from '../api'
 import { useAuth } from '../authContext'
 import { RiskBadge, SeverityBadge, StatusBadge } from '../components/Badges'
@@ -9,10 +10,6 @@ import { usePageTitle } from '../usePageTitle'
 import TimelineChart from '../components/TimelineChart'
 import type { GraphData, IncidentDetail as Detail, Timeline } from '../types'
 
-const FAULT_LABEL: Record<string, string> = {
-  CPU_SATURATION: 'CPU saturation', MEMORY_LEAK: 'Memory leak', DISK_IO_STRESS: 'Disk I/O stress',
-  NETWORK_DELAY: 'Network delay', PACKET_LOSS: 'Packet loss', SOCKET_EXHAUSTION: 'Socket exhaustion',
-}
 
 export default function IncidentDetail() {
   const { id = '' } = useParams()
@@ -42,7 +39,7 @@ export default function IncidentDetail() {
     <div className="stack">
       <div>
         {d.project_id
-          ? <Link to={`/projects/${d.project_id}/analysis`} className="small">← {d.source_dataset} project analysis</Link>
+          ? <Link to={`/projects/${d.project_id}/incidents`} className="small">← {d.source_dataset} project incidents</Link>
           : <Link to="/" className="small">← all incidents</Link>}
         <div className="row spread" style={{ marginTop: 6 }}>
           <div className="row">
@@ -53,6 +50,8 @@ export default function IncidentDetail() {
           <span className="muted small">{d.application} · {d.source_dataset} · case {d.case_id}</span>
         </div>
       </div>
+
+      <ProblemSummary d={d} />
 
       <div className="kpis">
         <div className="kpi"><div className="v">{fmtClock(d.start_time)}</div><div className="l">detected ({fmtTime(d.start_time).split(',')[0]})</div></div>
@@ -233,6 +232,28 @@ function GroundTruth({ caseId, predicted }: { caseId: string; predicted?: string
           </div>
         </div>
       ) : <p className="muted">Loading…</p>}
+    </div>
+  )
+}
+
+/** Plain-language answer to "what went wrong?" at the top of the page. */
+function ProblemSummary({ d }: { d: Detail }) {
+  const rca = d.rca
+  const top = rca?.candidates[0]
+  const rec = d.recommendations[d.recommendations.length - 1]
+  const weak = !!rca && (rca.status !== 'completed' || rca.confidence < 0.5)
+  return (
+    <div className={`card problem-card ${!rca ? 'info' : weak ? 'warn' : 'bad'}`}>
+      <h2 style={{ margin: 0 }}>What went wrong</h2>
+      <p className="problem-line">{problemText({ affected_services: d.affected_services, top_candidate: top ?? null, predicted_fault_type: rca?.predicted_fault_type ?? null })}</p>
+      <ul className="small" style={{ margin: 0, paddingLeft: 18 }}>
+        <li>Detected {fmtTime(d.start_time)} in {d.affected_services.length ? d.affected_services.join(', ') : 'no named service'} ({d.n_raw_alerts} alerts grouped into this incident).</li>
+        {rca && top && <li>Most likely root cause <b>{top.service}</b> ({pct(rca.confidence)} confidence{rca.predicted_fault_type ? `; fault type ${pct(rca.fault_type_confidence)}` : ''}).
+          {rca.causal_path.length > 1 && <> It spread along {rca.causal_path.join(' → ')}.</>}</li>}
+        {rca && weak && <li>The evidence is weak ({rca.status.replace(/_/g, ' ')}); check the other candidates below before acting.</li>}
+        {rec && <li>Recommended next step: <span className="mono">{rec.action_id}</span> on <b>{rec.target}</b> ({rec.status.replace(/_/g, ' ')}).</li>}
+        {!rca && <li>Only low-severity anomalies, so no root cause analysis was run.</li>}
+      </ul>
     </div>
   )
 }

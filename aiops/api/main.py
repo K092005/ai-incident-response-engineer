@@ -262,6 +262,8 @@ def _incident_summary(r: IncidentRow) -> dict:
             "n_events": r.n_events, "created_at": r.created_at,
             "top_candidate": {"service": top.service, "confidence": top.confidence} if top else None,
             "rca_status": r.rca.status if r.rca else None,
+            "predicted_fault_type": r.rca.predicted_fault_type if r.rca else None,
+            "fault_type_confidence": r.rca.fault_type_confidence if r.rca else None,
             "recommendation": {"id": rec.id, "action_id": rec.action_id, "status": rec.status} if rec else None}
 
 
