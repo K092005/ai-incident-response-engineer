@@ -157,6 +157,28 @@ def topology(s, p) -> dict:
             "observed_edges": len(agg), "has_traces": "traces" in (p.modalities or [])}
 
 
+APPLICATIONS = ("online-boutique", "sock-shop", "train-ticket")
+
+
+def original_topology(application: str) -> dict:
+    """Original project (all variants): documented topology + edges observed in any variant's traces
+    of that application (the pipeline's dependency_graph_<app>.json)."""
+    if application not in APPLICATIONS:
+        raise ProjectError(422, f"application must be one of {', '.join(APPLICATIONS)}.")
+    G = _lazy("aiops.topology.graph")
+    g = G.app_graph(application)
+    nodes = [{"id": n, "rank": None, "confidence": None, "affected": False, "on_path": False,
+              "datastore": bool(d.get("datastore")), "user_facing": bool(d.get("user_facing"))} for n, d in g.nodes(data=True)]
+    # app_graph marks an edge that is both documented and seen in traces as "both"; use the same
+    # label as the variant graphs ("configured+observed") and count it as observed (F9)
+    edges = [{"source": u, "target": v, "on_path": False, "requests": d.get("requests", 0),
+              "origin": "configured+observed" if d.get("origin") == "both" else d.get("origin", "configured")}
+             for u, v, d in g.edges(data=True)]
+    observed = sum(1 for e in edges if "observed" in e["origin"])
+    return {"variant": None, "application": application, "applications": list(APPLICATIONS), "nodes": nodes,
+            "edges": edges, "observed_edges": observed, "has_traces": observed > 0}
+
+
 def knowledge_search(p, query: str, k: int = 5) -> list[dict]:
     kb = _lazy("aiops.knowledge.index").kb()
     sources = [p.dataset_variant] if p.kind == "dataset_variant" else None

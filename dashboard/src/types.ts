@@ -28,6 +28,77 @@ export interface IncidentSummary {
   fault_type_confidence: number | null
   recommendation: { id: string; action_id: string; status: string } | null
   project_id?: string | null
+  // P15: project context, lifecycle and computed title
+  title: string
+  project_name: string
+  project_kind: 'original' | 'dataset_variant'
+  dataset_family: string | null
+  dataset_variant: string | null
+  status_label: string
+  root_cause_status: string
+  updated_at: number
+  owner: string | null
+  end_time: number
+}
+
+export type IncidentStatus = 'DETECTED' | 'OPEN' | 'INVESTIGATING' | 'ROOT_CAUSE_IDENTIFIED' | 'AWAITING_APPROVAL' | 'REMEDIATING'
+  | 'RESOLVED' | 'FALSE_POSITIVE' | 'REOPENED' | 'CLOSED'
+
+export interface IncidentFilters {
+  project_id?: string; family?: string; variant?: string; severity?: string; status?: string; service?: string
+  date_from?: string; date_to?: string; q?: string; sort?: string; order?: 'asc' | 'desc'; limit?: number; offset?: number
+  min_severity?: 'warning'
+}
+
+export interface IncidentStats {
+  total: number; open: number; critical: number; warning: number; info: number; investigating: number
+  awaiting_approval: number; resolved: number; by_status: Record<string, number>; services: string[]
+}
+
+export interface Fact { text: string; evidence?: string[]; source?: string }
+
+export interface LifecycleEntry { ts: number; kind: string; text?: string; actor?: string; detail?: Record<string, unknown>; until?: number }
+
+export interface Lifecycle { telemetry: LifecycleEntry[]; processing: LifecycleEntry[]; status: IncidentStatus; resolved: boolean; resolution_note: string | null }
+
+export interface RcaView {
+  status: string
+  conclusive: boolean
+  message: string | null
+  method?: string
+  probable_root_cause?: string | null
+  score_note?: string
+  top?: { service: string; score: number; reason_codes: string[] } | null
+  alternatives?: { rank: number; service: string; score: number; reason_codes: string[] }[]
+  fault_type_label?: string | null
+  fault_type_score?: number | null
+  causal_path?: string[]
+  dependencies?: { upstream: string[]; downstream: string[]; note?: string }
+  evidence?: Record<string, { evidence_id: string; service: string; summary: string; timestamp: number | null }[]>
+  evidence_gaps?: string[]
+  missing_modalities: string[]
+}
+
+export interface DetectionConfig { detectors: Record<string, unknown>; trigger_detectors: string[] | null; severity_rules: string }
+
+export interface InvestigationHistory {
+  current: { explanation: string; steps: string[]; retrieved: RetrievedDoc[]; created_at: number; llm_used: boolean; grounding: Record<string, unknown> } | null
+  history: { ts: number; actor: string; action: string; detail: Record<string, unknown> }[]
+}
+
+export interface ProjectAnomalies {
+  total: number; by_detector: Record<string, number>; by_modality: Record<string, number>; by_severity: Record<string, number>
+  items: (AnomalyEvent & { incident_id: string; case_id: string })[]
+}
+
+export interface ProjectRca {
+  total: number; by_status: Record<string, number>; root_cause_services: Record<string, number>
+  items: { incident: IncidentSummary; status: string; conclusive: boolean; top: { service: string; score: number } | null; fault_type_label: string | null; evidence_gaps: string[] }[]
+}
+
+export interface ProjectInvestigation {
+  incident: IncidentSummary; explanation: string; llm_used: boolean; llm_model: string | null; grounded: boolean
+  retrieved: string[]; created_at: number; recommendation: Recommendation | null
 }
 
 export interface AnomalyEvent {
@@ -82,6 +153,10 @@ export interface Recommendation {
   runbook_ref: string | null
   status: string
   approvals: { decision: string; reviewer: string; comment: string; decided_at: number }[]
+  expected_impact?: string | null
+  read_only?: boolean
+  execution?: string
+  rationale?: string
 }
 
 export interface IncidentDetail extends IncidentSummary {
@@ -109,6 +184,13 @@ export interface IncidentDetail extends IncidentSummary {
   }
   recommendations: Recommendation[]
   audit: { ts: number; actor: string; action: string; detail: Record<string, unknown> }[]
+  description: { observed: Fact[]; inferred: Fact[]; modalities: string[] }
+  resolution_note: string | null
+  resolved_at: number | null
+  allowed_transitions: { status: IncidentStatus; label: string; note_required: boolean }[]
+  can_investigate: boolean
+  available_actions: { action_id: string; risk: string; description: string; read_only: boolean }[]
+  services: string[]
 }
 
 export interface Timeline {
@@ -251,7 +333,12 @@ export interface ProjectAnalysis {
   cases: ProjectCase[]
   summary: { cases: number; analysed_cases: number; incidents: number; running: number }
 }
-export interface ProjectTopology extends GraphData { variant: string; application: string; observed_edges: number; has_traces: boolean }
+export interface ProjectTopology extends GraphData {
+  variant: string | null; application: string; applications?: string[]; observed_edges: number; has_traces: boolean
+  /** incidents of this project on this application (overlay counts are on the nodes) */
+  incidents?: number
+  nodes: (GraphData['nodes'][number] & { root_cause_count?: number; affected_count?: number })[]
+}
 export interface KnowledgeHit { doc_id: string; kind: string; title: string; score: number; text: string; source_case: string | null }
 export interface HistoryEntry { ts: number; actor: string; action: string; detail: Record<string, unknown> }
 

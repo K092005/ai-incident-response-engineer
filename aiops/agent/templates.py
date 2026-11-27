@@ -47,14 +47,14 @@ def explain(rca: RCAResult, runbook: RetrievedDoc | None, similar: list[Retrieve
     certainty = {"completed": "most likely", "ambiguous": "possibly (the ranking is ambiguous)",
                  "insufficient_evidence": "tentatively (evidence is weak)"}.get(rca.status, "most likely")
     parts.append(f"Observed: {svc} is {certainty} the root cause "
-                 f"(confidence {top.confidence:.0%}, method: {rca.method}).")
+                 f"(relative score {top.confidence:.0%} among the candidates, not a calibrated probability; method: {rca.method}).")
     for e in ev_root[:3]:
         parts.append(f"- {e.summary} [{e.evidence_id}]")
     if rca.causal_path and len(rca.causal_path) > 1:
         parts.append(f"Propagation: {' -> '.join(rca.causal_path)} (callers wait on {svc}).")
     if fault:
         parts.append(f"Inferred fault type: {fault}"
-                     + (f" (classifier confidence {rca.fault_type_confidence:.0%})." if rca.fault_type_confidence else "."))
+                     + (f" (classifier score {rca.fault_type_confidence:.0%}, uncalibrated)." if rca.fault_type_confidence else "."))
     if len(rca.candidates) > 1:
         alt = ", ".join(f"{c.service} ({c.confidence:.0%})" for c in rca.candidates[1:3])
         parts.append(f"Other candidates: {alt}.")

@@ -6,7 +6,9 @@ function cssVar(name: string) {
   return getComputedStyle(document.documentElement).getPropertyValue(name).trim() || '#888'
 }
 
-export default function ServiceGraph({ g }: { g: GraphData }) {
+/** layout 'tree' (default): breadth-first from the user-facing entry point, good for one incident's neighbourhood.
+ *  layout 'force': force-directed, for whole-application graphs where one gateway calls dozens of services. */
+export default function ServiceGraph({ g, layout = 'tree' }: { g: GraphData; layout?: 'tree' | 'force' }) {
   const ref = useRef<HTMLDivElement>(null)
   useEffect(() => {
     if (!ref.current) return
@@ -44,11 +46,13 @@ export default function ServiceGraph({ g }: { g: GraphData }) {
         { selector: 'edge.configured', style: { 'line-style': 'dashed' } },
         { selector: 'edge.path', style: { width: 3, 'line-color': '#d9534f', 'target-arrow-color': '#d9534f' } },
       ],
-      layout: { name: 'breadthfirst', directed: true, roots: roots.length ? roots : undefined, spacingFactor: 1.5, padding: 24 },
+      layout: layout === 'force'
+        ? { name: 'cose', animate: false, padding: 24, nodeRepulsion: () => 9000, idealEdgeLength: () => 70, randomize: false }
+        : { name: 'breadthfirst', directed: true, roots: roots.length ? roots : undefined, spacingFactor: 1.5, padding: 24 },
       wheelSensitivity: 0.2,
     })
     return () => cy.destroy()
-  }, [g])
+  }, [g, layout])
   return (
     <div>
       <div ref={ref} className="graph-box" />

@@ -277,7 +277,14 @@ def purge_project(s, user: CurrentUser, p: ProjectRow, confirm_name: str) -> Non
     if (confirm_name or "").strip().lower() != p.name.strip().lower():
         raise ProjectError(422, "Type the project name exactly to confirm permanent deletion.")
     n_files = len(p.files)
-    audit(s, None, user.email, "project_purged", project_id=p.id, name=p.name, files=n_files)
+    # F1 (P15): the project's incidents go with it (ORM delete cascades to anomalies, RCA, investigation,
+    # recommendations and approvals); their audit-log rows stay as history.
+    from aiops.db.models import IncidentRow
+    incidents = list(s.scalars(select(IncidentRow).where(IncidentRow.project_id == p.id)))
+    for row in incidents:
+        s.delete(row)
+    s.flush()
+    audit(s, None, user.email, "project_purged", project_id=p.id, name=p.name, files=n_files, incidents=len(incidents))
     s.delete(p)
 
 

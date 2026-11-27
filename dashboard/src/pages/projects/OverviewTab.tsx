@@ -8,6 +8,7 @@ import { ErrorState, Loading } from '../../components/States'
 import { useToast } from '../../toastContext'
 import type { Member, ProjectRole } from '../../types'
 import type { TabProps } from './ProjectWorkspace'
+import { IncidentOverview } from './IncidentSections'
 import { STATUS_LABEL } from './useProjectOptions'
 
 function TextCard({ title, text, empty }: { title: string; text?: string; empty: string }) {
@@ -19,7 +20,7 @@ function TextCard({ title, text, empty }: { title: string; text?: string; empty:
   )
 }
 
-export function OverviewTab({ project, canEdit, isOwner }: TabProps) {
+export function OverviewTab({ project, canEdit }: TabProps) {
   const p = project
   const c = p.counts
   return (
@@ -52,13 +53,14 @@ export function OverviewTab({ project, canEdit, isOwner }: TabProps) {
             : <p className="muted" style={{ margin: 0 }}>None listed.</p>}
           <p className="small" style={{ marginBottom: 0 }}><Link to={`/projects/${p.id}/technology`}>Details and versions →</Link></p>
         </div>
-        <Members projectId={p.id} isOwner={isOwner} />
+        {p.kind !== 'general' && <IncidentOverview project={p} />}
+        <p className="small muted" style={{ margin: 0 }}>Members and access: <Link to={`/projects/${p.id}/settings`}>Settings</Link>.</p>
       </div>
     </div>
   )
 }
 
-function Members({ projectId, isOwner }: { projectId: string; isOwner: boolean }) {
+export function Members({ projectId, isOwner }: { projectId: string; isOwner: boolean }) {
   const toast = useToast()
   const { user } = useAuth()
   const [members, setMembers] = useState<Member[] | null>(null)

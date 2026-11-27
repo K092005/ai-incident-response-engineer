@@ -117,11 +117,13 @@ def replayed(projects):
 
 def test_incidents_are_scoped_to_their_project(eng, projects, replayed):
     assert replayed["A"] and replayed["B"]
-    original = {i["id"] for i in eng.get("/api/incidents", params={"limit": 1000}).json()}
+    original = {i["id"] for i in eng.get("/api/incidents", params={"limit": 1000, "project_id": "original"}).json()}
+    everything = {i["id"] for i in eng.get("/api/incidents", params={"limit": 1000}).json()}   # global list (P15)
     a = {i["id"] for i in eng.get("/api/incidents", params={"project_id": projects["A"]}).json()}
     b = {i["id"] for i in eng.get("/api/incidents", params={"project_id": projects["B"]}).json()}
     assert set(replayed["A"]) <= a and set(replayed["B"]) <= b
     assert not (a & b) and not (a & original) and not (b & original)       # no leakage in any direction
+    assert a | b | original <= everything
     detail = eng.get(f"/api/incidents/{replayed['A'][0]}").json()
     assert detail["project_id"] == projects["A"] and detail["source_dataset"] == "RE1-OB"
     summary = eng.get(f"/api/projects/{projects['A']}/analysis").json()["summary"]

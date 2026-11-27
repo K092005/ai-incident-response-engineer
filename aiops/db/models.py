@@ -31,7 +31,7 @@ class IncidentRow(Base):
     case_id: Mapped[str | None] = mapped_column(String(128), index=True)
     source_dataset: Mapped[str | None] = mapped_column(String(16))
     application: Mapped[str] = mapped_column(String(64))
-    start_time: Mapped[float] = mapped_column(Float)
+    start_time: Mapped[float] = mapped_column(Float, index=True)       # default sort + date filter (P15)
     end_time: Mapped[float] = mapped_column(Float)
     estimated_onset: Mapped[float] = mapped_column(Float)
     severity: Mapped[str] = mapped_column(String(16))
@@ -43,7 +43,12 @@ class IncidentRow(Base):
     created_at: Mapped[float] = mapped_column(Float, default=time.time)
     # P14: NULL = the original AI Incident Response project; otherwise the dataset-variant
     # project (projects.id) whose analysis produced this incident. Queries are always scoped by it.
-    project_id: Mapped[str | None] = mapped_column(String(32), nullable=True, index=True)
+    project_id: Mapped[str | None] = mapped_column(ForeignKey("projects.id", ondelete="CASCADE"), nullable=True, index=True)
+    # P15 lifecycle (status values: aiops/incidents/lifecycle.py). NULL on rows created before P15.
+    owner: Mapped[str | None] = mapped_column(String(254), nullable=True)
+    updated_at: Mapped[float | None] = mapped_column(Float, nullable=True)
+    resolved_at: Mapped[float | None] = mapped_column(Float, nullable=True)
+    resolution_note: Mapped[str | None] = mapped_column(Text, nullable=True)
 
     events: Mapped[list["AnomalyEventRow"]] = relationship(back_populates="incident", cascade="all, delete-orphan")
     rca: Mapped["RCAResultRow | None"] = relationship(back_populates="incident", cascade="all, delete-orphan", uselist=False)

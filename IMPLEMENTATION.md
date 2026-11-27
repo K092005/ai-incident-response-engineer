@@ -6,12 +6,12 @@ Phases P0–P11 (data pipeline → detection → RCA → agent → API → dashb
 
 | Item | State (2026-11-02 16:45 IST) |
 |---|---|
-| Current phase | **P14 dataset-variant projects** (P13 Projects workspace restored); P12 complete |
+| Current phase | **P15 project-wise incident management**: VERIFIED locally (tests + browser), committed on `feature/project-incident-management`, **not pushed** until the owner approves |
 | Current task | none; next steps in section G |
 | Completed | H0 audit, H1 traversal fix, H2 auth backend, H3 authorization, H4 validation/headers/errors, H5 sign-in UI, H6 UI/UX pass, H7 tests, H8 docs, H9 final verification |
 | In progress / blocked / failed | none |
 | Build | dashboard `tsc` + ESLint clean, `vite build` OK |
-| Tests | `pytest tests dataset_pipeline/tests`: **95 passed** (68 system + 27 pipeline); baseline before P12: 21 system tests |
+| Tests | 2026-11-27 (P15): `pytest tests` **190 passed**, `pytest dataset_pipeline/tests` **27 passed**; ESLint, `tsc`, `vite build` clean |
 | Critical issues open | none known. Remaining risks: section D "Open risks" |
 
 ---
@@ -217,6 +217,61 @@ Remaining risk: Smart App Control verdicts change over time and differ between c
 **Shared on purpose (documented limitation).** Variant projects use the detection/RCA models trained once on the train split of all variants, the application's documented topology inside the RCA engine, and the general runbooks/application notes. Their data, cases, incidents, files, past-incident retrieval, dependency view and history are per project. Per-variant retraining is not implemented (trainers write one global model set; RE3 variants have ~18 training cases each).
 
 **Tests (2026-11-27):** `pytest tests dataset_pipeline/tests` → **187 passed** (95 earlier + 67 Projects + 25 variant isolation); dashboard `tsc`, ESLint and `vite build` clean; `setup` re-run idempotent (10 projects, 91 files before and after).
+
+### 2026-11-27: P15 project-wise incident management (plan; branch `feature/project-incident-management`, local until the owner approves)
+
+Backup first: branch `backup/before-phase-15-incidents`, commit `d4ddd9c` (includes the owner's uncommitted `faults.ts` / ProblemSummary change), pushed and verified.
+
+**Problems found in the existing code before starting (fixed in P15)**
+
+| # | Problem | Why it matters |
+|---|---|---|
+| F1 | `purge_project` deletes a variant project but leaves its incidents (dangling `project_id`) | orphaned records; violates isolation and the "deleting a project handles its records" rule |
+| F2 | P14 "Re-run" replays a case and stores a second, identical set of incidents | duplicate incidents for the same underlying event |
+| F3 | Pipeline sets `AWAITING_APPROVAL` even when the recommendation needs no approval (low-risk, read-only) | status says "waiting for a human" when nothing is waiting |
+| F4 | Statuses `RCA_READY/APPROVED/REJECTED` do not match the required lifecycle; approval is shown as the end state | an approved dry run is not a resolution |
+| F5 | `ProblemSummary` (owner's change) shows a softmax score as "confidence" and uses undefined CSS classes | uncalibrated number presented as confidence; unstyled card |
+| F6 | `/api/incidents` without `project_id` lists only the original project (P14 decision) | P15 needs a global list; keep the original-only view as `project_id=original` |
+
+**Decisions, with the counter-argument considered**
+
+| Decision | Why | Counter-argument and answer |
+|---|---|---|
+| Lifecycle `DETECTED → OPEN → INVESTIGATING → ROOT_CAUSE_IDENTIFIED → AWAITING_APPROVAL → REMEDIATING → RESOLVED`, plus `FALSE_POSITIVE`, `REOPENED`, `CLOSED`; legacy values mapped on read (`RCA_READY→ROOT_CAUSE_IDENTIFIED`, `APPROVED→REMEDIATING`, `REJECTED→ROOT_CAUSE_IDENTIFIED`) | spec; old rows of the original project stay untouched | "Why not rewrite old rows?" Rewriting the original project's data is avoidable risk; mapping is exact and reversible |
+| `AWAITING_APPROVAL` and `REMEDIATING` can only be reached through the pipeline/approval; `RESOLVED` needs a human with a resolution note | "never resolved just because the AI recommended" | "Isn't REMEDIATING misleading when nothing is executed?" Yes, so the UI says "remediating (dry run recorded; apply and verify, then resolve)" |
+| Status changes, comments, owner changes and investigation runs go to the existing `audit_log` | one activity stream, already per incident | "Separate tables would be cleaner." A second history store would duplicate the audit trail; audit rows already carry actor + timestamp |
+| Incident title and problem description are computed from stored rows on read, not stored | always consistent with the latest RCA; no backfill for old rows | "Search by title in SQL then needs Python." Accepted: lists are hundreds of rows; documented as a scaling limit |
+| No "high" severity card: the documented rules have `critical/warning/info` only | do not invent a severity level | the spec asks for "high-severity"; the card is labelled *Warning* with the rule in its tooltip |
+| Two clocks in the timeline: telemetry time (2023–24 recordings) vs processing time (now) | replayed data: mixing them would put "incident created" years after "first anomaly" | "One timeline is simpler." It would be wrong; both are shown, labelled |
+| RCA score shown as "relative score (not calibrated)" | softmax over candidates is not a probability | spec: "confidence only if calibrated" |
+| `/api/incidents/{id}/timeline` stays the telemetry chart; the lifecycle timeline is `/api/incidents/{id}/lifecycle` | do not break the existing chart API | naming is slightly confusing; documented in API_DOCUMENTATION.md |
+| Re-investigation re-runs detection on the incident's own case and replaces the RCA/investigation; the previous result is kept in the audit trail | deterministic, uses only that project's case + project-scoped retrieval | "Why not keep every investigation as rows?" The 1-1 tables are used by the existing page; the snapshot in the audit trail keeps the history |
+| Project workspace sections grouped (Data / Analysis / Project) instead of 16 flat tabs | spec lists 10 sections + existing 6; flat tabs would be unusable on small screens | sections without data for a project type are hidden, not shown empty |
+
+**Result (2026-11-27, status VERIFIED)**
+
+| Task | Status | What was done |
+|---|---|---|
+| Backend: lifecycle, scope, read/write services, reports, API router | VERIFIED | `aiops/incidents/{lifecycle,views,service,report,__main__}.py`, `aiops/api/incidents.py`; incident routes moved out of `main.py` |
+| DB | VERIFIED | `incidents.project_id` FK (ON DELETE CASCADE) + `owner, updated_at, resolved_at, resolution_note`; index on `start_time`; additive migration also creates later-declared indexes (checked on a copy of `artifacts/aiops.db`, idempotent) |
+| Dashboard | VERIFIED | `IncidentList` (global + project), `IncidentDetail` sections A–I, grouped workspace with Data processing / Anomaly detection / Incidents / RCA / Dependency graph / AI investigation / Reports / Settings, `ReplayCase` shared component |
+| Tests | VERIFIED | `tests/test_incidents.py` 24 functions (30 cases); full suite 190 + 27 passed |
+| Browser E2E | VERIFIED | global + project lists, details, re-investigation, status change to Resolved, all workspace sections, phone width; screenshots in `docs/screenshots/` |
+| Docs | COMPLETED | `docs/PROJECT_DOCUMENTATION.md`, `SYSTEM_ARCHITECTURE.md`, `DATABASE_DOCUMENTATION.md`, `API_DOCUMENTATION.md`, `ROOT_CAUSE_ANALYSIS.md`, `RAG_AND_AGENTIC_AI.md`, `TESTING_AND_BUG_REPORT.md`, `USER_MANUAL.md` |
+
+**Further problems found while building and testing (all fixed; details in docs/TESTING_AND_BUG_REPORT.md)**
+
+| # | Problem | Fix |
+|---|---|---|
+| F7 | approving a read-only diagnostic moved the incident to Remediating | only non-read-only actions |
+| F8 | a resolved incident kept an approvable recommendation | closing withdraws open recommendations; decisions on closed incidents → 409. My first version compared the *previous* status; the new test caught it |
+| F9 | original-project graph counted 0 observed edges (`origin="both"` not counted) | counted and labelled `configured+observed` |
+| F10 | original-project incidents returned `project_id: null` (no link to the workspace) | summary keeps the original project's id |
+| F11–F13 | flat dependency graph, tabs hiding the active section, table wider than the page | force layout, wrapping groups, project shown under the title |
+| F14 | new index migration failed on an old-schema table | index created only when its columns exist (caught by `test_additive_migration_keeps_existing_rows`) |
+| F5 (rest) | template explainer still said "confidence" | "relative score … not a calibrated probability" |
+
+**Open:** 23 incidents in the development DB were stored as Awaiting approval by the pre-F3 pipeline. `python -m aiops.incidents repair-statuses` lists them; `--apply` fixes them with audit entries. Not run: the owner decides.
 
 ## G. Next steps (priority order)
 

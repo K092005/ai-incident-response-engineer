@@ -242,7 +242,7 @@ def test_viewer_cannot_change_anything(make_client, path, body):
 
 def test_reviewer_cannot_be_spoofed(make_client):
     """The decision body has no reviewer field any more; a sent one is ignored."""
-    from aiops.api.main import DecisionIn
+    from aiops.api.incidents import DecisionIn
     assert "reviewer" not in DecisionIn.model_fields
 
 

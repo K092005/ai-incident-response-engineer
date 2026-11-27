@@ -40,6 +40,13 @@ def _add_missing_columns(eng) -> None:
                 conn.execute(text(f'ALTER TABLE {table.name} ADD COLUMN {col.name} {ddl_type}'))
                 if col.index:
                     conn.execute(text(f'CREATE INDEX ix_{table.name}_{col.name} ON {table.name} ({col.name})'))
+            # indexes declared later on columns that already existed (e.g. incidents.start_time in P15)
+            # (only when every indexed column exists: a NOT NULL column missing from an old table is never added)
+            have_ix = {i["name"] for i in insp.get_indexes(table.name)}
+            cols_now = have | {c.name for c in table.columns if c.nullable}
+            for ix in table.indexes:
+                if ix.name not in have_ix and all(c.name in cols_now for c in ix.columns):
+                    ix.create(bind=conn, checkfirst=True)
 
 
 @lru_cache(maxsize=1)

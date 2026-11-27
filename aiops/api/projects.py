@@ -17,11 +17,13 @@ from fastapi import APIRouter, Depends, HTTPException, Path as PathParam, Query,
 from fastapi.concurrency import run_in_threadpool
 from fastapi.responses import FileResponse
 from pydantic import BaseModel, Field
+from sqlalchemy import select
 from starlette.requests import ClientDisconnect
 
 from aiops import config
 from aiops.api.security import ID_PATTERN, current_user, require_engineer
 from aiops.auth.service import CurrentUser
+from aiops.db.models import IncidentRow
 from aiops.db.session import session_scope
 from aiops.projects import analysis as an
 from aiops.projects import service as svc
@@ -683,10 +685,29 @@ def project_replay(project_id: str = Id(), case_id: str = Id(), user: CurrentUse
 
 
 @router.get("/{project_id}/topology")
-def project_topology(project_id: str = Id(), user: CurrentUser = Depends(current_user)):
+def project_topology(project_id: str = Id(), application: str = Query("online-boutique", max_length=32),
+                     user: CurrentUser = Depends(current_user)):
+    """Project-specific dependency graph + an overlay of this project's incidents per service
+    (how often a service was the probable root cause / affected)."""
+    from aiops.incidents import views as V
     with session_scope() as s:
         p, _ = svc.access(s, user, project_id)
-        return an.topology(s, p)
+        g = an.original_topology(application) if p.kind == "original" else an.topology(s, p)
+        scope = V.Scope(s, user, project_id)
+        rows = [r for r in s.scalars(select(IncidentRow).where(scope.condition())) if r.application == g["application"]]
+        root, hit = {}, {}
+        for r in rows:
+            top = r.rca.candidates[0].service if r.rca and r.rca.candidates and r.rca.status == "completed" else None
+            if top:
+                root[top] = root.get(top, 0) + 1
+            for x in r.affected_services:
+                hit[x] = hit.get(x, 0) + 1
+        for n in g["nodes"]:
+            n["root_cause_count"], n["affected_count"] = root.get(n["id"], 0), hit.get(n["id"], 0)
+            n["affected"] = n["affected_count"] > 0
+            n["rank"] = 1 if n["root_cause_count"] and n["root_cause_count"] == max(root.values()) else (2 if n["root_cause_count"] else None)
+        g["incidents"] = len(rows)
+        return g
 
 
 @router.get("/{project_id}/knowledge")

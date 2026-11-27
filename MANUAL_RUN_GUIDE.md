@@ -175,6 +175,13 @@ Run the pipeline on N test cases inside every variant project (incidents stay in
 
 Result: `docs/ALL_DATASET_PROJECT_INVENTORY.md`; per-variant files in `artifacts/projects/<project id>/` (not in git).
 
+Incidents (P15): each project's incidents are under *Analysis → Incidents* in its workspace; the *Incidents* menu lists all projects you can see. See [docs/USER_MANUAL.md](docs/USER_MANUAL.md). Databases with incidents written before P15 may hold "Awaiting approval" rows with no pending approval. List them, then fix them with audit entries if you want:
+
+```bash
+.venv/Scripts/python -m aiops.incidents repair-statuses          # dry run
+.venv/Scripts/python -m aiops.incidents repair-statuses --apply
+```
+
 ## 8. Run the application
 
 ### Option A: one process (recommended; production build)

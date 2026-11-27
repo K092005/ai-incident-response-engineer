@@ -85,6 +85,7 @@ function Shell() {
           <Route path="/projects" element={<ProjectsList />} />
           <Route path="/projects/:id" element={<ProjectWorkspace />} />
           <Route path="/projects/:id/:tab" element={<ProjectWorkspace />} />
+          <Route path="/projects/:pid/incidents/:iid" element={<IncidentDetail />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
       </main>

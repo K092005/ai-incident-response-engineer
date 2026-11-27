@@ -1,6 +1,7 @@
 import type {
-  CaseMeta, DatasetCategory, DocRevision, HistoryEntry, KnowledgeHit, ProjectAnalysis, ProjectTopology, FilePreview, GraphData, Health, IncidentDetail, IncidentSummary, LiveEvent, LiveState,
-  LiveTimeline, Member, Project, ProjectDoc, ProjectFile, ProjectInput, ProjectOptions, SessionInfo, Task, TaskSummary, Technology, Timeline,
+  CaseMeta, DatasetCategory, DetectionConfig, DocRevision, HistoryEntry, IncidentFilters, IncidentStats, InvestigationHistory,
+  Lifecycle, ProjectAnomalies, ProjectInvestigation, ProjectRca, RcaView, KnowledgeHit, ProjectAnalysis, ProjectTopology, FilePreview, GraphData, Health, IncidentDetail, IncidentSummary, LiveEvent, LiveState,
+  LiveTimeline, Member, Recommendation, Project, ProjectDoc, ProjectFile, ProjectInput, ProjectOptions, SessionInfo, Task, TaskSummary, Technology, Timeline,
 } from './types'
 
 /** Error from an API call. status 0 = the server could not be reached. */
@@ -110,7 +111,8 @@ export const api = {
   replay: (caseId: string) =>
     req<{ case_id: string; incident_ids: string[] }>(`/api/cases/${enc(caseId)}/replay`, { method: 'POST' }),
   incidents: (projectId?: string) => req<IncidentSummary[]>(`/api/incidents${projectId ? `?project_id=${enc(projectId)}` : ''}`),
-  incident: (id: string) => req<IncidentDetail>(`/api/incidents/${enc(id)}`),
+  incident: (id: string, projectId?: string) =>
+    req<IncidentDetail>(`/api/incidents/${enc(id)}${projectId ? `?project_id=${enc(projectId)}` : ''}`),
   timeline: (id: string) => req<Timeline>(`/api/incidents/${enc(id)}/timeline`),
   graph: (id: string) => req<GraphData>(`/api/incidents/${enc(id)}/graph`),
   groundTruth: (caseId: string) =>
@@ -211,9 +213,53 @@ export const projectsApi = {
   analysis: (pid: string) => req<ProjectAnalysis>(`${P(pid)}/analysis`),
   replayCase: (pid: string, caseId: string) =>
     req<{ case_id: string; incident_ids: string[]; seconds: number }>(`${P(pid)}/analysis/cases/${enc(caseId)}/replay`, json('POST')),
-  topology: (pid: string) => req<ProjectTopology>(`${P(pid)}/topology`),
+  topology: (pid: string, application?: string) => req<ProjectTopology>(`${P(pid)}/topology${application ? `?application=${enc(application)}` : ''}`),
   knowledge: (pid: string, q: string) => req<KnowledgeHit[]>(`${P(pid)}/knowledge?q=${enc(q)}&k=6`),
   history: (pid: string) => req<HistoryEntry[]>(`${P(pid)}/history`),
+}
+
+const qs = (f: object) => {
+  const p = new URLSearchParams()
+  for (const [k, v] of Object.entries(f)) if (v !== undefined && v !== null && v !== '') p.set(k, String(v))
+  const t = p.toString()
+  return t ? `?${t}` : ''
+}
+
+/** P15 incident management (aiops/api/incidents.py). */
+export const incidentsApi = {
+  /** One page of incidents plus the total (X-Total-Count). */
+  page: async (f: IncidentFilters) => {
+    let r: Response
+    try { r = await fetch(`/api/incidents${qs(f)}`, { headers: { Accept: 'application/json' }, credentials: 'same-origin' }) }
+    catch { throw new ApiError(0, 'Cannot reach the server. Check your connection and that the API is running, then try again.') }
+    if (!r.ok) {
+      let msg: string | null = null
+      try { msg = detailMessage((await r.json())?.detail) } catch { /* not JSON */ }
+      msg = msg || FALLBACK[r.status] || `Request failed (${r.status}).`
+      if (r.status === 401) onUnauthorized?.(msg)
+      throw new ApiError(r.status, msg)
+    }
+    return { items: (await r.json()) as IncidentSummary[], total: Number(r.headers.get('X-Total-Count') ?? 0) }
+  },
+  stats: (f: IncidentFilters) => req<IncidentStats>(`/api/incidents/stats${qs({ ...f, sort: undefined, order: undefined, limit: undefined, offset: undefined })}`),
+  lifecycle: (id: string) => req<Lifecycle>(`/api/incidents/${enc(id)}/lifecycle`),
+  anomalies: (id: string) => req<{ items: IncidentDetail['events']; detection: DetectionConfig }>(`/api/incidents/${enc(id)}/anomalies`),
+  rca: (id: string) => req<RcaView>(`/api/incidents/${enc(id)}/rca`),
+  investigations: (id: string) => req<InvestigationHistory>(`/api/incidents/${enc(id)}/investigations`),
+  investigate: (id: string) => req<{ rca_status: string; top: string | null; recommendation: string; seconds: number }>(`/api/incidents/${enc(id)}/investigate`, json('POST')),
+  setStatus: (id: string, status: string, note: string) => req<{ status: string }>(`/api/incidents/${enc(id)}/status`, json('POST', { status, note })),
+  comment: (id: string, text: string) => req<{ incident_id: string }>(`/api/incidents/${enc(id)}/comments`, json('POST', { text })),
+  setOwner: (id: string, email: string | null) => req<{ owner: string | null }>(`/api/incidents/${enc(id)}/owner`, json('POST', { email })),
+  propose: (id: string, action_id: string, target: string, rationale: string) =>
+    req<Recommendation>(`/api/incidents/${enc(id)}/recommendations`, json('POST', { action_id, target, rationale })),
+  projectAnomalies: (pid: string) => req<ProjectAnomalies>(`/api/projects/${enc(pid)}/incident-views/anomalies`),
+  projectRca: (pid: string) => req<ProjectRca>(`/api/projects/${enc(pid)}/incident-views/rca`),
+  projectInvestigations: (pid: string) => req<ProjectInvestigation[]>(`/api/projects/${enc(pid)}/incident-views/investigations`),
+  reportText: (pid: string) => fetch(`/api/projects/${enc(pid)}/report`, { credentials: 'same-origin' }).then(r => {
+    if (!r.ok) throw new ApiError(r.status, FALLBACK[r.status] ?? `Request failed (${r.status}).`)
+    return r.text()
+  }),
+  reportUrl: (pid: string, format: 'md' | 'csv') => `/api/projects/${enc(pid)}/report?format=${format}`,
 }
 
 export const fmtBytes = (n: number) => {

@@ -12,6 +12,9 @@ const STATUS_CLASS: Record<string, string> = {
   // projects workspace
   planning: 'info', active: 'accent', on_hold: 'warning', pending: 'neutral', in_progress: 'accent',
   not_prepared: 'neutral', prepared: 'info', partially_analysed: 'warning', analysed: 'ok',
+  // incident lifecycle (P15)
+  DETECTED: 'info', ROOT_CAUSE_IDENTIFIED: 'accent', REMEDIATING: 'warning', FALSE_POSITIVE: 'neutral', REOPENED: 'critical',
+  CLOSED: 'neutral', superseded: 'neutral', withdrawn: 'neutral', identified: 'ok', inconclusive: 'critical', 'not investigated': 'neutral',
 }
 
 export function StatusBadge({ s }: { s: string }) {

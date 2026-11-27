@@ -23,7 +23,6 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse, JSONResponse, StreamingResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
-from sqlalchemy import select
 from sqlalchemy.exc import OperationalError
 
 from aiops import config
@@ -34,11 +33,10 @@ from aiops.auth import service as auth
 from aiops.auth.ratelimit import FailureLimiter
 from aiops.auth.service import CurrentUser
 from aiops.db.audit import audit
-from aiops.db.models import AuditRow, IncidentRow, RecommendationRow
 from aiops.db.session import db_kind, session_scope
-from aiops.projects import service as project_svc
 from aiops.projects.service import ProjectError
 from aiops.projects.storage import UploadError
+from aiops.api import incidents as incidents_api
 from aiops.api import projects as projects_api
 
 log = logging.getLogger("aiops.api")
@@ -252,152 +250,7 @@ def ground_truth(case_id: str = Id()):
 
 
 # ------------------------------------------------------------------- incidents
-def _incident_summary(r: IncidentRow) -> dict:
-    top = r.rca.candidates[0] if r.rca and r.rca.candidates else None
-    rec = r.recommendations[-1] if r.recommendations else None
-    return {"id": r.id, "case_id": r.case_id, "application": r.application, "source_dataset": r.source_dataset,
-            "project_id": r.project_id,
-            "start_time": r.start_time, "estimated_onset": r.estimated_onset, "severity": r.severity,
-            "status": r.status, "affected_services": r.affected_services, "n_raw_alerts": r.n_raw_alerts,
-            "n_events": r.n_events, "created_at": r.created_at,
-            "top_candidate": {"service": top.service, "confidence": top.confidence} if top else None,
-            "rca_status": r.rca.status if r.rca else None,
-            "predicted_fault_type": r.rca.predicted_fault_type if r.rca else None,
-            "fault_type_confidence": r.rca.fault_type_confidence if r.rca else None,
-            "recommendation": {"id": rec.id, "action_id": rec.action_id, "status": rec.status} if rec else None}
-
-
-def _incident_for(s, user: CurrentUser, incident_id: str, need: str = "read") -> IncidentRow:
-    """P14: an incident of a dataset-variant project is visible only to that project's members
-    (same "not found" as an unknown id); incidents of the original project have project_id NULL."""
-    r = s.get(IncidentRow, incident_id)
-    if r is None:
-        raise HTTPException(404, incident_id)
-    if r.project_id:
-        try:
-            project_svc.access(s, user, r.project_id, need)
-        except ProjectError as e:
-            raise HTTPException(404 if e.status == 404 else e.status, incident_id if e.status == 404 else e.message)
-    return r
-
-
-@api.get("/incidents")
-def incidents(case_id: str | None = Query(None, pattern=ID_PATTERN), limit: int = Query(200, ge=1, le=1000),
-              project_id: str | None = Query(None, pattern=ID_PATTERN), user: CurrentUser = Depends(current_user)):
-    """Without project_id: the original project's incidents. With project_id: that project's (members only)."""
-    with session_scope() as s:
-        q = select(IncidentRow).order_by(IncidentRow.created_at.desc()).limit(limit)
-        if project_id:
-            project_svc.access(s, user, project_id)
-            q = q.where(IncidentRow.project_id == project_id)
-        else:
-            q = q.where(IncidentRow.project_id.is_(None))
-        if case_id:
-            q = q.where(IncidentRow.case_id == case_id)
-        return _clean([_incident_summary(r) for r in s.scalars(q)])
-
-
-@api.get("/incidents/{incident_id}")
-def incident(incident_id: str = Id(), user: CurrentUser = Depends(current_user)):
-    with session_scope() as s:
-        r = _incident_for(s, user, incident_id)
-        out = _incident_summary(r)
-        out["events"] = [{"id": e.id, "timestamp": e.timestamp, "service": e.service, "signal_type": e.signal_type,
-                          "detector": e.detector, "metric_name": e.metric_name, "observed_value": e.observed_value,
-                          "baseline_value": e.baseline_value, "deviation": e.deviation, "score": e.score,
-                          "severity": e.severity, "count": e.count, "log_snippets": e.log_snippets}
-                         for e in sorted(r.events, key=lambda e: e.timestamp)]
-        if r.rca:
-            out["rca"] = {"method": r.rca.method, "status": r.rca.status, "anomaly_time": r.rca.anomaly_time,
-                          "confidence": r.rca.confidence, "causal_path": r.rca.causal_path,
-                          "affected_services": r.rca.affected_services,
-                          "evidence_limitations": r.rca.evidence_limitations,
-                          "predicted_fault_type": r.rca.predicted_fault_type,
-                          "fault_type_confidence": r.rca.fault_type_confidence,
-                          "candidates": [{"rank": c.rank, "service": c.service, "score": c.score,
-                                          "confidence": c.confidence, "reason_codes": c.reason_codes,
-                                          "features": c.features} for c in r.rca.candidates],
-                          "evidence": [{"evidence_id": e.evidence_id, "type": e.type, "service": e.service,
-                                        "summary": e.summary, "timestamp": e.timestamp} for e in r.rca.evidence]}
-        if r.investigation:
-            i = r.investigation
-            out["investigation"] = {"explanation": i.explanation, "llm_used": i.llm_used, "llm_model": i.llm_model,
-                                    "grounding": i.grounding, "retrieved": i.retrieved, "steps_taken": i.steps_taken}
-        out["recommendations"] = [{"id": x.id, "action_id": x.action_id, "target": x.target,
-                                   "risk_level": x.risk_level, "approval_required": x.approval_required,
-                                   "steps": x.steps, "runbook_ref": x.runbook_ref, "status": x.status,
-                                   "approvals": [{"decision": a.decision, "reviewer": a.reviewer,
-                                                  "comment": a.comment, "decided_at": a.decided_at}
-                                                 for a in x.approvals]} for x in r.recommendations]
-        out["audit"] = [{"ts": a.ts, "actor": a.actor, "action": a.action, "detail": a.detail}
-                        for a in s.scalars(select(AuditRow).where(AuditRow.incident_id == incident_id).order_by(AuditRow.ts))]
-        return _clean(out)
-
-
-@api.get("/incidents/{incident_id}/timeline")
-def timeline(incident_id: str = Id(), metrics: str = Query("cpu,mem,latency_p90,error,throughput", max_length=200),
-             max_services: int = Query(6, ge=1, le=20), user: CurrentUser = Depends(current_user)):
-    with session_scope() as s:
-        r = _incident_for(s, user, incident_id)
-        services = ([c.service for c in r.rca.candidates[:3]] if r.rca else []) + list(r.affected_services)
-        services = list(dict.fromkeys(services))[:max_services]
-        events = [{"timestamp": e.timestamp, "service": e.service, "detector": e.detector,
-                   "metric_name": e.metric_name, "severity": e.severity} for e in r.events]
-        case_id, onset, start = r.case_id, r.estimated_onset, r.start_time
-    case = analysis("aiops.data.loader").load_case(case_id)
-    m = case.metrics
-    series = []
-    for svc in services:
-        sm = m[m["service"] == svc]
-        for met in metrics.split(","):
-            if met in sm.columns and sm[met].notna().any():
-                series.append({"service": svc, "metric": met,
-                               "points": sm[["timestamp", met]].dropna().values.tolist()})
-    return _clean({"services": services, "series": series, "events": events, "incident_start": start,
-                   "estimated_onset": onset, "case_start": case.start, "warmup_end": case.start + config.WARMUP_SEC})
-
-
-@api.get("/incidents/{incident_id}/graph")
-def graph(incident_id: str = Id(), user: CurrentUser = Depends(current_user)):
-    with session_scope() as s:
-        r = _incident_for(s, user, incident_id)
-        ranks = {c.service: (c.rank, c.confidence) for c in r.rca.candidates} if r.rca else {}
-        path = r.rca.causal_path if r.rca else []
-        affected = set(r.affected_services) | (set(r.rca.affected_services) if r.rca else set())
-        case_id = r.case_id
-    case = analysis("aiops.data.loader").load_case(case_id)
-    tg = analysis("aiops.topology.graph")
-    g = tg.to_json(tg.case_graph(case.application, case.edges, case.services))
-    for n in g["nodes"]:
-        rk = ranks.get(n["id"])
-        n["rank"], n["confidence"] = (rk if rk else (None, None))
-        n["affected"] = n["id"] in affected
-        n["on_path"] = n["id"] in path
-    for e in g["edges"]:
-        e["on_path"] = any(path[i] == e["source"] and path[i + 1] == e["target"] for i in range(len(path) - 1))
-    return _clean(g)
-
-
-class DecisionIn(BaseModel):
-    # the reviewer is the signed-in user; a "reviewer" field in the body is ignored
-    decision: str = Field(max_length=16)
-    comment: str = Field("", max_length=2000)
-
-
-@api.post("/recommendations/{recommendation_id}/decision")
-def decision(body: DecisionIn, recommendation_id: str = Id(), user: CurrentUser = Depends(require_engineer)):
-    if body.decision not in ("approve", "reject"):
-        raise HTTPException(422, "decision must be 'approve' or 'reject'")
-    with session_scope() as s:                       # P14: project incidents need edit rights in that project
-        rec = s.get(RecommendationRow, recommendation_id)
-        if rec is not None:
-            _incident_for(s, user, rec.incident_id, need="edit")
-    try:
-        return analysis("aiops.service.pipeline").decide(recommendation_id, body.decision, user.email, body.comment.strip())
-    except KeyError:
-        raise HTTPException(404, recommendation_id)
-    except ValueError as e:
-        raise HTTPException(409, str(e))
+# Incident routes (list, details, lifecycle, RCA, investigation, status, decisions): aiops/api/incidents.py
 
 
 # ------------------------------------------------------------------- live mode (P10)
@@ -526,6 +379,7 @@ def eval_summary():
     return _clean(out)
 
 
+api.include_router(incidents_api.router)       # /api/incidents/*, /api/recommendations/* (P15)
 api.include_router(projects_api.router)      # /api/projects/* (same sign-in requirement)
 app.include_router(api)
 

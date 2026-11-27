@@ -9,6 +9,8 @@ from __future__ import annotations
 
 import time
 
+from sqlalchemy import select
+
 from aiops.agent.graph import resume, start_investigation
 from aiops.contracts import SEVERITY_ORDER, ApprovalDecision, Incident, RCAResult
 from aiops.correlation.grouping import correlate
@@ -21,6 +23,7 @@ from aiops.detection.runner import estimated_onset, run_detection, trigger_detec
 from aiops.rca.engine import run_rca
 from aiops.topology.graph import app_graph
 from aiops.db.audit import audit  # noqa: F401  (re-exported for callers)
+from aiops.incidents import lifecycle as LC
 
 INVESTIGATE_MIN_SEVERITY = "warning"
 
@@ -63,10 +66,12 @@ def investigate_and_persist(s, row: IncidentRow, case, inc: Incident, onset: flo
     app = case.application
     g = app_graph(app)
     datastores = [n for n, d in g.nodes(data=True) if d.get("datastore")]
-    row.status = "INVESTIGATING"
+    if LC.canonical(row.status) != "INVESTIGATING":
+        LC.change(s, row, "INVESTIGATING", "rca-engine", system=True)
     rca = run_rca(case, onset, events, inc.incident_id, method=method)
     _persist_rca(row, rca)
-    row.status = "RCA_READY"
+    if rca.status == "completed" and rca.top is not None:      # inconclusive RCA stays INVESTIGATING
+        LC.change(s, row, "ROOT_CAUSE_IDENTIFIED", "rca-engine", system=True)
     audit(s, inc.incident_id, "rca-engine", "rca_completed", status=rca.status,
            top=rca.top.service if rca.top else None, confidence=rca.confidence)
     thread_id, inv = start_investigation(inc, rca, app, list(app_services(app)), datastores, knowledge_sources)
@@ -80,7 +85,9 @@ def investigate_and_persist(s, row: IncidentRow, case, inc: Incident, onset: flo
         id=rec.recommendation_id, action_id=rec.action_id, target=rec.target, risk_level=rec.risk_level,
         approval_required=rec.approval_required, steps=rec.steps, runbook_ref=rec.runbook_ref,
         rationale=rec.rationale, status=rec.status))
-    row.status = "AWAITING_APPROVAL"
+    if rec.approval_required:      # only when a human decision is actually needed (F3)
+        LC.change(s, row, "AWAITING_APPROVAL", "agent", system=True)
+    row.updated_at = time.time()
     audit(s, inc.incident_id, "agent", "recommendation_proposed", action_id=rec.action_id,
            target=rec.target, risk=rec.risk_level, llm_used=inv.llm_used)
     return rca, inv
@@ -96,6 +103,19 @@ def open_incident(s, inc: Incident, source: str, onset: float, actor: str, proje
     return row
 
 
+def find_duplicate(s, inc: Incident, project_id: str | None) -> IncidentRow | None:
+    """An incident of the same project scope, same case, starting within 60 s and sharing a
+    service is the same underlying event (detection is deterministic, so a replay of a case
+    produces identical incidents)."""
+    q = select(IncidentRow).where(IncidentRow.case_id == inc.case_id,
+                                  IncidentRow.project_id.is_(None) if project_id is None else IncidentRow.project_id == project_id,
+                                  IncidentRow.start_time.between(inc.start_time - 60, inc.start_time + 60))
+    for row in s.scalars(q):
+        if set(row.affected_services) & set(inc.affected_services):
+            return row
+    return None
+
+
 def process_case(case_id: str, method: str = "evidence", actor: str = "system", project_id: str | None = None,
                  knowledge_sources: list[str] | None = None) -> list[str]:
     """Batch replay: detection over the whole recorded case at once.
@@ -109,6 +129,11 @@ def process_case(case_id: str, method: str = "evidence", actor: str = "system", 
     ids = []
     with session_scope() as s:
         for inc in incidents:
+            dup = find_duplicate(s, inc, project_id)
+            if dup is not None:            # the same underlying event was already recorded in this scope (F2)
+                ids.append(dup.id)
+                audit(s, dup.id, actor, "duplicate_suppressed", case_id=case_id, mode="batch")
+                continue
             onset = estimated_onset(inc, app)
             row = open_incident(s, inc, case.source, onset, actor, project_id=project_id, case_id=case_id,
                                 mode="batch")
@@ -128,6 +153,8 @@ def decide(recommendation_id: str, decision: str, reviewer: str, comment: str = 
         if rec.status not in ("awaiting_approval", "proposed"):
             raise ValueError(f"recommendation already {rec.status}")
         inc = s.get(IncidentRow, rec.incident_id)
+        if LC.canonical(inc.status) in LC.CLOSED_STATES:      # F8: no decisions on a closed incident
+            raise ValueError(f"incident is {LC.LABEL[LC.canonical(inc.status)].lower()}; reopen it first")
         d = ApprovalDecision(recommendation_id=recommendation_id, decision=decision, reviewer=reviewer, comment=comment)
         resumed = resume(inc.thread_id, d) if inc.thread_id else None
         if resumed is not None:
@@ -136,10 +163,18 @@ def decide(recommendation_id: str, decision: str, reviewer: str, comment: str = 
             rec.status = "dry_run_executed" if decision == "approve" else "rejected"
         s.add(ApprovalRow(recommendation_id=recommendation_id, decision=decision, reviewer=reviewer,
                           comment=comment, decided_at=d.decided_at))
-        inc.status = "APPROVED" if decision == "approve" else "REJECTED"
         audit(s, inc.id, reviewer, f"recommendation_{decision}d", recommendation_id=recommendation_id,
                comment=comment, via_agent_thread=resumed is not None)
+        # F4: approval moves the incident to REMEDIATING (dry run recorded; a person still has to verify and
+        # resolve it); rejection returns it to ROOT_CAUSE_IDENTIFIED. Not a valid move -> status unchanged.
+        # F7: approving a read-only diagnostic (collect_diagnostics, investigate_network, ...) is not remediation
+        from aiops.agent.actions import ACTIONS
+        read_only = bool(ACTIONS.get(rec.action_id) and ACTIONS[rec.action_id].read_only)
+        target = ("REMEDIATING" if not read_only else None) if decision == "approve" else "ROOT_CAUSE_IDENTIFIED"
+        if target and target in LC.TRANSITIONS[LC.canonical(inc.status)]:
+            LC.change(s, inc, target, reviewer, comment or None, system=True)
+        inc.updated_at = time.time()
         if decision == "approve":
             audit(s, inc.id, "executor", "dry_run_execution", action_id=rec.action_id, target=rec.target,
                    note="dry run only - no infrastructure was changed")
-        return {"recommendation_id": recommendation_id, "status": rec.status, "incident_status": inc.status}
+        return {"recommendation_id": recommendation_id, "status": rec.status, "incident_status": LC.canonical(inc.status)}
