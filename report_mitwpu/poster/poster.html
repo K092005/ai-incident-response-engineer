@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>AI Incident Response Engineer - Poster</title>
+<style>
+  @page { size: 594mm 841mm; margin: 0; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 2245px; height: 3179px; }
+  body { font-family: Calibri, Arial, sans-serif; color: #1c2230; background: #f3f4f6; position: relative; overflow: hidden; }
+  .sheet { position: absolute; inset: 40px; background: #ffffff; border: 3px solid #d9dce3; border-radius: 28px; padding: 28px 60px; }
+
+  .head { text-align: center; }
+  .head img.logo { height: 120px; }
+  .head h1 { font-size: 100px; letter-spacing: 3px; color: #11172b; margin-top: 4px; line-height: 1.05; }
+  .head h2 { font-size: 42px; font-weight: 600; color: #2a3350; margin-top: 18px; line-height: 1.25; }
+  .head .dept { font-size: 30px; color: #55607a; margin-top: 10px; }
+
+  .grid { position: absolute; left: 50%; margin-left: -1092px; top: 395px; width: 2185px; height: 2970px; transform-origin: top center; transform: scale(.9); }
+  .note { position: absolute; padding: 34px 38px 30px; border-radius: 6px; box-shadow: 0 10px 22px rgba(0,0,0,.22); font-size: 31px; line-height: 1.38; }
+  .note h3 { font-size: 46px; text-align: center; margin-bottom: 16px; letter-spacing: 1px; }
+  .note ol, .note ul { padding-left: 42px; }
+  .note li { margin-bottom: 11px; }
+  .pin { position: absolute; top: -20px; left: 50%; margin-left: -22px; width: 44px; height: 44px; border-radius: 50%; box-shadow: 0 5px 8px rgba(0,0,0,.35); }
+  .pin::after { content: ""; position: absolute; left: 11px; top: 9px; width: 11px; height: 11px; border-radius: 50%; background: rgba(255,255,255,.65); }
+
+  .lav { background: #dcd6ee; } .lav .pin { background: #3a58c8; }
+  .blue { background: #a9d4f2; } .blue .pin { background: #d93a3a; }
+  .yel { background: #fbe94a; } .yel .pin { background: #d93a3a; }
+  .grn { background: #cdeccb; } .grn .pin { background: #1f8f4a; }
+  .pnk { background: #f7d3dd; } .pnk .pin { background: #7b3ac8; }
+  .wht { background: #ffffff; border: 3px solid #cfd4de; } .wht .pin { background: #e08a1a; }
+
+  .box { position: absolute; background: #fff; border: 3px solid #cfd4de; border-radius: 10px; box-shadow: 0 8px 18px rgba(0,0,0,.16); padding: 26px 30px; }
+  .box h3 { font-size: 44px; text-align: center; margin-bottom: 14px; color: #11172b; }
+  .box img { width: 100%; display: block; border-radius: 6px; }
+  .cap { font-size: 26px; color: #55607a; text-align: center; margin-top: 10px; }
+
+  .stats { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 14px; }
+  .stat { background: #f3f6fb; border-radius: 12px; padding: 18px 12px; text-align: center; }
+  .stat b { display: block; font-size: 66px; color: #c2410c; line-height: 1; }
+  .stat span { font-size: 27px; color: #394058; line-height: 1.25; display: block; margin-top: 8px; }
+
+  .bars { margin-top: 10px; }
+  .row { display: grid; grid-template-columns: 330px 1fr; align-items: center; margin: 14px 0; font-size: 29px; }
+  .track { display: flex; flex-direction: column; gap: 7px; }
+  .bar { height: 34px; border-radius: 5px; color: #fff; font-size: 25px; line-height: 34px; padding-left: 12px; white-space: nowrap; }
+  .b1 { background: #94a3b8; } .b2 { background: #c2410c; }
+  .legend { font-size: 26px; color: #394058; margin-top: 6px; }
+  .legend i { display: inline-block; width: 26px; height: 18px; border-radius: 3px; margin: 0 8px 0 18px; vertical-align: middle; }
+
+  table { width: 100%; border-collapse: collapse; font-size: 28px; }
+  td, th { padding: 7px 10px; border-bottom: 2px solid #e1e5ee; text-align: left; }
+  th { background: #11172b; color: #fff; font-size: 28px; }
+  td.n { text-align: right; font-weight: 700; color: #11172b; white-space: nowrap; }
+  .pos { color: #1f7a3a; } .neg { color: #b42318; }
+
+  .flow { display: flex; align-items: stretch; gap: 0; }
+  .step { flex: 1; background: #f3f6fb; border: 3px solid #cfd4de; border-radius: 10px; padding: 14px 8px; text-align: center; font-size: 27px; line-height: 1.25; }
+  .step b { display: block; font-size: 30px; color: #11172b; }
+  .step.hl { background: #dbeafe; border-color: #2563eb; }
+  .arrow { width: 38px; display: flex; align-items: center; justify-content: center; font-size: 40px; color: #6b7280; }
+  .foot { font-size: 27px; color: #55607a; }
+</style>
+</head>
+<body>
+<div class="sheet">
+  <div class="head">
+    <img class="logo" src="img/logo.png" alt="MIT-WPU">
+    <h1>AI INCIDENT RESPONSE ENGINEER</h1>
+    <h2>Agentic AIOps for Anomaly Detection and Root Cause Analysis in Microservices</h2>
+    <div class="dept">School of Computer Engineering and Technology, Dr. Vishwanath Karad MIT World Peace University, Pune &nbsp;|&nbsp; 2026-27</div>
+  </div>
+
+  <div class="grid">
+
+    <!-- OBJECTIVES -->
+    <div class="note lav" style="left:0; top:20px; width:640px; height:880px;">
+      <div class="pin"></div>
+      <h3>OBJECTIVES</h3>
+      <ol>
+        <li>Detect faults within 5 minutes with few false alarms.</li>
+        <li>Compress an alert storm into a few incidents.</li>
+        <li>Rank the true root-cause service first, beating N-sigma, BARO-style and PageRank baselines.</li>
+        <li>Back every ranking with numbered evidence (E1 to En).</li>
+        <li>Propose one allowlisted action; a human approves it.</li>
+        <li>Work on whole recordings (batch) and on a live stream.</li>
+        <li>Secure dashboard with sign-in, roles and an audit trail.</li>
+      </ol>
+    </div>
+
+    <!-- ARCHITECTURE FIGURE -->
+    <div class="box" style="left:690px; top:0; width:880px; height:900px;">
+      <h3>System Architecture</h3>
+      <img src="img/arch.png" alt="Architecture">
+      <div class="cap">Telemetry flows one way; only the engineer makes a decision.</div>
+    </div>
+
+    <!-- FRAMEWORK OVERVIEW -->
+    <div class="note blue" style="left:1620px; top:20px; width:565px; height:880px;">
+      <div class="pin"></div>
+      <h3>FRAMEWORK OVERVIEW</h3>
+      <ol>
+        <li><b>Data:</b> RCAEval metrics, logs (Drain3 templates) and trace edges.</li>
+        <li><b>Detection:</b> 5 detectors; z-score + Isolation Forest open incidents.</li>
+        <li><b>Correlation:</b> union-find, 300 s and 2 hops.</li>
+        <li><b>Root cause:</b> 9-feature learned ranker with PageRank.</li>
+        <li><b>RAG:</b> MiniLM + FAISS over runbooks and past incidents.</li>
+        <li><b>Agent:</b> LangGraph, grounding check, 9-action allowlist.</li>
+        <li><b>Engineer:</b> approve or reject; recorded as a dry run.</li>
+      </ol>
+    </div>
+
+    <!-- PIPELINE STRIP -->
+    <div class="box" style="left:0; top:950px; width:2185px; height:210px; padding:24px 30px;">
+      <div class="flow">
+        <div class="step"><b>1. Telemetry</b>metrics, logs, traces</div><div class="arrow">&rarr;</div>
+        <div class="step"><b>2. Detection</b>5 detectors</div><div class="arrow">&rarr;</div>
+        <div class="step"><b>3. Correlation</b>18.6 alerts &rarr; 2.04 incidents</div><div class="arrow">&rarr;</div>
+        <div class="step hl"><b>4. Root cause</b>9-feature ranker</div><div class="arrow">&rarr;</div>
+        <div class="step"><b>5. Retrieval</b>runbooks, past incidents</div><div class="arrow">&rarr;</div>
+        <div class="step"><b>6. AI agent</b>explanation + 1 action</div><div class="arrow">&rarr;</div>
+        <div class="step"><b>7. Engineer</b>approve / reject (dry run)</div>
+      </div>
+    </div>
+
+    <!-- DATASET -->
+    <div class="note grn" style="left:0; top:1220px; width:700px; height:720px; font-size:28px; line-height:1.3;">
+      <div class="pin"></div>
+      <h3>DATASET</h3>
+      <ul>
+        <li><b>RCAEval benchmark</b> (RE1, RE2, RE3): 736 fault-injection cases</li>
+        <li>3 applications: Online Boutique 246, Sock Shop 245, Train Ticket 245</li>
+        <li>Faults: CPU, memory, disk, network delay, packet loss, socket exhaustion (about 120 each for the first five)</li>
+        <li>Metrics in every case; logs in 49%, traces in 33%</li>
+        <li>Split by case, stratified: <b>440 train / 146 val / 150 test</b></li>
+        <li>Ground truth never reaches detection, RCA or the agent</li>
+      </ul>
+    </div>
+
+    <!-- RCA RANKER -->
+    <div class="box" style="left:750px; top:1220px; width:720px; height:720px; padding:22px 26px;">
+      <h3>Root Cause Ranker (learned weights)</h3>
+      <table>
+        <tr><th>Feature</th><th style="text-align:right">Weight</th></tr>
+        <tr><td>pagerank</td><td class="n pos">+2.17</td></tr>
+        <tr><td>temporal (deviated first)</td><td class="n pos">+0.81</td></tr>
+        <tr><td>coverage (services behind it)</td><td class="n pos">+0.73</td></tr>
+        <tr><td>cross_signal</td><td class="n pos">+0.12</td></tr>
+        <tr><td>consistency</td><td class="n neg">&minus;0.34</td></tr>
+        <tr><td>victim_penalty</td><td class="n neg">&minus;0.46</td></tr>
+        <tr><td>severity_rank</td><td class="n neg">&minus;0.65</td></tr>
+      </table>
+      <div class="foot" style="margin-top:10px;">Standardised logistic regression: trusts the graph and the timing, distrusts the loudest symptom. (Three smaller features not shown.)</div>
+    </div>
+
+    <!-- RESULTS STATS -->
+    <div class="box" style="left:1520px; top:1220px; width:665px; height:720px; padding:22px 24px;">
+      <h3>Results (150 test cases)</h3>
+      <div class="stats">
+        <div class="stat"><b>94%</b><span>faults detected</span></div>
+        <div class="stat"><b>6%</b><span>false-alarm case rate</span></div>
+        <div class="stat"><b>9.7&times;</b><span>fewer alerts</span></div>
+        <div class="stat"><b>91.3%</b><span>root cause first</span></div>
+        <div class="stat"><b>84.7%</b><span>live mode, top-1</span></div>
+        <div class="stat"><b>89.1%</b><span>fault type correct</span></div>
+        <div class="stat"><b>112 s</b><span>median live detection</span></div>
+        <div class="stat"><b>0.21 s</b><span>median triage</span></div>
+        <div class="stat"><b>25&times;</b><span>faster than real time</span></div>
+      </div>
+    </div>
+
+    <!-- RCA COMPARISON CHART -->
+    <div class="box" style="left:0; top:1990px; width:1100px; height:500px; padding:22px 30px;">
+      <h3>Top-1 root-cause accuracy (%)</h3>
+      <div class="bars">
+        <div class="row"><div>N-sigma</div><div class="track"><div class="bar b1" style="width:76.0%">76.0</div><div class="bar b2" style="width:70.7%">70.7</div></div></div>
+        <div class="row"><div>BARO-style</div><div class="track"><div class="bar b1" style="width:84.7%">84.7</div><div class="bar b2" style="width:74.0%">74.0</div></div></div>
+        <div class="row"><div>PageRank</div><div class="track"><div class="bar b1" style="width:90.7%">90.7</div><div class="bar b2" style="width:83.3%">83.3</div></div></div>
+        <div class="row"><div><b>Learned (ours)</b></div><div class="track"><div class="bar b1" style="width:91.3%">91.3</div><div class="bar b2" style="width:82.7%">82.7</div></div></div>
+      </div>
+      <div class="legend"><i class="b1"></i>fault time given<i class="b2"></i>end to end (own detection)</div>
+    </div>
+
+    <!-- DASHBOARD SCREENSHOTS -->
+    <div class="box" style="left:1150px; top:1990px; width:1035px; height:500px; padding:20px 24px;">
+      <h3>Dashboard</h3>
+      <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:14px;">
+        <div><img src="img/incident.jpg" alt=""><div class="cap">Incident summary and timeline</div></div>
+        <div><img src="img/rca.jpg" alt=""><div class="cap">Ranking with numbered evidence</div></div>
+        <div><img src="img/agent.jpg" alt=""><div class="cap">Agent action: approve or reject</div></div>
+      </div>
+    </div>
+
+    <!-- SAFETY -->
+    <div class="note pnk" style="left:0; top:2540px; width:700px; height:430px; font-size:27px; line-height:1.3;">
+      <div class="pin"></div>
+      <h3>SAFETY AND TRUST</h3>
+      <ul>
+        <li>The LLM only explains; it never picks the root cause</li>
+        <li>Grounding check rejects unknown services or evidence</li>
+        <li>9 allowlisted actions; medium and high risk need approval</li>
+        <li>Approval is a <b>dry run</b>; nothing is executed</li>
+      </ul>
+    </div>
+
+    <!-- FUTURE SCOPE -->
+    <div class="note yel" style="left:750px; top:2540px; width:720px; height:430px; font-size:27px; line-height:1.3;">
+      <div class="pin"></div>
+      <h3>FUTURE SCOPE</h3>
+      <ol>
+        <li>Live Prometheus, Loki and Jaeger feed with chaos experiments.</li>
+        <li>Evaluate LLM explanations with engineer ratings.</li>
+        <li>Stronger log trigger and calibrated scores.</li>
+        <li>Learn from approvals and rejections; user study.</li>
+      </ol>
+    </div>
+
+    <!-- MEMBERS -->
+    <div class="note wht" style="left:1520px; top:2540px; width:665px; height:430px;">
+      <div class="pin"></div>
+      <h3>MEMBERS</h3>
+      <div style="font-size:30px; line-height:1.45;">
+        Mansi Bagal (1262243457)<br>
+        Krishna Singh (1032233861)<br>
+        Pranav Raikar (1032240060)<br>
+        Vaansh Asija (1032240032)<br>
+        <div style="margin-top:14px;"><b>Guided by:</b> Prof. Pranali Kosamkar</div>
+      </div>
+    </div>
+
+  </div>
+</div>
+</body>
+</html>
