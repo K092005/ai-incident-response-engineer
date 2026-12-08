@@ -196,6 +196,41 @@ def test_logout_invalidates_the_session_server_side(make_client):
     assert make_client().post("/api/auth/logout").status_code == 200   # idempotent when signed out
 
 
+def test_self_service_password_change(make_client):
+    email, old, new = "selfchange@test.local", PASSWORD, "brand-new-password-9"
+    ensure_user(email, "viewer")                               # viewers may change their own password too
+    me = sign_in(make_client(), email)
+    other = sign_in(make_client(), email)                      # a second device
+    url = "/api/auth/password"
+    # refused: no CSRF header, wrong current password, too short, unchanged
+    bare = make_client()
+    bare.cookies.set("aiops_session", _token(me))
+    assert bare.post(url, json={"current_password": old, "new_password": new}).status_code == 403
+    r = me.post(url, json={"current_password": "wrong-password-1", "new_password": new})
+    assert r.status_code == 400 and "current password" in r.json()["detail"]
+    assert me.post(url, json={"current_password": old, "new_password": "short"}).status_code == 400
+    assert me.post(url, json={"current_password": old, "new_password": old}).status_code == 400
+    # accepted: this session stays, the other device is signed out, only the new password works
+    r = me.post(url, json={"current_password": old, "new_password": new})
+    assert r.status_code == 200 and r.json()["changed"] is True
+    assert me.get("/api/auth/me").status_code == 200
+    assert other.get("/api/auth/me").status_code == 401
+    assert make_client().post("/api/auth/login", json={"email": email, "password": old}).status_code == 401
+    sign_in(make_client(), email, new)
+
+
+def test_password_change_guessing_is_rate_limited(make_client):
+    from aiops import config
+    email = "guess@test.local"
+    ensure_user(email, "engineer")
+    c = sign_in(make_client(), email)
+    body = {"current_password": "wrong-password-1", "new_password": "brand-new-password-9"}
+    for _ in range(config.LOGIN_MAX_FAILURES):
+        assert c.post("/api/auth/password", json=body).status_code == 400
+    r = c.post("/api/auth/password", json=body | {"current_password": PASSWORD})
+    assert r.status_code == 429 and "Retry-After" in r.headers     # blocked even with the right password
+
+
 def test_password_change_and_disable_sign_out_everywhere(make_client):
     from aiops.auth import service
     from aiops.db.session import session_scope

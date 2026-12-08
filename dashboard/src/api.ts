@@ -105,6 +105,9 @@ export const api = {
     req<SessionInfo>('/api/auth/login', { method: 'POST', body: JSON.stringify({ email, password }), authRedirect: false }),
   me: () => req<SessionInfo>('/api/auth/me', { authRedirect: false }),
   logout: () => req<{ signed_out: boolean }>('/api/auth/logout', { method: 'POST', authRedirect: false }),
+  changePassword: (currentPassword: string, newPassword: string) =>
+    req<{ changed: boolean; other_sessions_signed_out: boolean }>('/api/auth/password',
+      { method: 'POST', body: JSON.stringify({ current_password: currentPassword, new_password: newPassword }) }),
 
   health: () => req<Health>('/api/health'),
   cases: (split?: string) => req<CaseMeta[]>(`/api/cases${split ? `?split=${enc(split)}` : ''}`),

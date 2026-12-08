@@ -192,6 +192,36 @@ def me(user: CurrentUser = Depends(current_user)):
     return _session_payload(user)
 
 
+class PasswordChangeIn(BaseModel):
+    current_password: str = Field(min_length=1, max_length=256)
+    new_password: str = Field(min_length=1, max_length=256)
+
+
+@app.post("/api/auth/password")
+def change_password(body: PasswordChangeIn, request: Request, user: CurrentUser = Depends(csrf_protect)):
+    """Any signed-in user (viewer or engineer) changes their own password. Needs the
+    CSRF header and the current password; wrong guesses count towards the sign-in limit.
+    Other sessions of the account are signed out; this one stays signed in."""
+    client = request.client.host if request.client else "unknown"
+    key = f"password-change|{user.email}"
+    wait = _login_limiter.retry_after(key)
+    if wait:
+        raise HTTPException(429, f"Too many wrong passwords. Try again in {math.ceil(wait / 60)} minute(s).",
+                            headers={"Retry-After": str(wait)})
+    try:
+        with session_scope() as s:
+            auth.change_own_password(s, user.id, body.current_password, body.new_password, user.session_hash)
+            audit(s, None, user.email, "password_changed", client=client)
+    except auth.PasswordChangeError as e:
+        if "current password" in str(e):
+            _login_limiter.fail(key)
+            with session_scope() as s:
+                audit(s, None, user.email, "password_change_failed", client=client)
+        raise HTTPException(400, str(e))
+    _login_limiter.reset(key)
+    return {"changed": True, "other_sessions_signed_out": True}
+
+
 @app.post("/api/auth/logout")
 def logout(request: Request, response: Response):
     """Ends the server-side session and clears the cookie. Idempotent: an

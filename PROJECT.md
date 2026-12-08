@@ -202,7 +202,8 @@ All child rows cascade-delete with their parent.
 - **CSRF:** state-changing requests must send `X-CSRF-Token` equal to the token stored with the session (returned by login and `/api/auth/me`), in addition to the SameSite cookie.
 - **Rate limiting:** after 5 failed attempts for an e-mail from one client address within 15 min (or 20 from one address), sign-in returns 429 with `Retry-After`, even for the right password.
 - **Roles:** `viewer` can read everything; `engineer` can also replay cases, start/stop live sessions and approve/reject. Enforced on the backend; the UI hides or disables what the role cannot do.
-- **Accounts:** created by an administrator with `python -m aiops.auth create-user`; no self-registration or e-mail password reset (deliberately not shown in the UI).
+- **Accounts:** created by an administrator with `python -m aiops.auth create-user`; no self-registration or e-mail password reset. *Forgot password?* on the sign-in page explains that an administrator resets it (`python -m aiops.auth set-password`).
+- **Change password (P16):** any signed-in user (viewer or engineer) changes their own password under their name: `POST /api/auth/password` with the current password and the CSRF header. Wrong current passwords count towards the sign-in limit; other sessions of the account are signed out, the current one stays.
 - **Audit:** sign-in, failed sign-in (user id only if the account exists; never the typed password or e-mail), sign-out, replays, live sessions (who started them), decisions.
 
 ## 20. API design
@@ -215,6 +216,7 @@ All responses are JSON; errors are `{"detail": "..."}`. Interactive docs: `http:
 | POST | `/api/auth/login` | public | sign in (sets cookie, returns user + CSRF token) |
 | GET | `/api/auth/me` | signed in | current user + CSRF token (401 otherwise) |
 | POST | `/api/auth/logout` | public (idempotent) | end session, clear cookie |
+| POST | `/api/auth/password` | signed in (any role) + CSRF | change own password `{"current_password", "new_password"}`; other sessions signed out |
 | GET | `/api/cases?split=&source=&application=&limit=` | signed in | list cases |
 | POST | `/api/cases/{case_id}/replay` | engineer + CSRF | batch replay → incident ids |
 | GET | `/api/cases/{case_id}/ground_truth` | signed in | evaluation aid only |

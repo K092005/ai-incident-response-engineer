@@ -2,6 +2,7 @@ import { useRef, useState, type FormEvent, type KeyboardEvent } from 'react'
 import { Navigate, useLocation, useNavigate } from 'react-router-dom'
 import { errorMessage } from '../api'
 import { useAuth } from '../authContext'
+import { ForgotPasswordDialog } from '../components/ChangePassword'
 import { usePageTitle } from '../usePageTitle'
 
 const EMAIL_RE = /^[^@\s]+@[^@\s]+\.[^@\s]+$/
@@ -29,6 +30,7 @@ export default function Login() {
   const [serverError, setServerError] = useState<string | null>(null)
   const [busy, setBusy] = useState(false)
   const [capsLock, setCapsLock] = useState(false)
+  const [forgotOpen, setForgotOpen] = useState(false)
   const emailRef = useRef<HTMLInputElement>(null)
   const passwordRef = useRef<HTMLInputElement>(null)
 
@@ -84,7 +86,10 @@ export default function Login() {
           </div>
 
           <div className="field">
-            <label htmlFor="password">Password</label>
+            <div className="label-row">
+              <label htmlFor="password">Password</label>
+              <button type="button" className="link-btn small" onClick={() => setForgotOpen(true)}>Forgot password?</button>
+            </div>
             <div className="password-wrap">
               <input id="password" ref={passwordRef} type={show ? 'text' : 'password'} autoComplete="current-password"
                 value={password} maxLength={256} disabled={busy}
@@ -107,8 +112,10 @@ export default function Login() {
         </form>
 
         <p className="muted small login-foot">
-          Accounts and password resets are handled by your administrator. There is no self-service sign-up.
+          Accounts are created by your administrator; there is no self-service sign-up.
+          After signing in you can change your password under your name.
         </p>
+        <ForgotPasswordDialog open={forgotOpen} email={email} onClose={() => setForgotOpen(false)} />
       </main>
     </div>
   )

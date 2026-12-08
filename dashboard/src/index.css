@@ -175,6 +175,10 @@ a:focus-visible, button:focus-visible { border-radius: 6px; }
 .field input { width: 100%; padding: 9px 11px; }
 .field-error { color: var(--critical); font-size: 12.5px; }
 .field-hint { color: var(--warning); font-size: 12.5px; }
+.label-row { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+.cmd-block { margin: 0 0 6px; padding: 8px 10px; background: var(--surface-2); border: 1px solid var(--border); border-radius: 6px;
+  font-family: ui-monospace, Consolas, monospace; font-size: 12.5px; white-space: pre-wrap; overflow-wrap: anywhere; user-select: all; }
+.user-box .change-pw { display: block; margin-top: 8px; }
 .password-wrap { position: relative; }
 .password-wrap input { padding-right: 68px; }
 .password-wrap .reveal {
@@ -220,6 +224,7 @@ details pre { white-space: pre-wrap; font-size: 12.5px; background: var(--surfac
   .user-box { margin: 0; padding: 0; border: none; display: flex; align-items: center; gap: 6px; }
   .user-box .user-name, .user-box .user-email { display: none; }
   .user-box .row { margin: 0 !important; }
+  .user-box .change-pw { margin: 0; white-space: nowrap; }
   .main { padding: 16px; }
   .login-card { padding: 22px 18px 18px; }
 }

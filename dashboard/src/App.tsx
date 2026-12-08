@@ -3,6 +3,7 @@ import { NavLink, Route, Routes } from 'react-router-dom'
 import { api } from './api'
 import { RequireAuth } from './auth'
 import { useAuth } from './authContext'
+import { ChangePasswordDialog } from './components/ChangePassword'
 import { NotFound } from './components/States'
 import type { Health } from './types'
 import Incidents from './pages/Incidents'
@@ -27,6 +28,7 @@ function Shell() {
   const [health, setHealth] = useState<Health | null>(null)
   const [healthErr, setHealthErr] = useState(false)
   const [signingOut, setSigningOut] = useState(false)
+  const [pwOpen, setPwOpen] = useState(false)
 
   // poll: every 10 s while the models are loading ("warming" → "ready"), then every 30 s so an outage shows up
   useEffect(() => {
@@ -72,6 +74,8 @@ function Shell() {
               <span className={`badge ${user.role === 'engineer' ? 'accent' : 'neutral'}`}>{user.role}</span>
               <button className="small-btn" onClick={signOut} disabled={signingOut}>{signingOut ? 'Signing out…' : 'Sign out'}</button>
             </div>
+            <button className="link-btn small change-pw" onClick={() => setPwOpen(true)}>Change password</button>
+            <ChangePasswordDialog open={pwOpen} email={user.email} onClose={() => setPwOpen(false)} />
           </div>
         )}
       </nav>

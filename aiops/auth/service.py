@@ -87,6 +87,28 @@ def set_password(s, email: str, password: str) -> None:
     revoke_all_sessions(s, user.id)          # a password change signs out every device
 
 
+class PasswordChangeError(ValueError):
+    """User-facing reason a self-service password change was refused."""
+
+
+def change_own_password(s, user_id: int, current: str, new: str, keep_session_hash: str) -> None:
+    """A signed-in user changes their own password. The current password must be
+    right; every other session of the account is signed out, the one making the
+    change stays signed in."""
+    user = s.get(UserRow, user_id)
+    if user is None or not user.is_active:
+        raise PasswordChangeError("This account cannot change its password.")
+    if len(current) > MAX_PASSWORD_LENGTH or not verify_password(current, user.password_hash):
+        raise PasswordChangeError("Your current password is not correct.")
+    if new == current:
+        raise PasswordChangeError("The new password must be different from the current one.")
+    if problems := password_problems(new, user.email):
+        raise PasswordChangeError("The new password " + "; ".join(problems) + ".")
+    user.password_hash = hash_password(new)
+    s.execute(update(AuthSessionRow).where(AuthSessionRow.user_id == user.id, AuthSessionRow.revoked_at.is_(None),
+                                           AuthSessionRow.token_hash != keep_session_hash).values(revoked_at=time.time()))
+
+
 def set_active(s, email: str, active: bool) -> None:
     user = get_user(s, email)
     if user is None:

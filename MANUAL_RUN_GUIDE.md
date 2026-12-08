@@ -151,6 +151,8 @@ Other account commands:
 
 `--generate-password` prints a random password once. `set-password`, `set-role`, `disable` and `enable` take `--email`; changing a password or disabling an account signs that account out everywhere. Roles: `engineer` (replay, live sessions, approve/reject) and `viewer` (read only).
 
+Signed-in users can change their own password in the dashboard (*Change password* under their name). A forgotten password is reset by an administrator with `set-password` above; *Forgot password?* on the sign-in page shows that command. There is no e-mail reset.
+
 Accounts are stored in the database selected by `DATABASE_URL`, so tests and the dev server never share accounts. **Use test accounts for demos**, never a password you use elsewhere.
 
 ## 7b. Projects: original project and one project per dataset variant
